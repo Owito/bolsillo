@@ -21,6 +21,11 @@ kotlin {
     }
 
     sourceSets {
+        // kotlin.time.Instant y kotlin.uuid siguen marcados como experimentales en esta versión.
+        all {
+            languageSettings.optIn("kotlin.time.ExperimentalTime")
+            languageSettings.optIn("kotlin.uuid.ExperimentalUuidApi")
+        }
         // Frontera como mecanismo: el dominio no declara Room, Compose ni corrutinas.
         // Si alguien los importa aquí, no compila.
         commonMain.dependencies {

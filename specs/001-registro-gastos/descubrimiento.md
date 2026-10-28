@@ -43,6 +43,58 @@ fecha: 2026-10-28
 - La guía del repo y la de cada módulo van en `AGENTS.md` (Context Architecture). Ningún archivo
   versionado menciona herramientas de terceros que generen código.
 
+## 2026-10-28 · S1 a S5, dominio, datos, tema, pantallas y emulador
+
+### D-06 · Tocar la categoría guarda: gana la historia sobre el mockup
+
+```yaml
+decision: registro/interacciones
+valor: con un monto válido, tocar una categoría guarda el movimiento, vuelve a Inicio y muestra una confirmación con "Deshacer"; sin monto válido, tocar una categoría no guarda nada y lo dice
+detonante: HU-001 dice que un gasto queda guardado con abrir el registro, escribir el monto y elegir la categoría; el mockup final muestra además un botón Guardar como paso 3, que sumaría una cuarta interacción e incumpliría I-05
+alternativas:
+  - botón Guardar del mockup   # descartado: cuarta interacción desde Inicio
+  - guardar al elegir la categoría y quedarse en Registro   # descartado: no se ve el balance que cambió
+evidencia: prueba de interfaz I-05 en ui/src/jvmTest (llega con S4)
+invariante: I-05, un gasto en máximo tres interacciones desde Inicio
+condiciones: si el grupo o la tutora piden revisar antes de guardar, la salida es "Deshacer", no un paso más
+aprobado_por: Carlos (decisión dada con el encargo de S1 a S5)
+fecha: 2026-10-28
+```
+
+- La confirmación no se va sola: queda hasta la siguiente acción (navegar o registrar otro). Un
+  aviso con "Deshacer" que desaparece por tiempo deja fuera a quien lee despacio (WCAG 2.2.1).
+
+### D-07 · Un monto tiene a lo sumo doce dígitos
+
+- `Dinero` acepta de 1 a 999.999.999.999 pesos y el teclado admite doce dígitos. Con ese tope,
+  ninguna suma razonable de un mes desborda un `Long`. Descartado: `Long` sin tope (una suma de
+  montos absurdos daría la vuelta a negativo sin aviso).
+
+### D-08 · Los ingresos llevan categoría, pero solo los gastos se reparten
+
+- Mientras la duda de intención 2 siga abierta, un ingreso se registra con una de las seis
+  categorías (la misma pantalla sirve para los dos tipos). Los totales por categoría y sus
+  porcentajes solo suman gastos: "en qué se te va" no tiene sentido para lo que entra.
+
+### D-09 · Las categorías son un enum con slug estable, sin tabla
+
+- Las seis del sistema viven en `Categoria` y la base guarda su slug (`mercado`, `transporte`,
+  ...). La "siembra de categorías idempotente" del plan (§3, S2) no hace falta mientras sean fijas;
+  si HU-005 permite crear categorías, entra una tabla con su migración. Renombrar un slug exige
+  migración; cambiar el nombre visible, no.
+
+### D-10 · Porcentajes en décimas por restos mayores
+
+- Cada categoría recibe el piso de su cuota exacta en décimas y las que faltan para 1000 van a los
+  restos mayores (a igual resto, al total mayor y luego al orden del sistema). Así el pie del
+  resumen siempre dice 100,0 %. Descartado: redondear cada porcentaje por separado (puede sumar
+  99,9 o 100,1). Los números del mockup (37,9; 22,7; 14,8; 11,0; 7,0; 6,6) salen iguales.
+
+### D-11 · La zona no es un parámetro
+
+- `Mes.de(instante)` no recibe zona: siempre es America/Bogota (I-06). Si fuera un parámetro,
+  alguien acabaría pasándole la del teléfono.
+
 ## Supuestos por confirmar
 
 - ❓ Pesos enteros sin centavos (I-03) con el grupo.
