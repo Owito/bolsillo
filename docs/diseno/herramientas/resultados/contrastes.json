@@ -1,0 +1,4085 @@
+{
+  "chromium": "156.0.8078.4",
+  "formula": "WCAG 2.1, luminancia relativa con umbral 0,03928",
+  "direcciones": {
+    "libreta": {
+      "nombre": "Libreta",
+      "temas": {
+        "claro": {
+          "textos": [
+            {
+              "texto": "verde-libro",
+              "fondo": "papel",
+              "peorFondo": "papel-fibra",
+              "hexTexto": "#2D6744",
+              "hexFondo": "#F4EEE3",
+              "grande": false,
+              "minimo": 4.5,
+              "razon": 5.160644570135827,
+              "cumple": true,
+              "translucido": false,
+              "elementos": 2,
+              "ejemplos": [
+                "+ $ 3.200.000"
+              ],
+              "pantallas": [
+                "inicio"
+              ]
+            },
+            {
+              "texto": "lapiz",
+              "fondo": "papel",
+              "peorFondo": "papel-fibra",
+              "hexTexto": "#5E5345",
+              "hexFondo": "#F4EEE3",
+              "grande": false,
+              "minimo": 4.5,
+              "razon": 5.780057465357397,
+              "cumple": true,
+              "translucido": false,
+              "elementos": 17,
+              "ejemplos": [
+                "al miércoles 28",
+                "ingresos"
+              ],
+              "pantallas": [
+                "inicio",
+                "registro"
+              ]
+            },
+            {
+              "texto": "lapiz",
+              "fondo": "papel-hundido",
+              "peorFondo": null,
+              "hexTexto": "#5E5345",
+              "hexFondo": "#EAE1D1",
+              "grande": false,
+              "minimo": 4.5,
+              "razon": 5.783585857253375,
+              "cumple": true,
+              "translucido": false,
+              "elementos": 3,
+              "ejemplos": [
+                "Historial",
+                "Resumen"
+              ],
+              "pantallas": [
+                "inicio"
+              ]
+            },
+            {
+              "texto": "tinta",
+              "fondo": "papel",
+              "peorFondo": "margen",
+              "hexTexto": "#221B14",
+              "hexFondo": "#F4EEE3",
+              "grande": true,
+              "minimo": 3,
+              "razon": 6.714399011621741,
+              "cumple": true,
+              "translucido": false,
+              "elementos": 1,
+              "ejemplos": [
+                "$ 1.054.700"
+              ],
+              "pantallas": [
+                "inicio"
+              ]
+            },
+            {
+              "texto": "tinta",
+              "fondo": "papel",
+              "peorFondo": "papel-fibra",
+              "hexTexto": "#221B14",
+              "hexFondo": "#F4EEE3",
+              "grande": false,
+              "minimo": 4.5,
+              "razon": 13.101874148637236,
+              "cumple": true,
+              "translucido": false,
+              "elementos": 33,
+              "ejemplos": [
+                "10:24",
+                "− $ 2.145.300"
+              ],
+              "pantallas": [
+                "inicio",
+                "registro"
+              ]
+            },
+            {
+              "texto": "tinta",
+              "fondo": "papel",
+              "peorFondo": "papel-fibra",
+              "hexTexto": "#221B14",
+              "hexFondo": "#F4EEE3",
+              "grande": true,
+              "minimo": 3,
+              "razon": 13.101874148637236,
+              "cumple": true,
+              "translucido": false,
+              "elementos": 3,
+              "ejemplos": [
+                "Octubre 2026",
+                "Anotar"
+              ],
+              "pantallas": [
+                "inicio",
+                "registro"
+              ]
+            },
+            {
+              "texto": "tinta",
+              "fondo": "papel-hundido",
+              "peorFondo": null,
+              "hexTexto": "#221B14",
+              "hexFondo": "#EAE1D1",
+              "grande": false,
+              "minimo": 4.5,
+              "razon": 13.109872087558303,
+              "cumple": true,
+              "translucido": false,
+              "elementos": 12,
+              "ejemplos": [
+                "Inicio",
+                "1"
+              ],
+              "pantallas": [
+                "inicio",
+                "registro"
+              ]
+            },
+            {
+              "texto": "tinta",
+              "fondo": "papel-ocre",
+              "peorFondo": null,
+              "hexTexto": "#221B14",
+              "hexFondo": "#F4E3BD",
+              "grande": false,
+              "minimo": 4.5,
+              "razon": 13.417443874201558,
+              "cumple": true,
+              "translucido": false,
+              "elementos": 2,
+              "ejemplos": [
+                "Ocio pasó su tope",
+                "Llevas $ 236.000 de $ 200.000. Es solo un aviso:"
+              ],
+              "pantallas": [
+                "inicio"
+              ]
+            },
+            {
+              "texto": "papel",
+              "fondo": "tinta",
+              "peorFondo": null,
+              "hexTexto": "#F4EEE3",
+              "hexFondo": "#221B14",
+              "grande": false,
+              "minimo": 4.5,
+              "razon": 14.726519859255742,
+              "cumple": true,
+              "translucido": false,
+              "elementos": 4,
+              "ejemplos": [
+                "Anotar",
+                "Gasto"
+              ],
+              "pantallas": [
+                "inicio",
+                "registro"
+              ]
+            }
+          ],
+          "graficos": [
+            {
+              "descripcion": "borde de opción sin elegir",
+              "color": "trazo",
+              "fondo": "papel",
+              "peorFondo": "papel-fibra",
+              "razon": 3.542902215108553,
+              "minimo": 3,
+              "cumple": true,
+              "pantalla": "registro"
+            },
+            {
+              "descripcion": "icono de ingreso",
+              "color": "verde-libro",
+              "fondo": "papel",
+              "peorFondo": "papel-fibra",
+              "razon": 5.160644570135827,
+              "minimo": 3,
+              "cumple": true,
+              "pantalla": "inicio"
+            },
+            {
+              "descripcion": "barra de Ocio, por encima del tope",
+              "color": "ocre",
+              "fondo": "papel",
+              "peorFondo": "papel-fibra",
+              "razon": 5.703843714198745,
+              "minimo": 3,
+              "cumple": true,
+              "pantalla": "inicio"
+            },
+            {
+              "descripcion": "icono de tope",
+              "color": "ocre",
+              "fondo": "papel",
+              "peorFondo": "papel-fibra",
+              "razon": 5.703843714198745,
+              "minimo": 3,
+              "cumple": true,
+              "pantalla": "registro"
+            },
+            {
+              "descripcion": "marca del tope de Ocio",
+              "color": "tinta",
+              "fondo": "papel",
+              "peorFondo": "papel-fibra",
+              "razon": 13.101874148637236,
+              "minimo": 3,
+              "cumple": true,
+              "pantalla": "inicio"
+            },
+            {
+              "descripcion": "barra de categoría",
+              "color": "tinta",
+              "fondo": "papel",
+              "peorFondo": "papel-fibra",
+              "razon": 13.101874148637236,
+              "minimo": 3,
+              "cumple": true,
+              "pantalla": "inicio"
+            },
+            {
+              "descripcion": "icono de gasto",
+              "color": "tinta",
+              "fondo": "papel",
+              "peorFondo": "papel-fibra",
+              "razon": 13.101874148637236,
+              "minimo": 3,
+              "cumple": true,
+              "pantalla": "inicio"
+            },
+            {
+              "descripcion": "opción elegida (relleno de tinta)",
+              "color": "tinta",
+              "fondo": "papel",
+              "peorFondo": "papel-fibra",
+              "razon": 13.101874148637236,
+              "minimo": 3,
+              "cumple": true,
+              "pantalla": "registro"
+            }
+          ],
+          "focos": [
+            {
+              "pantalla": "inicio",
+              "elemento": "a \"Resumen\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 2,
+              "color": "tinta",
+              "fondo": "papel",
+              "razon": 13.101874148637236,
+              "cumple": true
+            },
+            {
+              "pantalla": "inicio",
+              "elemento": "a \"Historial\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 2,
+              "color": "tinta",
+              "fondo": "papel",
+              "razon": 13.101874148637236,
+              "cumple": true
+            },
+            {
+              "pantalla": "inicio",
+              "elemento": "a \"Anotar\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 2,
+              "color": "tinta",
+              "fondo": "papel",
+              "razon": 13.101874148637236,
+              "cumple": true
+            },
+            {
+              "pantalla": "inicio",
+              "elemento": "a \"Inicio\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 2,
+              "color": "tinta",
+              "fondo": "papel-hundido",
+              "razon": 13.109872087558303,
+              "cumple": true
+            },
+            {
+              "pantalla": "inicio",
+              "elemento": "a \"Historial\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 2,
+              "color": "tinta",
+              "fondo": "papel-hundido",
+              "razon": 13.109872087558303,
+              "cumple": true
+            },
+            {
+              "pantalla": "inicio",
+              "elemento": "a \"Resumen\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 2,
+              "color": "tinta",
+              "fondo": "papel-hundido",
+              "razon": 13.109872087558303,
+              "cumple": true
+            },
+            {
+              "pantalla": "inicio",
+              "elemento": "a \"Categorías\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 2,
+              "color": "tinta",
+              "fondo": "papel-hundido",
+              "razon": 13.109872087558303,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "a \"Cancelar y volver a Inicio\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 2,
+              "color": "tinta",
+              "fondo": "papel",
+              "razon": 13.101874148637236,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"Gasto\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 2,
+              "color": "tinta",
+              "fondo": "papel",
+              "razon": 13.101874148637236,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"Ingreso\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 2,
+              "color": "tinta",
+              "fondo": "papel",
+              "razon": 13.101874148637236,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"Mercado\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 2,
+              "color": "tinta",
+              "fondo": "papel",
+              "razon": 13.101874148637236,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"Transporte\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 2,
+              "color": "tinta",
+              "fondo": "papel",
+              "razon": 13.101874148637236,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"Servicios\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 2,
+              "color": "tinta",
+              "fondo": "papel",
+              "razon": 13.101874148637236,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"Salud\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 2,
+              "color": "tinta",
+              "fondo": "papel",
+              "razon": 13.101874148637236,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"Ocio\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 2,
+              "color": "tinta",
+              "fondo": "papel",
+              "razon": 13.101874148637236,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"Otros\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 2,
+              "color": "tinta",
+              "fondo": "papel",
+              "razon": 13.101874148637236,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"1\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 2,
+              "color": "tinta",
+              "fondo": "papel",
+              "razon": 13.101874148637236,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"2\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 2,
+              "color": "tinta",
+              "fondo": "papel",
+              "razon": 13.101874148637236,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"3\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 2,
+              "color": "tinta",
+              "fondo": "papel",
+              "razon": 13.101874148637236,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"4\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 2,
+              "color": "tinta",
+              "fondo": "papel",
+              "razon": 13.101874148637236,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"5\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 2,
+              "color": "tinta",
+              "fondo": "papel",
+              "razon": 13.101874148637236,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"6\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 2,
+              "color": "tinta",
+              "fondo": "papel",
+              "razon": 13.101874148637236,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"7\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 2,
+              "color": "tinta",
+              "fondo": "papel",
+              "razon": 13.101874148637236,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"8\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 2,
+              "color": "tinta",
+              "fondo": "papel",
+              "razon": 13.101874148637236,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"9\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 2,
+              "color": "tinta",
+              "fondo": "papel",
+              "razon": 13.101874148637236,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"000\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 2,
+              "color": "tinta",
+              "fondo": "papel",
+              "razon": 13.101874148637236,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"0\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 2,
+              "color": "tinta",
+              "fondo": "papel",
+              "razon": 13.101874148637236,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"Borrar el último dígito\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 2,
+              "color": "tinta",
+              "fondo": "papel",
+              "razon": 13.101874148637236,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"Guardar gasto\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 2,
+              "color": "tinta",
+              "fondo": "papel",
+              "razon": 13.101874148637236,
+              "cumple": true
+            }
+          ]
+        },
+        "oscuro": {
+          "textos": [
+            {
+              "texto": "tinta",
+              "fondo": "papel",
+              "peorFondo": "margen",
+              "hexTexto": "#F0E7D8",
+              "hexFondo": "#1B1712",
+              "grande": true,
+              "minimo": 3,
+              "razon": 6.081043966964863,
+              "cumple": true,
+              "translucido": false,
+              "elementos": 1,
+              "ejemplos": [
+                "$ 1.054.700"
+              ],
+              "pantallas": [
+                "inicio"
+              ]
+            },
+            {
+              "texto": "lapiz",
+              "fondo": "papel-hundido",
+              "peorFondo": null,
+              "hexTexto": "#BFB3A1",
+              "hexFondo": "#29231C",
+              "grande": false,
+              "minimo": 4.5,
+              "razon": 7.531057983462638,
+              "cumple": true,
+              "translucido": false,
+              "elementos": 3,
+              "ejemplos": [
+                "Historial",
+                "Resumen"
+              ],
+              "pantallas": [
+                "inicio"
+              ]
+            },
+            {
+              "texto": "lapiz",
+              "fondo": "papel",
+              "peorFondo": "papel-fibra",
+              "hexTexto": "#BFB3A1",
+              "hexFondo": "#1B1712",
+              "grande": false,
+              "minimo": 4.5,
+              "razon": 8.011842376154423,
+              "cumple": true,
+              "translucido": false,
+              "elementos": 17,
+              "ejemplos": [
+                "al miércoles 28",
+                "ingresos"
+              ],
+              "pantallas": [
+                "inicio",
+                "registro"
+              ]
+            },
+            {
+              "texto": "verde-libro",
+              "fondo": "papel",
+              "peorFondo": "papel-fibra",
+              "hexTexto": "#8FCB9F",
+              "hexFondo": "#1B1712",
+              "grande": false,
+              "minimo": 4.5,
+              "razon": 8.824985914819338,
+              "cumple": true,
+              "translucido": false,
+              "elementos": 2,
+              "ejemplos": [
+                "+ $ 3.200.000"
+              ],
+              "pantallas": [
+                "inicio"
+              ]
+            },
+            {
+              "texto": "tinta",
+              "fondo": "papel-ocre",
+              "peorFondo": null,
+              "hexTexto": "#F0E7D8",
+              "hexFondo": "#3A2C12",
+              "grande": false,
+              "minimo": 4.5,
+              "razon": 11.057409165058706,
+              "cumple": true,
+              "translucido": false,
+              "elementos": 2,
+              "ejemplos": [
+                "Ocio pasó su tope",
+                "Llevas $ 236.000 de $ 200.000. Es solo un aviso:"
+              ],
+              "pantallas": [
+                "inicio"
+              ]
+            },
+            {
+              "texto": "tinta",
+              "fondo": "papel-hundido",
+              "peorFondo": null,
+              "hexTexto": "#F0E7D8",
+              "hexFondo": "#29231C",
+              "grande": false,
+              "minimo": 4.5,
+              "razon": 12.672916433549354,
+              "cumple": true,
+              "translucido": false,
+              "elementos": 12,
+              "ejemplos": [
+                "Inicio",
+                "1"
+              ],
+              "pantallas": [
+                "inicio",
+                "registro"
+              ]
+            },
+            {
+              "texto": "tinta",
+              "fondo": "papel",
+              "peorFondo": "papel-fibra",
+              "hexTexto": "#F0E7D8",
+              "hexFondo": "#1B1712",
+              "grande": false,
+              "minimo": 4.5,
+              "razon": 13.481958196939994,
+              "cumple": true,
+              "translucido": false,
+              "elementos": 33,
+              "ejemplos": [
+                "10:24",
+                "− $ 2.145.300"
+              ],
+              "pantallas": [
+                "inicio",
+                "registro"
+              ]
+            },
+            {
+              "texto": "tinta",
+              "fondo": "papel",
+              "peorFondo": "papel-fibra",
+              "hexTexto": "#F0E7D8",
+              "hexFondo": "#1B1712",
+              "grande": true,
+              "minimo": 3,
+              "razon": 13.481958196939994,
+              "cumple": true,
+              "translucido": false,
+              "elementos": 3,
+              "ejemplos": [
+                "Octubre 2026",
+                "Anotar"
+              ],
+              "pantallas": [
+                "inicio",
+                "registro"
+              ]
+            },
+            {
+              "texto": "papel",
+              "fondo": "tinta",
+              "peorFondo": null,
+              "hexTexto": "#1B1712",
+              "hexFondo": "#F0E7D8",
+              "grande": false,
+              "minimo": 4.5,
+              "razon": 14.540334863810093,
+              "cumple": true,
+              "translucido": false,
+              "elementos": 4,
+              "ejemplos": [
+                "Anotar",
+                "Gasto"
+              ],
+              "pantallas": [
+                "inicio",
+                "registro"
+              ]
+            }
+          ],
+          "graficos": [
+            {
+              "descripcion": "borde de opción sin elegir",
+              "color": "trazo",
+              "fondo": "papel",
+              "peorFondo": "papel-fibra",
+              "razon": 4.293547232892495,
+              "minimo": 3,
+              "cumple": true,
+              "pantalla": "registro"
+            },
+            {
+              "descripcion": "icono de ingreso",
+              "color": "verde-libro",
+              "fondo": "papel",
+              "peorFondo": "papel-fibra",
+              "razon": 8.824985914819338,
+              "minimo": 3,
+              "cumple": true,
+              "pantalla": "inicio"
+            },
+            {
+              "descripcion": "barra de Ocio, por encima del tope",
+              "color": "ocre",
+              "fondo": "papel",
+              "peorFondo": "papel-fibra",
+              "razon": 8.882471710502157,
+              "minimo": 3,
+              "cumple": true,
+              "pantalla": "inicio"
+            },
+            {
+              "descripcion": "icono de tope",
+              "color": "ocre",
+              "fondo": "papel",
+              "peorFondo": "papel-fibra",
+              "razon": 8.882471710502157,
+              "minimo": 3,
+              "cumple": true,
+              "pantalla": "registro"
+            },
+            {
+              "descripcion": "marca del tope de Ocio",
+              "color": "tinta",
+              "fondo": "papel",
+              "peorFondo": "papel-fibra",
+              "razon": 13.481958196939994,
+              "minimo": 3,
+              "cumple": true,
+              "pantalla": "inicio"
+            },
+            {
+              "descripcion": "barra de categoría",
+              "color": "tinta",
+              "fondo": "papel",
+              "peorFondo": "papel-fibra",
+              "razon": 13.481958196939994,
+              "minimo": 3,
+              "cumple": true,
+              "pantalla": "inicio"
+            },
+            {
+              "descripcion": "icono de gasto",
+              "color": "tinta",
+              "fondo": "papel",
+              "peorFondo": "papel-fibra",
+              "razon": 13.481958196939994,
+              "minimo": 3,
+              "cumple": true,
+              "pantalla": "inicio"
+            },
+            {
+              "descripcion": "opción elegida (relleno de tinta)",
+              "color": "tinta",
+              "fondo": "papel",
+              "peorFondo": "papel-fibra",
+              "razon": 13.481958196939994,
+              "minimo": 3,
+              "cumple": true,
+              "pantalla": "registro"
+            }
+          ],
+          "focos": [
+            {
+              "pantalla": "inicio",
+              "elemento": "a \"Resumen\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 2,
+              "color": "tinta",
+              "fondo": "papel",
+              "razon": 13.481958196939994,
+              "cumple": true
+            },
+            {
+              "pantalla": "inicio",
+              "elemento": "a \"Historial\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 2,
+              "color": "tinta",
+              "fondo": "papel",
+              "razon": 13.481958196939994,
+              "cumple": true
+            },
+            {
+              "pantalla": "inicio",
+              "elemento": "a \"Anotar\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 2,
+              "color": "tinta",
+              "fondo": "papel",
+              "razon": 13.481958196939994,
+              "cumple": true
+            },
+            {
+              "pantalla": "inicio",
+              "elemento": "a \"Inicio\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 2,
+              "color": "tinta",
+              "fondo": "papel-hundido",
+              "razon": 12.672916433549354,
+              "cumple": true
+            },
+            {
+              "pantalla": "inicio",
+              "elemento": "a \"Historial\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 2,
+              "color": "tinta",
+              "fondo": "papel-hundido",
+              "razon": 12.672916433549354,
+              "cumple": true
+            },
+            {
+              "pantalla": "inicio",
+              "elemento": "a \"Resumen\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 2,
+              "color": "tinta",
+              "fondo": "papel-hundido",
+              "razon": 12.672916433549354,
+              "cumple": true
+            },
+            {
+              "pantalla": "inicio",
+              "elemento": "a \"Categorías\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 2,
+              "color": "tinta",
+              "fondo": "papel-hundido",
+              "razon": 12.672916433549354,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "a \"Cancelar y volver a Inicio\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 2,
+              "color": "tinta",
+              "fondo": "papel",
+              "razon": 13.481958196939994,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"Gasto\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 2,
+              "color": "tinta",
+              "fondo": "papel",
+              "razon": 13.481958196939994,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"Ingreso\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 2,
+              "color": "tinta",
+              "fondo": "papel",
+              "razon": 13.481958196939994,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"Mercado\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 2,
+              "color": "tinta",
+              "fondo": "papel",
+              "razon": 13.481958196939994,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"Transporte\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 2,
+              "color": "tinta",
+              "fondo": "papel",
+              "razon": 13.481958196939994,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"Servicios\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 2,
+              "color": "tinta",
+              "fondo": "papel",
+              "razon": 13.481958196939994,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"Salud\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 2,
+              "color": "tinta",
+              "fondo": "papel",
+              "razon": 13.481958196939994,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"Ocio\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 2,
+              "color": "tinta",
+              "fondo": "papel",
+              "razon": 13.481958196939994,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"Otros\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 2,
+              "color": "tinta",
+              "fondo": "papel",
+              "razon": 13.481958196939994,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"1\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 2,
+              "color": "tinta",
+              "fondo": "papel",
+              "razon": 13.481958196939994,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"2\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 2,
+              "color": "tinta",
+              "fondo": "papel",
+              "razon": 13.481958196939994,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"3\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 2,
+              "color": "tinta",
+              "fondo": "papel",
+              "razon": 13.481958196939994,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"4\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 2,
+              "color": "tinta",
+              "fondo": "papel",
+              "razon": 13.481958196939994,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"5\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 2,
+              "color": "tinta",
+              "fondo": "papel",
+              "razon": 13.481958196939994,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"6\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 2,
+              "color": "tinta",
+              "fondo": "papel",
+              "razon": 13.481958196939994,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"7\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 2,
+              "color": "tinta",
+              "fondo": "papel",
+              "razon": 13.481958196939994,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"8\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 2,
+              "color": "tinta",
+              "fondo": "papel",
+              "razon": 13.481958196939994,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"9\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 2,
+              "color": "tinta",
+              "fondo": "papel",
+              "razon": 13.481958196939994,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"000\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 2,
+              "color": "tinta",
+              "fondo": "papel",
+              "razon": 13.481958196939994,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"0\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 2,
+              "color": "tinta",
+              "fondo": "papel",
+              "razon": 13.481958196939994,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"Borrar el último dígito\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 2,
+              "color": "tinta",
+              "fondo": "papel",
+              "razon": 13.481958196939994,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"Guardar gasto\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 2,
+              "color": "tinta",
+              "fondo": "papel",
+              "razon": 13.481958196939994,
+              "cumple": true
+            }
+          ]
+        }
+      }
+    },
+    "sereno": {
+      "nombre": "Sereno",
+      "temas": {
+        "claro": {
+          "textos": [
+            {
+              "texto": "salvia",
+              "fondo": "lienzo",
+              "peorFondo": "grano",
+              "hexTexto": "#2C6A45",
+              "hexFondo": "#EEF1EE",
+              "grande": false,
+              "minimo": 4.5,
+              "razon": 5.259747312933378,
+              "cumple": true,
+              "translucido": false,
+              "elementos": 2,
+              "ejemplos": [
+                "+ $ 3.200.000"
+              ],
+              "pantallas": [
+                "inicio"
+              ]
+            },
+            {
+              "texto": "sobre-lumbre",
+              "fondo": "lumbre",
+              "peorFondo": null,
+              "hexTexto": "#FFF4E6",
+              "hexFondo": "#9A4F0E",
+              "grande": false,
+              "minimo": 4.5,
+              "razon": 5.526250284405933,
+              "cumple": true,
+              "translucido": false,
+              "elementos": 2,
+              "ejemplos": [
+                "Anotar",
+                "Guardar gasto"
+              ],
+              "pantallas": [
+                "inicio",
+                "registro"
+              ]
+            },
+            {
+              "texto": "lumbre",
+              "fondo": "sobre-lumbre",
+              "peorFondo": null,
+              "hexTexto": "#9A4F0E",
+              "hexFondo": "#FFF4E6",
+              "grande": false,
+              "minimo": 4.5,
+              "razon": 5.526250284405933,
+              "cumple": true,
+              "translucido": false,
+              "elementos": 1,
+              "ejemplos": [
+                "3"
+              ],
+              "pantallas": [
+                "registro"
+              ]
+            },
+            {
+              "texto": "susurro",
+              "fondo": "velo-2",
+              "peorFondo": null,
+              "hexTexto": "#4F5A5F",
+              "hexFondo": "#DFE5E0",
+              "grande": false,
+              "minimo": 4.5,
+              "razon": 5.5475598402414565,
+              "cumple": true,
+              "translucido": false,
+              "elementos": 1,
+              "ejemplos": [
+                "Ingreso"
+              ],
+              "pantallas": [
+                "registro"
+              ]
+            },
+            {
+              "texto": "susurro",
+              "fondo": "lienzo",
+              "peorFondo": "grano",
+              "hexTexto": "#4F5A5F",
+              "hexFondo": "#EEF1EE",
+              "grande": false,
+              "minimo": 4.5,
+              "razon": 5.782990538163073,
+              "cumple": true,
+              "translucido": false,
+              "elementos": 13,
+              "ejemplos": [
+                "al miércoles 28",
+                "Te quedan"
+              ],
+              "pantallas": [
+                "inicio",
+                "registro"
+              ]
+            },
+            {
+              "texto": "susurro",
+              "fondo": "velo-1",
+              "peorFondo": null,
+              "hexTexto": "#4F5A5F",
+              "hexFondo": "#E7EBE7",
+              "grande": false,
+              "minimo": 4.5,
+              "razon": 5.889884937716683,
+              "cumple": true,
+              "translucido": false,
+              "elementos": 10,
+              "ejemplos": [
+                "$ 236.000 de $ 200.000. Es solo un aviso: puedes",
+                "Mercado"
+              ],
+              "pantallas": [
+                "inicio"
+              ]
+            },
+            {
+              "texto": "voz",
+              "fondo": "velo-2",
+              "peorFondo": null,
+              "hexTexto": "#13181B",
+              "hexFondo": "#DFE5E0",
+              "grande": false,
+              "minimo": 4.5,
+              "razon": 13.98578760910684,
+              "cumple": true,
+              "translucido": false,
+              "elementos": 7,
+              "ejemplos": [
+                "1",
+                "2"
+              ],
+              "pantallas": [
+                "registro"
+              ]
+            },
+            {
+              "texto": "voz",
+              "fondo": "lienzo",
+              "peorFondo": "grano",
+              "hexTexto": "#13181B",
+              "hexFondo": "#EEF1EE",
+              "grande": false,
+              "minimo": 4.5,
+              "razon": 14.579324917872887,
+              "cumple": true,
+              "translucido": false,
+              "elementos": 10,
+              "ejemplos": [
+                "10:24",
+                "− $ 2.145.300"
+              ],
+              "pantallas": [
+                "inicio",
+                "registro"
+              ]
+            },
+            {
+              "texto": "voz",
+              "fondo": "lienzo",
+              "peorFondo": "grano",
+              "hexTexto": "#13181B",
+              "hexFondo": "#EEF1EE",
+              "grande": true,
+              "minimo": 3,
+              "razon": 14.579324917872887,
+              "cumple": true,
+              "translucido": false,
+              "elementos": 5,
+              "ejemplos": [
+                "Octubre 2026",
+                "$ 1.054.700"
+              ],
+              "pantallas": [
+                "inicio",
+                "registro"
+              ]
+            },
+            {
+              "texto": "voz",
+              "fondo": "velo-1",
+              "peorFondo": null,
+              "hexTexto": "#13181B",
+              "hexFondo": "#E7EBE7",
+              "grande": false,
+              "minimo": 4.5,
+              "razon": 14.848813199534167,
+              "cumple": true,
+              "translucido": false,
+              "elementos": 8,
+              "ejemplos": [
+                "Ocio pasó su tope",
+                "$ 812.400"
+              ],
+              "pantallas": [
+                "inicio"
+              ]
+            },
+            {
+              "texto": "voz",
+              "fondo": "velo-1",
+              "peorFondo": null,
+              "hexTexto": "#13181B",
+              "hexFondo": "#E7EBE7",
+              "grande": true,
+              "minimo": 3,
+              "razon": 14.848813199534167,
+              "cumple": true,
+              "translucido": false,
+              "elementos": 11,
+              "ejemplos": [
+                "1",
+                "2"
+              ],
+              "pantallas": [
+                "registro"
+              ]
+            },
+            {
+              "texto": "lienzo",
+              "fondo": "voz",
+              "peorFondo": null,
+              "hexTexto": "#EEF1EE",
+              "hexFondo": "#13181B",
+              "grande": false,
+              "minimo": 4.5,
+              "razon": 15.715072515455399,
+              "cumple": true,
+              "translucido": false,
+              "elementos": 2,
+              "ejemplos": [
+                "Gasto",
+                "Ocio"
+              ],
+              "pantallas": [
+                "registro"
+              ]
+            }
+          ],
+          "graficos": [
+            {
+              "descripcion": "icono de tope",
+              "color": "lumbre",
+              "fondo": "lienzo",
+              "peorFondo": "grano",
+              "razon": 4.892790342463968,
+              "minimo": 3,
+              "cumple": true,
+              "pantalla": "registro"
+            },
+            {
+              "descripcion": "icono del aviso de tope",
+              "color": "lumbre",
+              "fondo": "velo-1",
+              "peorFondo": null,
+              "razon": 4.983230034928953,
+              "minimo": 3,
+              "cumple": true,
+              "pantalla": "inicio"
+            },
+            {
+              "descripcion": "barra de Ocio, por encima del tope",
+              "color": "lumbre",
+              "fondo": "velo-1",
+              "peorFondo": null,
+              "razon": 4.983230034928953,
+              "minimo": 3,
+              "cumple": true,
+              "pantalla": "inicio"
+            },
+            {
+              "descripcion": "icono de ingreso",
+              "color": "salvia",
+              "fondo": "velo-2",
+              "peorFondo": null,
+              "razon": 5.04561831296296,
+              "minimo": 3,
+              "cumple": true,
+              "pantalla": "inicio"
+            },
+            {
+              "descripcion": "barra de categoría",
+              "color": "susurro",
+              "fondo": "velo-1",
+              "peorFondo": null,
+              "razon": 5.889884937716683,
+              "minimo": 3,
+              "cumple": true,
+              "pantalla": "inicio"
+            },
+            {
+              "descripcion": "icono de gasto",
+              "color": "voz",
+              "fondo": "velo-2",
+              "peorFondo": null,
+              "razon": 13.98578760910684,
+              "minimo": 3,
+              "cumple": true,
+              "pantalla": "inicio"
+            },
+            {
+              "descripcion": "opción elegida del selector",
+              "color": "voz",
+              "fondo": "velo-2",
+              "peorFondo": null,
+              "razon": 13.98578760910684,
+              "minimo": 3,
+              "cumple": true,
+              "pantalla": "registro"
+            },
+            {
+              "descripcion": "icono de categoría sin elegir",
+              "color": "voz",
+              "fondo": "velo-2",
+              "peorFondo": null,
+              "razon": 13.98578760910684,
+              "minimo": 3,
+              "cumple": true,
+              "pantalla": "registro"
+            },
+            {
+              "descripcion": "opción de categoría elegida (relleno de voz)",
+              "color": "voz",
+              "fondo": "lienzo",
+              "peorFondo": "grano",
+              "razon": 14.579324917872887,
+              "minimo": 3,
+              "cumple": true,
+              "pantalla": "registro"
+            },
+            {
+              "descripcion": "marca del tope de Ocio",
+              "color": "voz",
+              "fondo": "velo-1",
+              "peorFondo": null,
+              "razon": 14.848813199534167,
+              "minimo": 3,
+              "cumple": true,
+              "pantalla": "inicio"
+            }
+          ],
+          "focos": [
+            {
+              "pantalla": "inicio",
+              "elemento": "a \"Resumen\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 3,
+              "color": "voz",
+              "fondo": "lienzo",
+              "razon": 14.579324917872887,
+              "cumple": true
+            },
+            {
+              "pantalla": "inicio",
+              "elemento": "a \"Historial\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 3,
+              "color": "voz",
+              "fondo": "lienzo",
+              "razon": 14.579324917872887,
+              "cumple": true
+            },
+            {
+              "pantalla": "inicio",
+              "elemento": "a \"Anotar\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 3,
+              "color": "voz",
+              "fondo": "lienzo",
+              "razon": 14.579324917872887,
+              "cumple": true
+            },
+            {
+              "pantalla": "inicio",
+              "elemento": "a \"Inicio\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 3,
+              "color": "voz",
+              "fondo": "velo-1",
+              "razon": 14.848813199534167,
+              "cumple": true
+            },
+            {
+              "pantalla": "inicio",
+              "elemento": "a \"Historial\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 3,
+              "color": "voz",
+              "fondo": "velo-1",
+              "razon": 14.848813199534167,
+              "cumple": true
+            },
+            {
+              "pantalla": "inicio",
+              "elemento": "a \"Resumen\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 3,
+              "color": "voz",
+              "fondo": "velo-1",
+              "razon": 14.848813199534167,
+              "cumple": true
+            },
+            {
+              "pantalla": "inicio",
+              "elemento": "a \"Categorías\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 3,
+              "color": "voz",
+              "fondo": "velo-1",
+              "razon": 14.848813199534167,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "a \"Cancelar y volver a Inicio\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 3,
+              "color": "voz",
+              "fondo": "lienzo",
+              "razon": 14.579324917872887,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"Gasto\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 3,
+              "color": "voz",
+              "fondo": "velo-2",
+              "razon": 13.98578760910684,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"Ingreso\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 3,
+              "color": "voz",
+              "fondo": "velo-2",
+              "razon": 13.98578760910684,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"Mercado\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 3,
+              "color": "voz",
+              "fondo": "lienzo",
+              "razon": 14.579324917872887,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"Transporte\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 3,
+              "color": "voz",
+              "fondo": "lienzo",
+              "razon": 14.579324917872887,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"Servicios\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 3,
+              "color": "voz",
+              "fondo": "lienzo",
+              "razon": 14.579324917872887,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"Salud\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 3,
+              "color": "voz",
+              "fondo": "lienzo",
+              "razon": 14.579324917872887,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"Ocio\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 3,
+              "color": "voz",
+              "fondo": "lienzo",
+              "razon": 14.579324917872887,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"Otros\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 3,
+              "color": "voz",
+              "fondo": "lienzo",
+              "razon": 14.579324917872887,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"1\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 3,
+              "color": "voz",
+              "fondo": "lienzo",
+              "razon": 14.579324917872887,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"2\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 3,
+              "color": "voz",
+              "fondo": "lienzo",
+              "razon": 14.579324917872887,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"3\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 3,
+              "color": "voz",
+              "fondo": "lienzo",
+              "razon": 14.579324917872887,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"4\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 3,
+              "color": "voz",
+              "fondo": "lienzo",
+              "razon": 14.579324917872887,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"5\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 3,
+              "color": "voz",
+              "fondo": "lienzo",
+              "razon": 14.579324917872887,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"6\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 3,
+              "color": "voz",
+              "fondo": "lienzo",
+              "razon": 14.579324917872887,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"7\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 3,
+              "color": "voz",
+              "fondo": "lienzo",
+              "razon": 14.579324917872887,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"8\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 3,
+              "color": "voz",
+              "fondo": "lienzo",
+              "razon": 14.579324917872887,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"9\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 3,
+              "color": "voz",
+              "fondo": "lienzo",
+              "razon": 14.579324917872887,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"000\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 3,
+              "color": "voz",
+              "fondo": "lienzo",
+              "razon": 14.579324917872887,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"0\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 3,
+              "color": "voz",
+              "fondo": "lienzo",
+              "razon": 14.579324917872887,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"Borrar el último dígito\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 3,
+              "color": "voz",
+              "fondo": "lienzo",
+              "razon": 14.579324917872887,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"3Guardar gasto\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 3,
+              "color": "voz",
+              "fondo": "lienzo",
+              "razon": 14.579324917872887,
+              "cumple": true
+            }
+          ]
+        },
+        "oscuro": {
+          "textos": [
+            {
+              "texto": "susurro",
+              "fondo": "velo-2",
+              "peorFondo": null,
+              "hexTexto": "#9DA6A9",
+              "hexFondo": "#1C2226",
+              "grande": false,
+              "minimo": 4.5,
+              "razon": 6.477712062936394,
+              "cumple": true,
+              "translucido": false,
+              "elementos": 1,
+              "ejemplos": [
+                "Ingreso"
+              ],
+              "pantallas": [
+                "registro"
+              ]
+            },
+            {
+              "texto": "susurro",
+              "fondo": "lienzo",
+              "peorFondo": "grano",
+              "hexTexto": "#9DA6A9",
+              "hexFondo": "#0F1214",
+              "grande": false,
+              "minimo": 4.5,
+              "razon": 6.981315302913548,
+              "cumple": true,
+              "translucido": false,
+              "elementos": 13,
+              "ejemplos": [
+                "al miércoles 28",
+                "Te quedan"
+              ],
+              "pantallas": [
+                "inicio",
+                "registro"
+              ]
+            },
+            {
+              "texto": "susurro",
+              "fondo": "velo-1",
+              "peorFondo": null,
+              "hexTexto": "#9DA6A9",
+              "hexFondo": "#161B1E",
+              "grande": false,
+              "minimo": 4.5,
+              "razon": 6.994687995853448,
+              "cumple": true,
+              "translucido": false,
+              "elementos": 10,
+              "ejemplos": [
+                "$ 236.000 de $ 200.000. Es solo un aviso: puedes",
+                "Mercado"
+              ],
+              "pantallas": [
+                "inicio"
+              ]
+            },
+            {
+              "texto": "sobre-lumbre",
+              "fondo": "lumbre",
+              "peorFondo": null,
+              "hexTexto": "#2B1704",
+              "hexFondo": "#F2A65A",
+              "grande": false,
+              "minimo": 4.5,
+              "razon": 8.45747400222114,
+              "cumple": true,
+              "translucido": false,
+              "elementos": 2,
+              "ejemplos": [
+                "Anotar",
+                "Guardar gasto"
+              ],
+              "pantallas": [
+                "inicio",
+                "registro"
+              ]
+            },
+            {
+              "texto": "lumbre",
+              "fondo": "sobre-lumbre",
+              "peorFondo": null,
+              "hexTexto": "#F2A65A",
+              "hexFondo": "#2B1704",
+              "grande": false,
+              "minimo": 4.5,
+              "razon": 8.45747400222114,
+              "cumple": true,
+              "translucido": false,
+              "elementos": 1,
+              "ejemplos": [
+                "3"
+              ],
+              "pantallas": [
+                "registro"
+              ]
+            },
+            {
+              "texto": "salvia",
+              "fondo": "lienzo",
+              "peorFondo": "grano",
+              "hexTexto": "#8CCBA0",
+              "hexFondo": "#0F1214",
+              "grande": false,
+              "minimo": 4.5,
+              "razon": 9.212472105868123,
+              "cumple": true,
+              "translucido": false,
+              "elementos": 2,
+              "ejemplos": [
+                "+ $ 3.200.000"
+              ],
+              "pantallas": [
+                "inicio"
+              ]
+            },
+            {
+              "texto": "voz",
+              "fondo": "velo-2",
+              "peorFondo": null,
+              "hexTexto": "#E4E7E1",
+              "hexFondo": "#1C2226",
+              "grande": false,
+              "minimo": 4.5,
+              "razon": 12.874552208739228,
+              "cumple": true,
+              "translucido": false,
+              "elementos": 7,
+              "ejemplos": [
+                "1",
+                "2"
+              ],
+              "pantallas": [
+                "registro"
+              ]
+            },
+            {
+              "texto": "voz",
+              "fondo": "lienzo",
+              "peorFondo": "grano",
+              "hexTexto": "#E4E7E1",
+              "hexFondo": "#0F1214",
+              "grande": false,
+              "minimo": 4.5,
+              "razon": 13.875471382450847,
+              "cumple": true,
+              "translucido": false,
+              "elementos": 10,
+              "ejemplos": [
+                "10:24",
+                "− $ 2.145.300"
+              ],
+              "pantallas": [
+                "inicio",
+                "registro"
+              ]
+            },
+            {
+              "texto": "voz",
+              "fondo": "lienzo",
+              "peorFondo": "grano",
+              "hexTexto": "#E4E7E1",
+              "hexFondo": "#0F1214",
+              "grande": true,
+              "minimo": 3,
+              "razon": 13.875471382450847,
+              "cumple": true,
+              "translucido": false,
+              "elementos": 5,
+              "ejemplos": [
+                "Octubre 2026",
+                "$ 1.054.700"
+              ],
+              "pantallas": [
+                "inicio",
+                "registro"
+              ]
+            },
+            {
+              "texto": "voz",
+              "fondo": "velo-1",
+              "peorFondo": null,
+              "hexTexto": "#E4E7E1",
+              "hexFondo": "#161B1E",
+              "grande": false,
+              "minimo": 4.5,
+              "razon": 13.90204981504455,
+              "cumple": true,
+              "translucido": false,
+              "elementos": 8,
+              "ejemplos": [
+                "Ocio pasó su tope",
+                "$ 812.400"
+              ],
+              "pantallas": [
+                "inicio"
+              ]
+            },
+            {
+              "texto": "voz",
+              "fondo": "velo-1",
+              "peorFondo": null,
+              "hexTexto": "#E4E7E1",
+              "hexFondo": "#161B1E",
+              "grande": true,
+              "minimo": 3,
+              "razon": 13.90204981504455,
+              "cumple": true,
+              "translucido": false,
+              "elementos": 11,
+              "ejemplos": [
+                "1",
+                "2"
+              ],
+              "pantallas": [
+                "registro"
+              ]
+            },
+            {
+              "texto": "lienzo",
+              "fondo": "voz",
+              "peorFondo": null,
+              "hexTexto": "#0F1214",
+              "hexFondo": "#E4E7E1",
+              "grande": false,
+              "minimo": 4.5,
+              "razon": 15.055847367737364,
+              "cumple": true,
+              "translucido": false,
+              "elementos": 2,
+              "ejemplos": [
+                "Gasto",
+                "Ocio"
+              ],
+              "pantallas": [
+                "registro"
+              ]
+            }
+          ],
+          "graficos": [
+            {
+              "descripcion": "barra de categoría",
+              "color": "susurro",
+              "fondo": "velo-1",
+              "peorFondo": null,
+              "razon": 6.994687995853448,
+              "minimo": 3,
+              "cumple": true,
+              "pantalla": "inicio"
+            },
+            {
+              "descripcion": "icono de ingreso",
+              "color": "salvia",
+              "fondo": "velo-2",
+              "peorFondo": null,
+              "razon": 8.547922433003736,
+              "minimo": 3,
+              "cumple": true,
+              "pantalla": "inicio"
+            },
+            {
+              "descripcion": "icono de tope",
+              "color": "lumbre",
+              "fondo": "lienzo",
+              "peorFondo": "grano",
+              "razon": 8.562690932018851,
+              "minimo": 3,
+              "cumple": true,
+              "pantalla": "registro"
+            },
+            {
+              "descripcion": "icono del aviso de tope",
+              "color": "lumbre",
+              "fondo": "velo-1",
+              "peorFondo": null,
+              "razon": 8.579092746233625,
+              "minimo": 3,
+              "cumple": true,
+              "pantalla": "inicio"
+            },
+            {
+              "descripcion": "barra de Ocio, por encima del tope",
+              "color": "lumbre",
+              "fondo": "velo-1",
+              "peorFondo": null,
+              "razon": 8.579092746233625,
+              "minimo": 3,
+              "cumple": true,
+              "pantalla": "inicio"
+            },
+            {
+              "descripcion": "icono de gasto",
+              "color": "voz",
+              "fondo": "velo-2",
+              "peorFondo": null,
+              "razon": 12.874552208739228,
+              "minimo": 3,
+              "cumple": true,
+              "pantalla": "inicio"
+            },
+            {
+              "descripcion": "opción elegida del selector",
+              "color": "voz",
+              "fondo": "velo-2",
+              "peorFondo": null,
+              "razon": 12.874552208739228,
+              "minimo": 3,
+              "cumple": true,
+              "pantalla": "registro"
+            },
+            {
+              "descripcion": "icono de categoría sin elegir",
+              "color": "voz",
+              "fondo": "velo-2",
+              "peorFondo": null,
+              "razon": 12.874552208739228,
+              "minimo": 3,
+              "cumple": true,
+              "pantalla": "registro"
+            },
+            {
+              "descripcion": "opción de categoría elegida (relleno de voz)",
+              "color": "voz",
+              "fondo": "lienzo",
+              "peorFondo": "grano",
+              "razon": 13.875471382450847,
+              "minimo": 3,
+              "cumple": true,
+              "pantalla": "registro"
+            },
+            {
+              "descripcion": "marca del tope de Ocio",
+              "color": "voz",
+              "fondo": "velo-1",
+              "peorFondo": null,
+              "razon": 13.90204981504455,
+              "minimo": 3,
+              "cumple": true,
+              "pantalla": "inicio"
+            }
+          ],
+          "focos": [
+            {
+              "pantalla": "inicio",
+              "elemento": "a \"Resumen\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 3,
+              "color": "voz",
+              "fondo": "lienzo",
+              "razon": 13.875471382450847,
+              "cumple": true
+            },
+            {
+              "pantalla": "inicio",
+              "elemento": "a \"Historial\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 3,
+              "color": "voz",
+              "fondo": "lienzo",
+              "razon": 13.875471382450847,
+              "cumple": true
+            },
+            {
+              "pantalla": "inicio",
+              "elemento": "a \"Anotar\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 3,
+              "color": "voz",
+              "fondo": "lienzo",
+              "razon": 13.875471382450847,
+              "cumple": true
+            },
+            {
+              "pantalla": "inicio",
+              "elemento": "a \"Inicio\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 3,
+              "color": "voz",
+              "fondo": "velo-1",
+              "razon": 13.90204981504455,
+              "cumple": true
+            },
+            {
+              "pantalla": "inicio",
+              "elemento": "a \"Historial\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 3,
+              "color": "voz",
+              "fondo": "velo-1",
+              "razon": 13.90204981504455,
+              "cumple": true
+            },
+            {
+              "pantalla": "inicio",
+              "elemento": "a \"Resumen\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 3,
+              "color": "voz",
+              "fondo": "velo-1",
+              "razon": 13.90204981504455,
+              "cumple": true
+            },
+            {
+              "pantalla": "inicio",
+              "elemento": "a \"Categorías\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 3,
+              "color": "voz",
+              "fondo": "velo-1",
+              "razon": 13.90204981504455,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "a \"Cancelar y volver a Inicio\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 3,
+              "color": "voz",
+              "fondo": "lienzo",
+              "razon": 13.875471382450847,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"Gasto\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 3,
+              "color": "voz",
+              "fondo": "velo-2",
+              "razon": 12.874552208739228,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"Ingreso\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 3,
+              "color": "voz",
+              "fondo": "velo-2",
+              "razon": 12.874552208739228,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"Mercado\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 3,
+              "color": "voz",
+              "fondo": "lienzo",
+              "razon": 13.875471382450847,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"Transporte\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 3,
+              "color": "voz",
+              "fondo": "lienzo",
+              "razon": 13.875471382450847,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"Servicios\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 3,
+              "color": "voz",
+              "fondo": "lienzo",
+              "razon": 13.875471382450847,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"Salud\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 3,
+              "color": "voz",
+              "fondo": "lienzo",
+              "razon": 13.875471382450847,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"Ocio\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 3,
+              "color": "voz",
+              "fondo": "lienzo",
+              "razon": 13.875471382450847,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"Otros\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 3,
+              "color": "voz",
+              "fondo": "lienzo",
+              "razon": 13.875471382450847,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"1\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 3,
+              "color": "voz",
+              "fondo": "lienzo",
+              "razon": 13.875471382450847,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"2\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 3,
+              "color": "voz",
+              "fondo": "lienzo",
+              "razon": 13.875471382450847,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"3\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 3,
+              "color": "voz",
+              "fondo": "lienzo",
+              "razon": 13.875471382450847,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"4\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 3,
+              "color": "voz",
+              "fondo": "lienzo",
+              "razon": 13.875471382450847,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"5\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 3,
+              "color": "voz",
+              "fondo": "lienzo",
+              "razon": 13.875471382450847,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"6\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 3,
+              "color": "voz",
+              "fondo": "lienzo",
+              "razon": 13.875471382450847,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"7\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 3,
+              "color": "voz",
+              "fondo": "lienzo",
+              "razon": 13.875471382450847,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"8\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 3,
+              "color": "voz",
+              "fondo": "lienzo",
+              "razon": 13.875471382450847,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"9\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 3,
+              "color": "voz",
+              "fondo": "lienzo",
+              "razon": 13.875471382450847,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"000\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 3,
+              "color": "voz",
+              "fondo": "lienzo",
+              "razon": 13.875471382450847,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"0\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 3,
+              "color": "voz",
+              "fondo": "lienzo",
+              "razon": 13.875471382450847,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"Borrar el último dígito\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 3,
+              "color": "voz",
+              "fondo": "lienzo",
+              "razon": 13.875471382450847,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"3Guardar gasto\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 2,
+              "separacion": 3,
+              "color": "voz",
+              "fondo": "lienzo",
+              "razon": 13.875471382450847,
+              "cumple": true
+            }
+          ]
+        }
+      }
+    },
+    "cartel": {
+      "nombre": "Cartel",
+      "temas": {
+        "claro": {
+          "textos": [
+            {
+              "texto": "minio",
+              "fondo": "pliego",
+              "peorFondo": "reticula",
+              "hexTexto": "#B04410",
+              "hexFondo": "#F3F3EF",
+              "grande": true,
+              "minimo": 3,
+              "razon": 4.261613588594614,
+              "cumple": true,
+              "translucido": false,
+              "elementos": 1,
+              "ejemplos": [
+                "4"
+              ],
+              "pantallas": [
+                "inicio"
+              ]
+            },
+            {
+              "texto": "verde-alza",
+              "fondo": "pliego",
+              "peorFondo": "reticula",
+              "hexTexto": "#00704A",
+              "hexFondo": "#F3F3EF",
+              "grande": false,
+              "minimo": 4.5,
+              "razon": 4.590664874548116,
+              "cumple": true,
+              "translucido": false,
+              "elementos": 1,
+              "ejemplos": [
+                "+ $ 3.200.000"
+              ],
+              "pantallas": [
+                "inicio"
+              ]
+            },
+            {
+              "texto": "pliego",
+              "fondo": "minio",
+              "peorFondo": null,
+              "hexTexto": "#F3F3EF",
+              "hexFondo": "#B04410",
+              "grande": false,
+              "minimo": 4.5,
+              "razon": 5.129284340978327,
+              "cumple": true,
+              "translucido": false,
+              "elementos": 1,
+              "ejemplos": [
+                "4"
+              ],
+              "pantallas": [
+                "inicio"
+              ]
+            },
+            {
+              "texto": "verde-alza",
+              "fondo": "pliego",
+              "peorFondo": null,
+              "hexTexto": "#00704A",
+              "hexFondo": "#F3F3EF",
+              "grande": true,
+              "minimo": 3,
+              "razon": 5.525330949459477,
+              "cumple": true,
+              "translucido": false,
+              "elementos": 1,
+              "ejemplos": [
+                "+ $ 3.200.000"
+              ],
+              "pantallas": [
+                "inicio"
+              ]
+            },
+            {
+              "texto": "menuda",
+              "fondo": "pliego",
+              "peorFondo": "reticula",
+              "hexTexto": "#4B4B47",
+              "hexFondo": "#F3F3EF",
+              "grande": false,
+              "minimo": 4.5,
+              "razon": 6.544402504930177,
+              "cumple": true,
+              "translucido": false,
+              "elementos": 18,
+              "ejemplos": [
+                "Al miércoles 28",
+                "guardado en este teléfono · 28.10.2026 10:22"
+              ],
+              "pantallas": [
+                "inicio"
+              ]
+            },
+            {
+              "texto": "menuda",
+              "fondo": "pliego",
+              "peorFondo": null,
+              "hexTexto": "#4B4B47",
+              "hexFondo": "#F3F3EF",
+              "grande": false,
+              "minimo": 4.5,
+              "razon": 7.876852415581797,
+              "cumple": true,
+              "translucido": false,
+              "elementos": 3,
+              "ejemplos": [
+                "Historial",
+                "Resumen"
+              ],
+              "pantallas": [
+                "inicio"
+              ]
+            },
+            {
+              "texto": "imprenta / sobre-senal",
+              "fondo": "senal",
+              "peorFondo": null,
+              "hexTexto": "#111111",
+              "hexFondo": "#FFD21F",
+              "grande": false,
+              "minimo": 4.5,
+              "razon": 13.029692585170476,
+              "cumple": true,
+              "translucido": false,
+              "elementos": 2,
+              "ejemplos": [
+                "Registrar",
+                "Guardar gasto"
+              ],
+              "pantallas": [
+                "inicio",
+                "registro"
+              ]
+            },
+            {
+              "texto": "imprenta / sobre-senal",
+              "fondo": "senal",
+              "peorFondo": null,
+              "hexTexto": "#111111",
+              "hexFondo": "#FFD21F",
+              "grande": true,
+              "minimo": 3,
+              "razon": 13.029692585170476,
+              "cumple": true,
+              "translucido": false,
+              "elementos": 1,
+              "ejemplos": [
+                "3"
+              ],
+              "pantallas": [
+                "registro"
+              ]
+            },
+            {
+              "texto": "imprenta / sobre-senal",
+              "fondo": "pliego",
+              "peorFondo": "reticula",
+              "hexTexto": "#111111",
+              "hexFondo": "#F3F3EF",
+              "grande": false,
+              "minimo": 4.5,
+              "razon": 14.103163990231376,
+              "cumple": true,
+              "translucido": false,
+              "elementos": 29,
+              "ejemplos": [
+                "10:24",
+                "Te quedan"
+              ],
+              "pantallas": [
+                "inicio",
+                "registro"
+              ]
+            },
+            {
+              "texto": "imprenta / sobre-senal",
+              "fondo": "pliego",
+              "peorFondo": "reticula",
+              "hexTexto": "#111111",
+              "hexFondo": "#F3F3EF",
+              "grande": true,
+              "minimo": 3,
+              "razon": 14.103163990231376,
+              "cumple": true,
+              "translucido": false,
+              "elementos": 15,
+              "ejemplos": [
+                "Octubre 2026",
+                "$ 1.054.700"
+              ],
+              "pantallas": [
+                "inicio",
+                "registro"
+              ]
+            },
+            {
+              "texto": "imprenta / sobre-senal",
+              "fondo": "pliego",
+              "peorFondo": null,
+              "hexTexto": "#111111",
+              "hexFondo": "#F3F3EF",
+              "grande": false,
+              "minimo": 4.5,
+              "razon": 16.974588781804375,
+              "cumple": true,
+              "translucido": false,
+              "elementos": 4,
+              "ejemplos": [
+                "Ingresos",
+                "Gastos"
+              ],
+              "pantallas": [
+                "inicio"
+              ]
+            },
+            {
+              "texto": "imprenta / sobre-senal",
+              "fondo": "pliego",
+              "peorFondo": null,
+              "hexTexto": "#111111",
+              "hexFondo": "#F3F3EF",
+              "grande": true,
+              "minimo": 3,
+              "razon": 16.974588781804375,
+              "cumple": true,
+              "translucido": false,
+              "elementos": 12,
+              "ejemplos": [
+                "− $ 2.145.300",
+                "1"
+              ],
+              "pantallas": [
+                "inicio",
+                "registro"
+              ]
+            },
+            {
+              "texto": "pliego",
+              "fondo": "imprenta / sobre-senal",
+              "peorFondo": null,
+              "hexTexto": "#F3F3EF",
+              "hexFondo": "#111111",
+              "grande": false,
+              "minimo": 4.5,
+              "razon": 16.974588781804375,
+              "cumple": true,
+              "translucido": false,
+              "elementos": 8,
+              "ejemplos": [
+                "1",
+                "2"
+              ],
+              "pantallas": [
+                "inicio",
+                "registro"
+              ]
+            }
+          ],
+          "graficos": [
+            {
+              "descripcion": "segmento de Ocio, por encima del tope",
+              "color": "minio",
+              "fondo": "pliego",
+              "peorFondo": "reticula",
+              "razon": 4.261613588594614,
+              "minimo": 3,
+              "cumple": true,
+              "pantalla": "inicio"
+            },
+            {
+              "descripcion": "franja de minio de la nota de tope",
+              "color": "minio",
+              "fondo": "pliego",
+              "peorFondo": "reticula",
+              "razon": 4.261613588594614,
+              "minimo": 3,
+              "cumple": true,
+              "pantalla": "registro"
+            },
+            {
+              "descripcion": "icono de ingreso",
+              "color": "verde-alza",
+              "fondo": "pliego",
+              "peorFondo": "reticula",
+              "razon": 4.590664874548116,
+              "minimo": 3,
+              "cumple": true,
+              "pantalla": "inicio"
+            },
+            {
+              "descripcion": "icono del aviso de tope",
+              "color": "minio",
+              "fondo": "pliego",
+              "peorFondo": null,
+              "razon": 5.129284340978327,
+              "minimo": 3,
+              "cumple": true,
+              "pantalla": "inicio"
+            },
+            {
+              "descripcion": "segmento de categoría",
+              "color": "imprenta / sobre-senal",
+              "fondo": "pliego",
+              "peorFondo": "reticula",
+              "razon": 14.103163990231376,
+              "minimo": 3,
+              "cumple": true,
+              "pantalla": "inicio"
+            },
+            {
+              "descripcion": "icono de gasto",
+              "color": "imprenta / sobre-senal",
+              "fondo": "pliego",
+              "peorFondo": "reticula",
+              "razon": 14.103163990231376,
+              "minimo": 3,
+              "cumple": true,
+              "pantalla": "inicio"
+            },
+            {
+              "descripcion": "borde del bloque de acción",
+              "color": "imprenta / sobre-senal",
+              "fondo": "pliego",
+              "peorFondo": "reticula",
+              "razon": 14.103163990231376,
+              "minimo": 3,
+              "cumple": true,
+              "pantalla": "inicio"
+            },
+            {
+              "descripcion": "borde del botón cerrar",
+              "color": "imprenta / sobre-senal",
+              "fondo": "pliego",
+              "peorFondo": "reticula",
+              "razon": 14.103163990231376,
+              "minimo": 3,
+              "cumple": true,
+              "pantalla": "registro"
+            },
+            {
+              "descripcion": "opción elegida (relleno de imprenta)",
+              "color": "imprenta / sobre-senal",
+              "fondo": "pliego",
+              "peorFondo": "reticula",
+              "razon": 14.103163990231376,
+              "minimo": 3,
+              "cumple": true,
+              "pantalla": "registro"
+            },
+            {
+              "descripcion": "categoría elegida (relleno de imprenta)",
+              "color": "imprenta / sobre-senal",
+              "fondo": "pliego",
+              "peorFondo": "reticula",
+              "razon": 14.103163990231376,
+              "minimo": 3,
+              "cumple": true,
+              "pantalla": "registro"
+            }
+          ],
+          "focos": [
+            {
+              "pantalla": "inicio",
+              "elemento": "a \"Resumen\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 3,
+              "separacion": 2,
+              "color": "imprenta / sobre-senal",
+              "fondo": "pliego",
+              "razon": 14.103163990231376,
+              "cumple": true
+            },
+            {
+              "pantalla": "inicio",
+              "elemento": "a \"Historial\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 3,
+              "separacion": 2,
+              "color": "imprenta / sobre-senal",
+              "fondo": "pliego",
+              "razon": 14.103163990231376,
+              "cumple": true
+            },
+            {
+              "pantalla": "inicio",
+              "elemento": "a \"Registrar\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 3,
+              "separacion": 2,
+              "color": "imprenta / sobre-senal",
+              "fondo": "pliego",
+              "razon": 14.103163990231376,
+              "cumple": true
+            },
+            {
+              "pantalla": "inicio",
+              "elemento": "a \"Inicio\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 3,
+              "separacion": 2,
+              "color": "imprenta / sobre-senal",
+              "fondo": "pliego",
+              "razon": 16.974588781804375,
+              "cumple": true
+            },
+            {
+              "pantalla": "inicio",
+              "elemento": "a \"Historial\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 3,
+              "separacion": 2,
+              "color": "imprenta / sobre-senal",
+              "fondo": "pliego",
+              "razon": 16.974588781804375,
+              "cumple": true
+            },
+            {
+              "pantalla": "inicio",
+              "elemento": "a \"Resumen\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 3,
+              "separacion": 2,
+              "color": "imprenta / sobre-senal",
+              "fondo": "pliego",
+              "razon": 16.974588781804375,
+              "cumple": true
+            },
+            {
+              "pantalla": "inicio",
+              "elemento": "a \"Categorías\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 3,
+              "separacion": 2,
+              "color": "imprenta / sobre-senal",
+              "fondo": "pliego",
+              "razon": 16.974588781804375,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "a \"Cancelar y volver a Inicio\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 3,
+              "separacion": 2,
+              "color": "imprenta / sobre-senal",
+              "fondo": "pliego",
+              "razon": 14.103163990231376,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"Gasto\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 3,
+              "separacion": 2,
+              "color": "imprenta / sobre-senal",
+              "fondo": "pliego",
+              "razon": 14.103163990231376,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"Ingreso\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 3,
+              "separacion": 2,
+              "color": "imprenta / sobre-senal",
+              "fondo": "pliego",
+              "razon": 14.103163990231376,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"Mercado\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 3,
+              "separacion": 2,
+              "color": "imprenta / sobre-senal",
+              "fondo": "pliego",
+              "razon": 14.103163990231376,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"Transporte\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 3,
+              "separacion": 2,
+              "color": "imprenta / sobre-senal",
+              "fondo": "pliego",
+              "razon": 14.103163990231376,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"Servicios\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 3,
+              "separacion": 2,
+              "color": "imprenta / sobre-senal",
+              "fondo": "pliego",
+              "razon": 14.103163990231376,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"Salud\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 3,
+              "separacion": 2,
+              "color": "imprenta / sobre-senal",
+              "fondo": "pliego",
+              "razon": 14.103163990231376,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"Ocio\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 3,
+              "separacion": 2,
+              "color": "imprenta / sobre-senal",
+              "fondo": "pliego",
+              "razon": 14.103163990231376,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"Otros\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 3,
+              "separacion": 2,
+              "color": "imprenta / sobre-senal",
+              "fondo": "pliego",
+              "razon": 14.103163990231376,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"1\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 3,
+              "separacion": 2,
+              "color": "imprenta / sobre-senal",
+              "fondo": "pliego",
+              "razon": 14.103163990231376,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"2\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 3,
+              "separacion": 2,
+              "color": "imprenta / sobre-senal",
+              "fondo": "pliego",
+              "razon": 14.103163990231376,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"3\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 3,
+              "separacion": 2,
+              "color": "imprenta / sobre-senal",
+              "fondo": "pliego",
+              "razon": 14.103163990231376,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"4\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 3,
+              "separacion": 2,
+              "color": "imprenta / sobre-senal",
+              "fondo": "pliego",
+              "razon": 14.103163990231376,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"5\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 3,
+              "separacion": 2,
+              "color": "imprenta / sobre-senal",
+              "fondo": "pliego",
+              "razon": 14.103163990231376,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"6\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 3,
+              "separacion": 2,
+              "color": "imprenta / sobre-senal",
+              "fondo": "pliego",
+              "razon": 14.103163990231376,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"7\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 3,
+              "separacion": 2,
+              "color": "imprenta / sobre-senal",
+              "fondo": "pliego",
+              "razon": 14.103163990231376,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"8\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 3,
+              "separacion": 2,
+              "color": "imprenta / sobre-senal",
+              "fondo": "pliego",
+              "razon": 14.103163990231376,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"9\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 3,
+              "separacion": 2,
+              "color": "imprenta / sobre-senal",
+              "fondo": "pliego",
+              "razon": 14.103163990231376,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"000\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 3,
+              "separacion": 2,
+              "color": "imprenta / sobre-senal",
+              "fondo": "pliego",
+              "razon": 14.103163990231376,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"0\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 3,
+              "separacion": 2,
+              "color": "imprenta / sobre-senal",
+              "fondo": "pliego",
+              "razon": 14.103163990231376,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"Borrar el último dígito\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 3,
+              "separacion": 2,
+              "color": "imprenta / sobre-senal",
+              "fondo": "pliego",
+              "razon": 14.103163990231376,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"3Guardar gasto\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 3,
+              "separacion": 2,
+              "color": "imprenta / sobre-senal",
+              "fondo": "pliego",
+              "razon": 14.103163990231376,
+              "cumple": true
+            }
+          ]
+        },
+        "oscuro": {
+          "textos": [
+            {
+              "texto": "minio",
+              "fondo": "pliego",
+              "peorFondo": "reticula",
+              "hexTexto": "#FF8A4C",
+              "hexFondo": "#101010",
+              "grande": true,
+              "minimo": 3,
+              "razon": 6.7412586768964005,
+              "cumple": true,
+              "translucido": false,
+              "elementos": 1,
+              "ejemplos": [
+                "4"
+              ],
+              "pantallas": [
+                "inicio"
+              ]
+            },
+            {
+              "texto": "menuda",
+              "fondo": "pliego",
+              "peorFondo": "reticula",
+              "hexTexto": "#B3B3AC",
+              "hexFondo": "#101010",
+              "grande": false,
+              "minimo": 4.5,
+              "razon": 7.46753867421317,
+              "cumple": true,
+              "translucido": false,
+              "elementos": 18,
+              "ejemplos": [
+                "Al miércoles 28",
+                "guardado en este teléfono · 28.10.2026 10:22"
+              ],
+              "pantallas": [
+                "inicio"
+              ]
+            },
+            {
+              "texto": "pliego",
+              "fondo": "minio",
+              "peorFondo": null,
+              "hexTexto": "#101010",
+              "hexFondo": "#FF8A4C",
+              "grande": false,
+              "minimo": 4.5,
+              "razon": 8.147431102879032,
+              "cumple": true,
+              "translucido": false,
+              "elementos": 1,
+              "ejemplos": [
+                "4"
+              ],
+              "pantallas": [
+                "inicio"
+              ]
+            },
+            {
+              "texto": "verde-alza",
+              "fondo": "pliego",
+              "peorFondo": "reticula",
+              "hexTexto": "#4FD39A",
+              "hexFondo": "#101010",
+              "grande": false,
+              "minimo": 4.5,
+              "razon": 8.334424136081347,
+              "cumple": true,
+              "translucido": false,
+              "elementos": 1,
+              "ejemplos": [
+                "+ $ 3.200.000"
+              ],
+              "pantallas": [
+                "inicio"
+              ]
+            },
+            {
+              "texto": "menuda",
+              "fondo": "pliego",
+              "peorFondo": null,
+              "hexTexto": "#B3B3AC",
+              "hexFondo": "#101010",
+              "grande": false,
+              "minimo": 4.5,
+              "razon": 9.025207275423387,
+              "cumple": true,
+              "translucido": false,
+              "elementos": 3,
+              "ejemplos": [
+                "Historial",
+                "Resumen"
+              ],
+              "pantallas": [
+                "inicio"
+              ]
+            },
+            {
+              "texto": "verde-alza",
+              "fondo": "pliego",
+              "peorFondo": null,
+              "hexTexto": "#4FD39A",
+              "hexFondo": "#101010",
+              "grande": true,
+              "minimo": 3,
+              "razon": 10.072918083327012,
+              "cumple": true,
+              "translucido": false,
+              "elementos": 1,
+              "ejemplos": [
+                "+ $ 3.200.000"
+              ],
+              "pantallas": [
+                "inicio"
+              ]
+            },
+            {
+              "texto": "sobre-senal",
+              "fondo": "senal",
+              "peorFondo": null,
+              "hexTexto": "#111111",
+              "hexFondo": "#FFD21F",
+              "grande": false,
+              "minimo": 4.5,
+              "razon": 13.029692585170476,
+              "cumple": true,
+              "translucido": false,
+              "elementos": 2,
+              "ejemplos": [
+                "Registrar",
+                "Guardar gasto"
+              ],
+              "pantallas": [
+                "inicio",
+                "registro"
+              ]
+            },
+            {
+              "texto": "sobre-senal",
+              "fondo": "senal",
+              "peorFondo": null,
+              "hexTexto": "#111111",
+              "hexFondo": "#FFD21F",
+              "grande": true,
+              "minimo": 3,
+              "razon": 13.029692585170476,
+              "cumple": true,
+              "translucido": false,
+              "elementos": 1,
+              "ejemplos": [
+                "3"
+              ],
+              "pantallas": [
+                "registro"
+              ]
+            },
+            {
+              "texto": "imprenta",
+              "fondo": "pliego",
+              "peorFondo": "reticula",
+              "hexTexto": "#F1F1EC",
+              "hexFondo": "#101010",
+              "grande": false,
+              "minimo": 4.5,
+              "razon": 13.894857111041404,
+              "cumple": true,
+              "translucido": false,
+              "elementos": 29,
+              "ejemplos": [
+                "10:24",
+                "Te quedan"
+              ],
+              "pantallas": [
+                "inicio",
+                "registro"
+              ]
+            },
+            {
+              "texto": "imprenta",
+              "fondo": "pliego",
+              "peorFondo": "reticula",
+              "hexTexto": "#F1F1EC",
+              "hexFondo": "#101010",
+              "grande": true,
+              "minimo": 3,
+              "razon": 13.894857111041404,
+              "cumple": true,
+              "translucido": false,
+              "elementos": 15,
+              "ejemplos": [
+                "Octubre 2026",
+                "$ 1.054.700"
+              ],
+              "pantallas": [
+                "inicio",
+                "registro"
+              ]
+            },
+            {
+              "texto": "imprenta",
+              "fondo": "pliego",
+              "peorFondo": null,
+              "hexTexto": "#F1F1EC",
+              "hexFondo": "#101010",
+              "grande": false,
+              "minimo": 4.5,
+              "razon": 16.79321272517583,
+              "cumple": true,
+              "translucido": false,
+              "elementos": 4,
+              "ejemplos": [
+                "Ingresos",
+                "Gastos"
+              ],
+              "pantallas": [
+                "inicio"
+              ]
+            },
+            {
+              "texto": "imprenta",
+              "fondo": "pliego",
+              "peorFondo": null,
+              "hexTexto": "#F1F1EC",
+              "hexFondo": "#101010",
+              "grande": true,
+              "minimo": 3,
+              "razon": 16.79321272517583,
+              "cumple": true,
+              "translucido": false,
+              "elementos": 12,
+              "ejemplos": [
+                "− $ 2.145.300",
+                "1"
+              ],
+              "pantallas": [
+                "inicio",
+                "registro"
+              ]
+            },
+            {
+              "texto": "pliego",
+              "fondo": "imprenta",
+              "peorFondo": null,
+              "hexTexto": "#101010",
+              "hexFondo": "#F1F1EC",
+              "grande": false,
+              "minimo": 4.5,
+              "razon": 16.79321272517583,
+              "cumple": true,
+              "translucido": false,
+              "elementos": 8,
+              "ejemplos": [
+                "1",
+                "2"
+              ],
+              "pantallas": [
+                "inicio",
+                "registro"
+              ]
+            }
+          ],
+          "graficos": [
+            {
+              "descripcion": "segmento de Ocio, por encima del tope",
+              "color": "minio",
+              "fondo": "pliego",
+              "peorFondo": "reticula",
+              "razon": 6.7412586768964005,
+              "minimo": 3,
+              "cumple": true,
+              "pantalla": "inicio"
+            },
+            {
+              "descripcion": "franja de minio de la nota de tope",
+              "color": "minio",
+              "fondo": "pliego",
+              "peorFondo": "reticula",
+              "razon": 6.7412586768964005,
+              "minimo": 3,
+              "cumple": true,
+              "pantalla": "registro"
+            },
+            {
+              "descripcion": "icono del aviso de tope",
+              "color": "minio",
+              "fondo": "pliego",
+              "peorFondo": null,
+              "razon": 8.147431102879032,
+              "minimo": 3,
+              "cumple": true,
+              "pantalla": "inicio"
+            },
+            {
+              "descripcion": "icono de ingreso",
+              "color": "verde-alza",
+              "fondo": "pliego",
+              "peorFondo": "reticula",
+              "razon": 8.334424136081347,
+              "minimo": 3,
+              "cumple": true,
+              "pantalla": "inicio"
+            },
+            {
+              "descripcion": "segmento de categoría",
+              "color": "imprenta",
+              "fondo": "pliego",
+              "peorFondo": "reticula",
+              "razon": 13.894857111041404,
+              "minimo": 3,
+              "cumple": true,
+              "pantalla": "inicio"
+            },
+            {
+              "descripcion": "icono de gasto",
+              "color": "imprenta",
+              "fondo": "pliego",
+              "peorFondo": "reticula",
+              "razon": 13.894857111041404,
+              "minimo": 3,
+              "cumple": true,
+              "pantalla": "inicio"
+            },
+            {
+              "descripcion": "borde del bloque de acción",
+              "color": "imprenta",
+              "fondo": "pliego",
+              "peorFondo": "reticula",
+              "razon": 13.894857111041404,
+              "minimo": 3,
+              "cumple": true,
+              "pantalla": "inicio"
+            },
+            {
+              "descripcion": "borde del botón cerrar",
+              "color": "imprenta",
+              "fondo": "pliego",
+              "peorFondo": "reticula",
+              "razon": 13.894857111041404,
+              "minimo": 3,
+              "cumple": true,
+              "pantalla": "registro"
+            },
+            {
+              "descripcion": "opción elegida (relleno de imprenta)",
+              "color": "imprenta",
+              "fondo": "pliego",
+              "peorFondo": "reticula",
+              "razon": 13.894857111041404,
+              "minimo": 3,
+              "cumple": true,
+              "pantalla": "registro"
+            },
+            {
+              "descripcion": "categoría elegida (relleno de imprenta)",
+              "color": "imprenta",
+              "fondo": "pliego",
+              "peorFondo": "reticula",
+              "razon": 13.894857111041404,
+              "minimo": 3,
+              "cumple": true,
+              "pantalla": "registro"
+            }
+          ],
+          "focos": [
+            {
+              "pantalla": "inicio",
+              "elemento": "a \"Resumen\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 3,
+              "separacion": 2,
+              "color": "imprenta",
+              "fondo": "pliego",
+              "razon": 13.894857111041404,
+              "cumple": true
+            },
+            {
+              "pantalla": "inicio",
+              "elemento": "a \"Historial\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 3,
+              "separacion": 2,
+              "color": "imprenta",
+              "fondo": "pliego",
+              "razon": 13.894857111041404,
+              "cumple": true
+            },
+            {
+              "pantalla": "inicio",
+              "elemento": "a \"Registrar\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 3,
+              "separacion": 2,
+              "color": "imprenta",
+              "fondo": "pliego",
+              "razon": 13.894857111041404,
+              "cumple": true
+            },
+            {
+              "pantalla": "inicio",
+              "elemento": "a \"Inicio\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 3,
+              "separacion": 2,
+              "color": "imprenta",
+              "fondo": "pliego",
+              "razon": 16.79321272517583,
+              "cumple": true
+            },
+            {
+              "pantalla": "inicio",
+              "elemento": "a \"Historial\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 3,
+              "separacion": 2,
+              "color": "imprenta",
+              "fondo": "pliego",
+              "razon": 16.79321272517583,
+              "cumple": true
+            },
+            {
+              "pantalla": "inicio",
+              "elemento": "a \"Resumen\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 3,
+              "separacion": 2,
+              "color": "imprenta",
+              "fondo": "pliego",
+              "razon": 16.79321272517583,
+              "cumple": true
+            },
+            {
+              "pantalla": "inicio",
+              "elemento": "a \"Categorías\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 3,
+              "separacion": 2,
+              "color": "imprenta",
+              "fondo": "pliego",
+              "razon": 16.79321272517583,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "a \"Cancelar y volver a Inicio\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 3,
+              "separacion": 2,
+              "color": "imprenta",
+              "fondo": "pliego",
+              "razon": 13.894857111041404,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"Gasto\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 3,
+              "separacion": 2,
+              "color": "imprenta",
+              "fondo": "pliego",
+              "razon": 13.894857111041404,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"Ingreso\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 3,
+              "separacion": 2,
+              "color": "imprenta",
+              "fondo": "pliego",
+              "razon": 13.894857111041404,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"Mercado\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 3,
+              "separacion": 2,
+              "color": "imprenta",
+              "fondo": "pliego",
+              "razon": 13.894857111041404,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"Transporte\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 3,
+              "separacion": 2,
+              "color": "imprenta",
+              "fondo": "pliego",
+              "razon": 13.894857111041404,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"Servicios\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 3,
+              "separacion": 2,
+              "color": "imprenta",
+              "fondo": "pliego",
+              "razon": 13.894857111041404,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"Salud\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 3,
+              "separacion": 2,
+              "color": "imprenta",
+              "fondo": "pliego",
+              "razon": 13.894857111041404,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"Ocio\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 3,
+              "separacion": 2,
+              "color": "imprenta",
+              "fondo": "pliego",
+              "razon": 13.894857111041404,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"Otros\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 3,
+              "separacion": 2,
+              "color": "imprenta",
+              "fondo": "pliego",
+              "razon": 13.894857111041404,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"1\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 3,
+              "separacion": 2,
+              "color": "imprenta",
+              "fondo": "pliego",
+              "razon": 13.894857111041404,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"2\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 3,
+              "separacion": 2,
+              "color": "imprenta",
+              "fondo": "pliego",
+              "razon": 13.894857111041404,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"3\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 3,
+              "separacion": 2,
+              "color": "imprenta",
+              "fondo": "pliego",
+              "razon": 13.894857111041404,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"4\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 3,
+              "separacion": 2,
+              "color": "imprenta",
+              "fondo": "pliego",
+              "razon": 13.894857111041404,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"5\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 3,
+              "separacion": 2,
+              "color": "imprenta",
+              "fondo": "pliego",
+              "razon": 13.894857111041404,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"6\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 3,
+              "separacion": 2,
+              "color": "imprenta",
+              "fondo": "pliego",
+              "razon": 13.894857111041404,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"7\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 3,
+              "separacion": 2,
+              "color": "imprenta",
+              "fondo": "pliego",
+              "razon": 13.894857111041404,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"8\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 3,
+              "separacion": 2,
+              "color": "imprenta",
+              "fondo": "pliego",
+              "razon": 13.894857111041404,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"9\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 3,
+              "separacion": 2,
+              "color": "imprenta",
+              "fondo": "pliego",
+              "razon": 13.894857111041404,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"000\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 3,
+              "separacion": 2,
+              "color": "imprenta",
+              "fondo": "pliego",
+              "razon": 13.894857111041404,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"0\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 3,
+              "separacion": 2,
+              "color": "imprenta",
+              "fondo": "pliego",
+              "razon": 13.894857111041404,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"Borrar el último dígito\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 3,
+              "separacion": 2,
+              "color": "imprenta",
+              "fondo": "pliego",
+              "razon": 13.894857111041404,
+              "cumple": true
+            },
+            {
+              "pantalla": "registro",
+              "elemento": "button \"3Guardar gasto\"",
+              "visibleFoco": true,
+              "estilo": "solid",
+              "ancho": 3,
+              "separacion": 2,
+              "color": "imprenta",
+              "fondo": "pliego",
+              "razon": 13.894857111041404,
+              "cumple": true
+            }
+          ]
+        }
+      }
+    }
+  }
+}

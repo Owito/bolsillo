@@ -1,0 +1,131 @@
+{
+  "nombre": "Sereno",
+  "slug": "sereno",
+  "version": "0.1.0",
+  "concepto": "Para revisar las cuentas de noche, al final del día, sin que la pantalla grite. Oscuro primero: grafito profundo, texto de luna y un solo acento cálido, la lumbre, que marca lo único que te pide algo: anotar, y el tope que pasaste. Todo lo demás baja la voz.",
+  "tension": {
+    "elemento": "El saldo en serif itálica",
+    "donde": "Inicio, cifra del saldo",
+    "descripcion": "Toda la interfaz habla en Manrope, una grotesca geométrica; solo el saldo está escrito en Instrument Serif itálica, como una cifra anotada con buena letra. Es la única serif y la única itálica de la dirección, y cae justo sobre el número que importa."
+  },
+  "color": {
+    "lienzo": { "claro": "#EEF1EE", "oscuro": "#0F1214", "rol": "fondo", "porque": "Grafito con un dejo verde. No es el gris azulado ni el morado de los temas oscuros por defecto. En claro, una niebla verdosa que mantiene la misma temperatura." },
+    "grano": { "claro": "#E5E9E5", "oscuro": "#171B1E", "rol": "textura: grano fino", "porque": "Puntos apenas más claros que el lienzo: rompen la lisura del negro digital sin dibujar nada. Se mide como peor caso del fondo." },
+    "velo-1": { "claro": "#E7EBE7", "oscuro": "#161B1E", "rol": "superficie baja: tarjetas, barra de navegación", "porque": "Primer escalón de elevación tonal: un poco más cerca de ti, un poco más claro (en oscuro)." },
+    "velo-2": { "claro": "#DFE5E0", "oscuro": "#1C2226", "rol": "superficie media: opciones, teclas, contenedor de iconos", "porque": "Segundo escalón: lo que se toca está un tono más arriba que lo que se lee." },
+    "velo-3": { "claro": "#D5DCD7", "oscuro": "#252C31", "rol": "superficie alta: selector y estados presionados", "porque": "Tercer escalón, solo para lo que está activo o bajo el dedo." },
+    "voz": { "claro": "#13181B", "oscuro": "#E4E7E1", "rol": "texto principal, opción elegida, foco", "porque": "Blanco de luna apagado: en fondo oscuro el blanco puro hace halo y cansa. La opción elegida se invierte a voz para no gastar el acento." },
+    "susurro": { "claro": "#4F5A5F", "oscuro": "#9DA6A9", "rol": "texto secundario y barras del gráfico", "porque": "Lo que acompaña habla bajo, pero supera 4,5:1 en todas las superficies donde aparece." },
+    "hilo": { "claro": "#CBD2CE", "oscuro": "#2A3237", "rol": "separadores decorativos", "porque": "Casi invisible a propósito; casi no se usa, porque aquí separa el tono y no la línea." },
+    "contorno": { "claro": "#76828A", "oscuro": "#66737A", "rol": "borde de controles", "porque": "Para el control que no tiene relleno propio; llega a 3:1 contra lienzo y velos." },
+    "lumbre": { "claro": "#9A4F0E", "oscuro": "#F2A65A", "rol": "acción principal y aviso de tope", "porque": "El único color cálido de la interfaz, una vela en la penumbra. En oscuro es albaricoque; en claro se quema a un ámbar oscuro para seguir legible como texto. Solo aparece en lo que te pide algo." },
+    "sobre-lumbre": { "claro": "#FFF4E6", "oscuro": "#2B1704", "rol": "texto e icono sobre la lumbre", "porque": "La tinta del botón cambia con el tema porque la lumbre también cambia: nunca se cruza un token fijo con uno de tema." },
+    "salvia": { "claro": "#2C6A45", "oscuro": "#8CCBA0", "rol": "ingreso", "porque": "Verde apagado, sin brillo: el ingreso se celebra en voz baja. Siempre con + y con la flecha que entra al bolsillo." },
+    "coral": { "claro": "#A8322B", "oscuro": "#F4A0A0", "rol": "error de validación", "porque": "Rosa coral, separado de la lumbre en tono y en uso: el error es raro y no compite con la acción." }
+  },
+  "notaMaterial3": "Es un tema de un solo acento: `primary` es la lumbre y casi todo lo demás son superficies tonales (`surfaceContainerLow`, `surfaceContainer`, `surfaceContainerHigh`). La opción elegida usa `onSurface` como relleno (inversión), no `primary`, para que el acento siga significando acción. Los roles propios van en un `CompositionLocal`.",
+  "material3": {
+    "primary": "lumbre",
+    "onPrimary": "sobre-lumbre",
+    "surface": "lienzo",
+    "onSurface": "voz",
+    "onSurfaceVariant": "susurro",
+    "surfaceContainerLow": "velo-1",
+    "surfaceContainer": "velo-2",
+    "surfaceContainerHigh": "velo-3",
+    "outline": "contorno",
+    "outlineVariant": "hilo",
+    "error": "coral",
+    "onError": "lienzo"
+  },
+  "propios": {
+    "ingreso": "salvia",
+    "gasto": "voz",
+    "alertaTope": "lumbre",
+    "alertaTopeContenedor": "velo-1",
+    "onAlertaTopeContenedor": "voz",
+    "foco": "voz"
+  },
+  "tipografia": {
+    "familias": {
+      "manrope": {
+        "nombre": "Manrope",
+        "pila": "'Manrope', 'Segoe UI', sans-serif",
+        "autoria": "Mikhail Sharanda",
+        "archivos": [{ "ruta": "manrope/manrope-latin-wght-normal.woff2", "estilo": "normal", "peso": "200 800" }],
+        "ejes": "variable: wght 200 a 800; cifras tabulares (tnum)",
+        "licencia": "SIL Open Font License 1.1",
+        "licenciaArchivo": "fuentes/manrope/OFL.txt",
+        "porque": "Grotesca geométrica de formas abiertas y terminales suaves: calmada sin verse infantil. No es Inter ni Roboto: tiene la a y la g más redondas, que en oscuro se leen sin esfuerzo. Trae cifras tabulares para los montos."
+      },
+      "instrument-serif": {
+        "nombre": "Instrument Serif",
+        "pila": "'Instrument Serif', Georgia, serif",
+        "autoria": "Rodrigo Fuenzalida y Jordan Egstad",
+        "archivos": [{ "ruta": "instrument-serif/instrument-serif-latin-400-italic.woff2", "estilo": "italic", "peso": "400" }],
+        "ejes": "estática, solo itálica 400; sin cifras tabulares (no hacen falta: es una sola cifra)",
+        "licencia": "SIL Open Font License 1.1",
+        "licenciaArchivo": "fuentes/instrument-serif/OFL.txt",
+        "porque": "Serif condensada de contraste alto. Se usa en un único rol, el saldo: es el elemento de tensión. Se empaqueta solo la itálica para no cargar lo que no se usa."
+      }
+    },
+    "roles": {
+      "saldo": { "familia": "instrument-serif", "estilo": "italic", "peso": 400, "tamano": 3.75, "tope": "16vw", "interlinea": 1, "espaciado": "-0.01em", "uso": "Cifra del saldo en Inicio", "porque": "La única serif e itálica de la app: el saldo se lee como algo escrito, no como un dato más." },
+      "titular": { "familia": "manrope", "peso": 700, "tamano": 1.25, "interlinea": 1.2, "espaciado": "-0.01em", "uso": "Mes y título de pantalla", "porque": "Titular pequeño a propósito: aquí el protagonista es el saldo, no el encabezado." },
+      "cifra-grande": { "familia": "manrope", "peso": 600, "tamano": 3.25, "tope": "14vw", "interlinea": 1.05, "espaciado": "-0.03em", "rasgos": "\"tnum\" 1", "uso": "Monto que se escribe en Registro", "porque": "Tabular para que los dígitos no salten mientras se teclea; tracking cerrado porque a 52 sp la grotesca se abre demasiado." },
+      "cifra": { "familia": "manrope", "peso": 600, "tamano": 1, "interlinea": 1.3, "rasgos": "\"tnum\" 1", "uso": "Montos de listas y del balance", "porque": "Peso 600 para que la cifra pese más que su descripción sin subir de tamaño." },
+      "cuerpo": { "familia": "manrope", "peso": 500, "tamano": 1, "interlinea": 1.4, "uso": "Descripciones", "porque": "500 y no 400: en oscuro los trazos finos se adelgazan a la vista." },
+      "etiqueta": { "familia": "manrope", "peso": 600, "tamano": 0.8125, "interlinea": 1.3, "espaciado": "0.02em", "uso": "Etiquetas y pasos", "porque": "Pequeña y espaciada: se lee como rótulo, no como texto." },
+      "nota": { "familia": "manrope", "peso": 500, "tamano": 0.875, "interlinea": 1.4, "rasgos": "\"tnum\" 1", "uso": "Notas, categoría de un movimiento, avisos", "porque": "El texto de apoyo nunca baja de 14 sp en esta dirección: el oscuro castiga lo diminuto." },
+      "opcion": { "familia": "manrope", "peso": 600, "tamano": 0.875, "interlinea": 1.2, "uso": "Nombre de la categoría en las opciones", "porque": "Cabe en tres columnas a 360 dp y pasa a dos cuando el texto crece." },
+      "tecla": { "familia": "manrope", "peso": 500, "tamano": 1.5, "interlinea": 1, "rasgos": "\"tnum\" 1", "uso": "Dígitos del teclado propio", "porque": "Mismo peso que el monto escrito: el teclado y la cifra hablan igual." },
+      "boton": { "familia": "manrope", "peso": 700, "tamano": 1, "interlinea": 1.2, "uso": "Botones", "porque": "La única palabra en 700 de cada pantalla es la acción." },
+      "navegacion": { "familia": "manrope", "peso": 600, "tamano": 0.75, "interlinea": 1.2, "uso": "Etiquetas de la barra inferior", "porque": "Las etiquetas siempre visibles; pequeñas porque la barra no debe competir." }
+    },
+    "escala": {
+      "pasos": [12, 13, 14, 16, 20, 24, 52, 60],
+      "porque": "Salto grande y pocos pasos: casi todo vive entre 12 y 20; solo dos cifras son grandes. El salto sin intermedios deja una sola cosa protagonista y el resto en voz baja."
+    }
+  },
+  "forma": {
+    "radio-velo": { "valor": "28px", "porque": "Tarjetas grandes: curva amplia, como guijarro. La curva crece con el tamaño del objeto." },
+    "radio-opcion": { "valor": "18px", "porque": "Opciones y teclas: objetos medianos, curva media." },
+    "radio-icono": { "valor": "14px", "porque": "Contenedor de icono de 40 dp: cuadrado suave, no círculo, para no confundirse con un botón." },
+    "radio-pastilla": { "valor": "999px", "porque": "Botones, selector de tipo y acción principal: la forma más blanda para lo que se pulsa." },
+    "borde-aviso": { "valor": "1px", "porque": "El aviso de tope es la única superficie con borde, y el borde es de lumbre: se nota por el acento, no por el tamaño." },
+    "foco-anillo": { "valor": "2px", "porque": "Anillo de voz a 3 dp del control: en oscuro, lo más claro es lo que tiene el foco." }
+  },
+  "luz": {
+    "decision": "Elevación tonal, cero sombras: entre más cerca de ti está una superficie, más clara (velo 1, 2 y 3 en oscuro; más oscura en claro). En un fondo oscuro una sombra no se ve, así que la luz la pone el tono. En Compose: `tonalElevation` sobre los velos y `shadowElevation` en 0.",
+    "sombras": {}
+  },
+  "textura": {
+    "decision": "Grano fino: mosaico SVG de puntos de 1 dp en `grano` sobre `lienzo`, como papel fotográfico mate. Solo en el fondo; las tarjetas y teclas son lisas para que el grano se lea como ambiente y no como suciedad. El contraste se calcula también contra el color del grano.",
+    "colores": ["grano"],
+    "plantilla": "<svg xmlns='http://www.w3.org/2000/svg' width='9' height='9'><g fill='{grano}'><rect x='1' y='2' width='1' height='1'/><rect x='5' y='6' width='1' height='1'/><rect x='7' y='1' width='1' height='1'/><rect x='3' y='8' width='1' height='1'/></g></svg>"
+  },
+  "espaciado": {
+    "pasos": [8, 12, 16, 24, 32, 40, 56],
+    "porque": "Base de 8 dp y aire generoso. Se ve menos cosa a la vez: la calma sale del vacío.",
+    "nombrados": {
+      "margen": { "valor": "24px", "porque": "Margen lateral amplio: el contenido respira y el pulgar no roza el borde." },
+      "entre-bloques": { "valor": "32px", "porque": "Separación entre secciones: sin líneas, solo aire." },
+      "fila": { "valor": "64px", "porque": "Alto de un movimiento: holgado, con el icono en su contenedor de 40 dp." }
+    }
+  },
+  "movimiento": {
+    "decision": "Lento y suave, como respirar: las entradas tardan más que en una app de productividad, sin rebotes. El pulsado se nota con un leve encogimiento. Con reducción de movimiento no hay escala ni desplazamiento: solo fundidos cortos, y el pulsado se marca con el cambio de tono de la superficie.",
+    "duraciones": {
+      "pulsar": { "valor": "140ms", "reducido": "0ms", "porque": "Encogimiento de 3 % al pulsar; con reducción desaparece y queda el cambio de tono." },
+      "posar": { "valor": "320ms", "reducido": "0ms", "porque": "Cambio de opción y de selector: se posa, no salta." },
+      "respirar": { "valor": "420ms", "reducido": "150ms", "porque": "Entrada de la hoja de registro. Con reducción, fundido de 150 ms." },
+      "cifra": { "valor": "480ms", "reducido": "0ms", "porque": "Cambio del saldo: fundido cruzado entre el valor viejo y el nuevo, nunca un contador que gira." },
+      "cursor": { "valor": "1200ms", "reducido": "0ms", "porque": "Parpadeo lento del cursor; con reducción queda fijo." }
+    },
+    "curvas": {
+      "respirar": { "valor": "cubic-bezier(0.22, 1, 0.36, 1)", "porque": "Desacelera largo: casi todo el recorrido ocurre al inicio y el final se alarga en calma." },
+      "posar": { "valor": "cubic-bezier(0.33, 1, 0.68, 1)", "porque": "Salida suave sin sobrepasarse: nada rebota en esta dirección." },
+      "pulsar": { "valor": "cubic-bezier(0.4, 0, 0.6, 1)", "porque": "Simétrica para el ida y vuelta del encogimiento." }
+    }
+  }
+}

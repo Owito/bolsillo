@@ -1,0 +1,129 @@
+{
+  "nombre": "Cartel",
+  "slug": "cartel",
+  "version": "0.1.0",
+  "concepto": "Las cuentas del mes como un cartel tipográfico: retícula visible, tinta de imprenta sobre pliego y una sola cifra gigante que manda, lo que te queda. Lectura inmediata y sin adornos; la estructura es la estética. El único color de acción es el amarillo de una señal de tránsito.",
+  "tension": {
+    "elemento": "El sello de guardado en monoespaciada",
+    "donde": "Inicio, debajo del saldo",
+    "descripcion": "En un cartel de cifras gigantes y mayúsculas expandidas, un solo texto va diminuto, en minúsculas y en JetBrains Mono: el sello que dice que todo quedó guardado en este teléfono y a qué hora. Es un detalle honestamente técnico, el único que no grita, y recuerda la promesa de la app: nada sale del teléfono."
+  },
+  "color": {
+    "pliego": { "claro": "#F3F3EF", "oscuro": "#101010", "rol": "fondo", "porque": "Pliego de imprenta: blanco hueso neutro, ni crema (eso es Libreta) ni blanco puro de plantilla. En oscuro, el cartel se invierte a casi negro." },
+    "reticula": { "claro": "#DFDFD8", "oscuro": "#232321", "rol": "textura: columnas de la retícula", "porque": "Las cuatro columnas se dibujan detrás del contenido: la grilla no se esconde, se muestra. Se mide como peor caso del fondo." },
+    "celda": { "claro": "#E6E6E0", "oscuro": "#1D1D1B", "rol": "contenedor: teclas presionadas, celdas de leyenda", "porque": "Un gris de papel prensado para separar celdas sin cambiar de color." },
+    "imprenta": { "claro": "#111111", "oscuro": "#F1F1EC", "rol": "texto, filetes, bordes, opción elegida y foco", "porque": "Tinta de imprenta: casi negro en claro y casi blanco en oscuro. Es el color de la estructura: filetes de 2 dp, bordes y texto." },
+    "menuda": { "claro": "#4B4B47", "oscuro": "#B3B3AC", "rol": "letra menuda: texto secundario y sello", "porque": "Gris de pie de imprenta para lo secundario. Pasa 4,5:1 sobre pliego, celda y las líneas de la retícula." },
+    "senal": { "claro": "#FFD21F", "oscuro": "#FFD21F", "rol": "acción principal (superficie fija)", "porque": "Amarillo de señal de tránsito: el único color de acción de toda la dirección. Es superficie fija: no cambia con el tema, porque se reconoce por su color." },
+    "sobre-senal": { "claro": "#111111", "oscuro": "#111111", "rol": "texto e icono sobre la señal (tinta fija)", "porque": "La señal es fija, así que su tinta también lo es: nunca un token de tema sobre una superficie fija. Con la tinta de tema, el texto del botón caería a 1,28:1 en oscuro." },
+    "verde-alza": { "claro": "#00704A", "oscuro": "#4FD39A", "rol": "ingreso", "porque": "Verde de tablero de cotizaciones. Siempre con + y con la flecha que entra; en un cartel monocromo, el verde es la única cifra con color." },
+    "minio": { "claro": "#B04410", "oscuro": "#FF8A4C", "rol": "alerta de tope", "porque": "Naranja minio, el de la pintura de imprimación: marca sin alarmar. En el aviso es una franja y un icono; el texto sigue en imprenta para que el mensaje no grite." },
+    "fallo": { "claro": "#A61B1B", "oscuro": "#FF8F86", "rol": "error de validación", "porque": "Rojo reservado a errores reales, separado del minio en tono para que pasarse del tope no parezca una falla." }
+  },
+  "notaMaterial3": "`primary` es la señal amarilla y `onPrimary` la tinta fija `sobre-senal`: en Compose se declaran iguales en el esquema claro y en el oscuro. `outline` es la misma imprenta del texto, porque aquí los bordes son estructura y no decoración. Los roles propios van en un `CompositionLocal`.",
+  "material3": {
+    "primary": "senal",
+    "onPrimary": "sobre-senal",
+    "surface": "pliego",
+    "onSurface": "imprenta",
+    "onSurfaceVariant": "menuda",
+    "surfaceContainer": "celda",
+    "outline": "imprenta",
+    "outlineVariant": "reticula",
+    "error": "fallo",
+    "onError": "pliego"
+  },
+  "propios": {
+    "ingreso": "verde-alza",
+    "gasto": "imprenta",
+    "alertaTope": "minio",
+    "alertaTopeContenedor": "pliego",
+    "onAlertaTopeContenedor": "imprenta",
+    "foco": "imprenta"
+  },
+  "tipografia": {
+    "familias": {
+      "archivo": {
+        "nombre": "Archivo",
+        "pila": "'Archivo', 'Arial Narrow', sans-serif",
+        "autoria": "Omnibus-Type",
+        "archivos": [{ "ruta": "archivo/archivo-latin-standard-normal.woff2", "estilo": "normal", "peso": "100 900", "ancho": "62% 125%" }],
+        "ejes": "variable: wdth 62 a 125, wght 100 a 900; cifras tabulares (tnum)",
+        "licencia": "SIL Open Font License 1.1",
+        "licenciaArchivo": "fuentes/archivo/OFL.txt",
+        "porque": "Grotesca de origen periodístico con eje de ancho: la misma familia da la cifra extracondensada y negra del saldo, el texto normal y las etiquetas expandidas. Un solo sistema tipográfico, como un cartel suizo."
+      },
+      "jetbrains-mono": {
+        "nombre": "JetBrains Mono",
+        "pila": "'JetBrains Mono', Consolas, monospace",
+        "autoria": "JetBrains, Philipp Nurullin y Konstantin Bulenkov",
+        "archivos": [{ "ruta": "jetbrains-mono/jetbrains-mono-latin-wght-normal.woff2", "estilo": "normal", "peso": "100 800" }],
+        "ejes": "variable: wght 100 a 800; monoespaciada",
+        "licencia": "SIL Open Font License 1.1",
+        "licenciaArchivo": "fuentes/jetbrains-mono/OFL.txt",
+        "porque": "Monoespaciada de terminal, usada en un único rol: el sello de guardado (elemento de tensión)."
+      }
+    },
+    "roles": {
+      "saldo": { "familia": "archivo", "peso": 800, "ancho": 62, "tamano": 5, "tope": "21vw", "interlinea": 0.9, "espaciado": "-0.01em", "rasgos": "\"tnum\" 1", "uso": "Cifra del saldo en Inicio", "porque": "Extracondensada y negra para que la cifra más importante ocupe el ancho de la pantalla." },
+      "cifra-grande": { "familia": "archivo", "peso": 800, "ancho": 62, "tamano": 4.5, "tope": "19vw", "interlinea": 0.95, "rasgos": "\"tnum\" 1", "uso": "Monto que se escribe en Registro", "porque": "Misma voz que el saldo: lo que escribes se ve con el mismo peso que lo que te queda." },
+      "titular": { "familia": "archivo", "peso": 800, "ancho": 112, "tamano": 1.5, "interlinea": 1.05, "espaciado": "0.01em", "mayusculas": true, "uso": "Mes y título de pantalla", "porque": "Expandida y en mayúsculas: rótulo de cartel." },
+      "cifra-media": { "familia": "archivo", "peso": 750, "ancho": 75, "tamano": 1.5, "interlinea": 1.05, "rasgos": "\"tnum\" 1", "uso": "Ingresos y gastos del mes", "porque": "Condensada para que dos cifras de siete dígitos quepan lado a lado a 360 dp." },
+      "indice": { "familia": "archivo", "peso": 800, "ancho": 62, "tamano": 1.5, "interlinea": 1, "rasgos": "\"tnum\" 1", "uso": "Número de paso y de leyenda", "porque": "Los pasos 1, 2 y 3 se numeran como en un cartel: grandes y condensados." },
+      "cifra": { "familia": "archivo", "peso": 650, "ancho": 87, "tamano": 1, "interlinea": 1.25, "rasgos": "\"tnum\" 1", "uso": "Montos de listas", "porque": "Semicondensada y tabular: columnas de cifras alineadas sin ocupar media fila." },
+      "cuerpo": { "familia": "archivo", "peso": 450, "ancho": 100, "tamano": 1, "interlinea": 1.35, "uso": "Descripciones y avisos", "porque": "Ancho normal y peso de lectura: el cartel también tiene texto corrido." },
+      "opcion": { "familia": "archivo", "peso": 650, "ancho": 87, "tamano": 1, "interlinea": 1.15, "uso": "Nombre de la categoría en las opciones", "porque": "Semicondensada para que quepan tres columnas." },
+      "etiqueta": { "familia": "archivo", "peso": 700, "ancho": 112, "tamano": 0.75, "interlinea": 1.2, "espaciado": "0.08em", "mayusculas": true, "uso": "Rótulos de bloque y categoría de un movimiento", "porque": "Pequeña, expandida y espaciada: se lee como rótulo técnico, nunca como texto." },
+      "tecla": { "familia": "archivo", "peso": 700, "ancho": 87, "tamano": 1.5, "interlinea": 1, "rasgos": "\"tnum\" 1", "uso": "Dígitos del teclado propio", "porque": "Pesados y semicondensados, como teclas de una caja registradora." },
+      "boton": { "familia": "archivo", "peso": 800, "ancho": 112, "tamano": 1, "interlinea": 1.1, "espaciado": "0.06em", "mayusculas": true, "uso": "Botones", "porque": "La acción se rotula igual que los títulos: mayúscula expandida." },
+      "navegacion": { "familia": "archivo", "peso": 700, "ancho": 87, "tamano": 0.75, "interlinea": 1.2, "uso": "Etiquetas de la barra inferior", "porque": "Semicondensada y sin mayúsculas para que Categorías quepa al 130 %." },
+      "sello": { "familia": "jetbrains-mono", "peso": 500, "tamano": 0.75, "interlinea": 1.3, "uso": "Sello de guardado (tensión)", "porque": "La única monoespaciada y la única línea en minúsculas de la interfaz." }
+    },
+    "escala": {
+      "pasos": [12, 16, 24, 72, 80],
+      "porque": "Salto de cartel: tres tamaños de lectura (12, 16 y 24) y dos cifras gigantes, sin intermedios. La jerarquía la hacen el ancho y el peso tanto como el tamaño."
+    }
+  },
+  "forma": {
+    "radio": { "valor": "0px", "porque": "Esquinas rectas en todo, por decisión: en un cartel de retícula la curva sería ruido. No es el radio por defecto repetido sin pensar; es la ausencia de radio como identidad, y la variación está en el grosor de los bordes." },
+    "borde-estructura": { "valor": "2px", "porque": "Filetes y bordes de bloques y controles: la estructura se dibuja en imprenta." },
+    "borde-reticula": { "valor": "1px", "porque": "Divisiones internas (teclado, celdas de leyenda): la mitad del filete principal." },
+    "borde-enfasis": { "valor": "8px", "porque": "Franja de minio del aviso de tope: el grosor marca la diferencia, no un color de alarma." },
+    "foco-anillo": { "valor": "3px", "porque": "Anillo de foco de imprenta a 2 dp del control: más grueso que el borde de 2 dp para que no se confunda con él." }
+  },
+  "luz": {
+    "decision": "Sombra dura sin desenfoque, solo en la acción principal: un desplazamiento de 4 dp en imprenta, como un bloque impreso con el registro corrido. Al pulsar, el bloque baja 4 dp y la sombra se cierra: la luz explica la acción. Nada más tiene sombra. En Compose: un `Modifier` de dibujo propio (rectángulo desplazado), no `shadowElevation`.",
+    "sombras": {
+      "bloque": { "valor": "4px 4px 0 0 var(--c-imprenta)", "porque": "Sombra dura de la acción principal: dice que se puede presionar." },
+      "bloque-presionado": { "valor": "0 0 0 0 var(--c-imprenta)", "porque": "Al presionar la sombra desaparece y el bloque se desplaza 4 dp." }
+    }
+  },
+  "textura": {
+    "decision": "Retícula visible: las cuatro columnas de la grilla dibujadas con líneas de 1 dp en `reticula` detrás de todo el contenido (un `linear-gradient` repetido; en Compose, un `drawBehind`). La estructura es el adorno. El contraste del texto se calcula también contra el color de la línea.",
+    "colores": ["reticula"],
+    "plantilla": null
+  },
+  "espaciado": {
+    "pasos": [4, 8, 16, 24, 32],
+    "porque": "Base estricta de 8 dp con un medio paso de 4. Densidad alta, de herramienta: más información por pantalla, separada por filetes y no por aire.",
+    "nombrados": {
+      "margen": { "valor": "16px", "porque": "Margen lateral de la retícula." },
+      "medianil": { "valor": "8px", "porque": "Separación entre las cuatro columnas." },
+      "fila": { "valor": "56px", "porque": "Alto de un movimiento: objetivo táctil holgado con dos líneas de texto." }
+    }
+  },
+  "movimiento": {
+    "decision": "Mecánico y corto: cortes rápidos en el centro y frenos secos, como una persiana metálica. El pulsado de la acción principal es un golpe: el bloque baja 4 dp y la sombra se cierra. Con reducción de movimiento todo cambia de estado al instante, sin desplazamientos animados.",
+    "duraciones": {
+      "golpe": { "valor": "80ms", "reducido": "0ms", "porque": "El bloque amarillo baja al pulsar: casi instantáneo, como una tecla." },
+      "corte": { "valor": "160ms", "reducido": "0ms", "porque": "Cambio de opción y de selector." },
+      "entrada": { "valor": "220ms", "reducido": "0ms", "porque": "La hoja de registro sube. Con reducción, aparece sin animar." },
+      "cursor": { "valor": "1000ms", "reducido": "0ms", "porque": "Cursor de bloque que parpadea en pasos secos; con reducción queda fijo." }
+    },
+    "curvas": {
+      "corte": { "valor": "cubic-bezier(0.7, 0, 0.3, 1)", "porque": "Lento al arrancar y al frenar, muy rápido en el centro: se siente mecánico." },
+      "entrada": { "valor": "cubic-bezier(0.85, 0, 0.15, 1)", "porque": "Como una persiana: arranca lento, cruza rápido y frena seco." },
+      "golpe": { "valor": "linear", "porque": "Un golpe no tiene curva: va y vuelve." }
+    }
+  }
+}

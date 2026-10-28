@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bolsillo · Libreta · Inicio</title>
+<style>
+/* generado:tokens */
+/* Generado desde tokens/libreta.json con `npm run construir`. No editar a mano. */
+@font-face { font-family: 'Newsreader'; src: url('../../fuentes/newsreader/newsreader-latin-standard-normal.woff2') format('woff2'); font-style: normal; font-weight: 200 800; font-display: block; }
+@font-face { font-family: 'Newsreader'; src: url('../../fuentes/newsreader/newsreader-latin-standard-italic.woff2') format('woff2'); font-style: italic; font-weight: 200 800; font-display: block; }
+:root {
+  color-scheme: light dark;
+  --c-papel: #F4EEE3;
+  --c-papel-fibra: #EAE1D0;
+  --c-papel-hundido: #EAE1D1;
+  --c-papel-ocre: #F4E3BD;
+  --c-tinta: #221B14;
+  --c-lapiz: #5E5345;
+  --c-trazo: #82735F;
+  --c-renglon: #D3C6B0;
+  --c-margen: #D9917C;
+  --c-verde-libro: #2D6744;
+  --c-ocre: #7A4B06;
+  --c-bermellon: #A3301E;
+  --textura: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'96'%20height%3D'96'%3E%3Cg%20fill%3D'none'%20stroke%3D'%23EAE1D0'%20stroke-width%3D'0.9'%20stroke-linecap%3D'round'%3E%3Cpath%20d%3D'M6%2010l7%201'%2F%3E%3Cpath%20d%3D'M40%204l5%203'%2F%3E%3Cpath%20d%3D'M70%2018l8-1'%2F%3E%3Cpath%20d%3D'M22%2030l6%202'%2F%3E%3Cpath%20d%3D'M58%2040l7-2'%2F%3E%3Cpath%20d%3D'M84%2052l5%204'%2F%3E%3Cpath%20d%3D'M10%2060l8%201'%2F%3E%3Cpath%20d%3D'M36%2070l5-3'%2F%3E%3Cpath%20d%3D'M66%2082l7%202'%2F%3E%3Cpath%20d%3D'M16%2088l5%202'%2F%3E%3Cpath%20d%3D'M88%2090l4-3'%2F%3E%3Cpath%20d%3D'M48%2056l3%204'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --rol-primary: var(--c-tinta);
+  --rol-on-primary: var(--c-papel);
+  --rol-surface: var(--c-papel);
+  --rol-on-surface: var(--c-tinta);
+  --rol-on-surface-variant: var(--c-lapiz);
+  --rol-surface-container: var(--c-papel-hundido);
+  --rol-outline: var(--c-trazo);
+  --rol-outline-variant: var(--c-renglon);
+  --rol-error: var(--c-bermellon);
+  --rol-on-error: var(--c-papel);
+  --rol-ingreso: var(--c-verde-libro);
+  --rol-gasto: var(--c-tinta);
+  --rol-alerta-tope: var(--c-ocre);
+  --rol-alerta-tope-contenedor: var(--c-papel-ocre);
+  --rol-on-alerta-tope-contenedor: var(--c-tinta);
+  --rol-foco: var(--c-tinta);
+  --colores-textura: var(--c-papel-fibra);
+  --forma-radio-hoja: 2px;
+  --forma-radio-tecla: 6px;
+  --forma-radio-sello: 999px;
+  --forma-borde-renglon: 1px;
+  --forma-borde-control: 1.5px;
+  --forma-borde-elegido: 2px;
+  --forma-foco-anillo: 2px;
+  --e-1: 4px;
+  --e-2: 8px;
+  --e-3: 12px;
+  --e-4: 16px;
+  --e-5: 24px;
+  --e-6: 32px;
+  --e-7: 48px;
+  --e-margen-columna: 40px;
+  --e-margen-izq: 52px;
+  --e-margen-der: 16px;
+  --e-fila: 52px;
+  --m-pulsar: 90ms;
+  --m-cambiar: 200ms;
+  --m-entrar: 280ms;
+  --m-salir: 200ms;
+  --m-cursor: 1100ms;
+  --curva-hoja: cubic-bezier(0.25, 0.8, 0.25, 1);
+  --curva-trazo: cubic-bezier(0.45, 0, 0.25, 1);
+  --curva-salida: cubic-bezier(0.5, 0, 0.75, 0);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="claro"]) {
+    --c-papel: #1B1712;
+    --c-papel-fibra: #231E18;
+    --c-papel-hundido: #29231C;
+    --c-papel-ocre: #3A2C12;
+    --c-tinta: #F0E7D8;
+    --c-lapiz: #BFB3A1;
+    --c-trazo: #8E806C;
+    --c-renglon: #3B342A;
+    --c-margen: #7E4636;
+    --c-verde-libro: #8FCB9F;
+    --c-ocre: #E8B65E;
+    --c-bermellon: #F29C8A;
+    --textura: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'96'%20height%3D'96'%3E%3Cg%20fill%3D'none'%20stroke%3D'%23231E18'%20stroke-width%3D'0.9'%20stroke-linecap%3D'round'%3E%3Cpath%20d%3D'M6%2010l7%201'%2F%3E%3Cpath%20d%3D'M40%204l5%203'%2F%3E%3Cpath%20d%3D'M70%2018l8-1'%2F%3E%3Cpath%20d%3D'M22%2030l6%202'%2F%3E%3Cpath%20d%3D'M58%2040l7-2'%2F%3E%3Cpath%20d%3D'M84%2052l5%204'%2F%3E%3Cpath%20d%3D'M10%2060l8%201'%2F%3E%3Cpath%20d%3D'M36%2070l5-3'%2F%3E%3Cpath%20d%3D'M66%2082l7%202'%2F%3E%3Cpath%20d%3D'M16%2088l5%202'%2F%3E%3Cpath%20d%3D'M88%2090l4-3'%2F%3E%3Cpath%20d%3D'M48%2056l3%204'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  }
+}
+:root[data-tema="oscuro"] {
+  color-scheme: dark;
+  --c-papel: #1B1712;
+  --c-papel-fibra: #231E18;
+  --c-papel-hundido: #29231C;
+  --c-papel-ocre: #3A2C12;
+  --c-tinta: #F0E7D8;
+  --c-lapiz: #BFB3A1;
+  --c-trazo: #8E806C;
+  --c-renglon: #3B342A;
+  --c-margen: #7E4636;
+  --c-verde-libro: #8FCB9F;
+  --c-ocre: #E8B65E;
+  --c-bermellon: #F29C8A;
+  --textura: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'96'%20height%3D'96'%3E%3Cg%20fill%3D'none'%20stroke%3D'%23231E18'%20stroke-width%3D'0.9'%20stroke-linecap%3D'round'%3E%3Cpath%20d%3D'M6%2010l7%201'%2F%3E%3Cpath%20d%3D'M40%204l5%203'%2F%3E%3Cpath%20d%3D'M70%2018l8-1'%2F%3E%3Cpath%20d%3D'M22%2030l6%202'%2F%3E%3Cpath%20d%3D'M58%2040l7-2'%2F%3E%3Cpath%20d%3D'M84%2052l5%204'%2F%3E%3Cpath%20d%3D'M10%2060l8%201'%2F%3E%3Cpath%20d%3D'M36%2070l5-3'%2F%3E%3Cpath%20d%3D'M66%2082l7%202'%2F%3E%3Cpath%20d%3D'M16%2088l5%202'%2F%3E%3Cpath%20d%3D'M88%2090l4-3'%2F%3E%3Cpath%20d%3D'M48%2056l3%204'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+}
+:root[data-tema="claro"] { color-scheme: light; }
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --m-pulsar: 90ms;
+    --m-cambiar: 0ms;
+    --m-entrar: 120ms;
+    --m-salir: 0ms;
+    --m-cursor: 0ms;
+  }
+}
+.t-saldo { font-family: 'Newsreader', Georgia, serif; font-style: normal; font-weight: 500; font-size: min(3rem, 13.5vw); line-height: 1; letter-spacing: -0.015em; font-feature-settings: "tnum" 1, "lnum" 1; }
+.t-titular { font-family: 'Newsreader', Georgia, serif; font-style: normal; font-weight: 600; font-size: 1.75rem; line-height: 1.1; letter-spacing: -0.01em; }
+.t-cifra-grande { font-family: 'Newsreader', Georgia, serif; font-style: normal; font-weight: 500; font-size: min(2.5rem, 12vw); line-height: 1.05; font-feature-settings: "tnum" 1, "lnum" 1; }
+.t-cifra { font-family: 'Newsreader', Georgia, serif; font-style: normal; font-weight: 500; font-size: 1rem; line-height: 1.3; font-feature-settings: "tnum" 1, "lnum" 1; }
+.t-cuerpo { font-family: 'Newsreader', Georgia, serif; font-style: normal; font-weight: 400; font-size: 1rem; line-height: 1.4; }
+.t-etiqueta { font-family: 'Newsreader', Georgia, serif; font-style: italic; font-weight: 400; font-size: 1rem; line-height: 1.3; }
+.t-nota { font-family: 'Newsreader', Georgia, serif; font-style: normal; font-weight: 400; font-size: 0.8125rem; line-height: 1.35; font-feature-settings: "tnum" 1, "lnum" 1; }
+.t-tecla { font-family: 'Newsreader', Georgia, serif; font-style: normal; font-weight: 500; font-size: 1.4375rem; line-height: 1; font-feature-settings: "tnum" 1, "lnum" 1; }
+.t-boton { font-family: 'Newsreader', Georgia, serif; font-style: normal; font-weight: 600; font-size: 1rem; line-height: 1.2; }
+.t-navegacion { font-family: 'Newsreader', Georgia, serif; font-style: normal; font-weight: 500; font-size: 0.8125rem; line-height: 1.2; }
+/* /generado:tokens */
+/* generado:estilo */
+/* Libreta: estilo de componentes. Los valores salen de las variables generadas desde tokens/libreta.json. */
+*, *::before, *::after { box-sizing: border-box; }
+html { font-size: 100%; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  position: relative;
+  color: var(--c-tinta);
+  background-color: var(--c-papel);
+  background-image: var(--textura);
+  font-family: 'Newsreader', Georgia, serif;
+  font-optical-sizing: auto;
+}
+h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+a { color: inherit; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.icono { width: 24px; height: 24px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.icono-sm { width: 20px; height: 20px; }
+:focus-visible { outline: var(--forma-foco-anillo) solid var(--rol-foco); outline-offset: 2px; border-radius: var(--forma-radio-tecla); }
+
+/* La línea roja del margen recorre toda la hoja. */
+body::before {
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0;
+  left: var(--e-margen-columna);
+  width: 1px;
+  background: var(--c-margen);
+  z-index: 0;
+}
+.estado, main, .barra-nav, .anotar { position: relative; z-index: 1; }
+
+/* Barra de estado del teléfono (decorativa): modo avión, porque la app no necesita red. */
+.estado {
+  height: 28px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 var(--e-margen-der) 0 var(--e-margen-izq);
+  color: var(--c-tinta);
+  font: 500 0.8125rem/1 'Newsreader', Georgia, serif;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+}
+.estado .iconos { display: flex; gap: 6px; align-items: center; }
+.estado svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Columna de margen + cuerpo */
+.fila-margen {
+  display: grid;
+  grid-template-columns: var(--e-margen-columna) 1fr;
+  column-gap: calc(var(--e-margen-izq) - var(--e-margen-columna));
+  padding-right: var(--e-margen-der);
+}
+.margen {
+  justify-self: center;
+  color: var(--c-lapiz);
+  padding-top: 2px;
+}
+
+main { padding-bottom: 168px; }
+
+.cabeza { padding-top: var(--e-3); padding-bottom: var(--e-4); align-items: end; }
+.cabeza .cuerpo-cabeza { display: flex; justify-content: space-between; align-items: baseline; gap: var(--e-3); flex-wrap: wrap; }
+.cabeza .fecha { color: var(--c-lapiz); }
+
+/* Balance como suma de libro: ingresos, gastos, raya, total con doble raya. */
+.suma { padding-bottom: var(--e-5); }
+.suma .renglon {
+  display: flex; justify-content: space-between; align-items: baseline; gap: var(--e-3);
+  padding: 3px 0;
+}
+.suma .renglon .t-etiqueta { color: var(--c-lapiz); }
+.suma .ingreso { color: var(--rol-ingreso); }
+.suma .total { border-top: 1px solid var(--c-tinta); margin-top: var(--e-2); padding-top: var(--e-2); }
+.suma .total .t-etiqueta { color: var(--c-lapiz); }
+.saldo {
+  display: block;
+  margin-top: var(--e-1);
+  /* Elemento de tensión: el saldo arranca en el borde de la hoja y cruza la línea del margen. */
+  margin-left: calc(var(--e-margen-der) - var(--e-margen-izq));
+  padding-bottom: 6px;
+  border-bottom: 4px double var(--c-tinta);
+  width: fit-content;
+  --colores-textura: var(--c-papel-fibra) var(--c-margen);
+}
+
+/* Aviso de tope: nota al margen, informa sin alarmar. */
+.aviso { margin-bottom: var(--e-5); }
+.aviso .margen { color: var(--rol-alerta-tope); padding-top: 0; margin-top: 12px; }
+.aviso .nota-tope {
+  background: var(--rol-alerta-tope-contenedor);
+  color: var(--rol-on-alerta-tope-contenedor);
+  border-radius: var(--forma-radio-hoja);
+  padding: var(--e-3) var(--e-4);
+}
+.aviso .nota-tope .t-boton { margin-bottom: 2px; }
+
+/* Encabezados de sección */
+.seccion-titulo { display: flex; justify-content: space-between; align-items: center; min-height: 48px; }
+.seccion-titulo h2 { color: var(--c-tinta); }
+.ver-todo { min-height: 48px; min-width: 48px; display: inline-flex; align-items: center; justify-content: flex-end; color: var(--c-tinta); text-decoration: underline; text-decoration-color: var(--c-trazo); text-underline-offset: 4px; }
+
+/* En qué se te va: barras que hacen de puntos guía, como en un índice. */
+.categorias { margin-bottom: var(--e-4); }
+.categorias ol {
+  display: grid;
+  grid-template-columns: max-content minmax(48px, 1fr) max-content;
+  column-gap: var(--e-3);
+}
+.categorias li {
+  display: grid; grid-column: 1 / -1; grid-template-columns: subgrid;
+  align-items: center;
+  min-height: 30px;
+}
+.categorias .pista { position: relative; height: 10px; border-bottom: 1.5px dotted var(--c-renglon); }
+.categorias .barra { position: absolute; left: 0; bottom: -1.5px; height: 4px; width: calc(var(--p) * 1%); background: var(--c-tinta); }
+.categorias .tope .barra { background: var(--rol-alerta-tope); }
+.categorias .marca-tope { position: absolute; left: calc(var(--t) * 1%); bottom: -6px; width: 1.5px; height: 14px; background: var(--c-tinta); }
+.categorias .t-cifra { text-align: right; }
+
+/* Movimientos: renglones de libro, el día va en el margen. */
+.movimientos li { border-bottom: var(--forma-borde-renglon) solid var(--c-renglon); }
+.movimientos .fila-margen { min-height: var(--e-fila); align-items: center; }
+.movimientos .margen { align-self: center; padding-top: 0; }
+.movimiento { display: flex; align-items: center; gap: var(--e-3); padding: var(--e-2) 0; }
+.movimiento .icono { color: var(--rol-gasto); }
+.movimiento.es-ingreso .icono, .movimiento.es-ingreso .t-cifra { color: var(--rol-ingreso); }
+.movimiento .texto { flex: 1; min-width: 0; }
+.movimiento .texto .t-nota { color: var(--c-lapiz); }
+.movimiento .t-cifra { text-align: right; white-space: nowrap; }
+
+/* Acción principal: tinta sobre papel. */
+.anotar {
+  position: fixed;
+  right: var(--e-margen-der);
+  bottom: calc(64px + var(--e-4));
+  display: inline-flex; align-items: center; gap: var(--e-2);
+  min-height: 56px;
+  padding: 0 var(--e-5) 0 var(--e-4);
+  background: var(--rol-primary);
+  color: var(--rol-on-primary);
+  border-radius: var(--forma-radio-tecla);
+  text-decoration: none;
+  transition: background-color var(--m-pulsar) linear;
+}
+.anotar .icono { stroke-width: 1.8; }
+
+/* Barra de navegación */
+.barra-nav {
+  position: fixed; left: 0; right: 0; bottom: 0;
+  min-height: 64px;
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  background: var(--c-papel-hundido);
+  border-top: var(--forma-borde-renglon) solid var(--c-renglon);
+}
+.barra-nav a {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  min-height: 64px; min-width: 48px;
+  text-decoration: none; color: var(--c-lapiz);
+  padding: 4px 2px;
+  text-align: center;
+}
+.barra-nav a[aria-current="page"] { color: var(--c-tinta); }
+.barra-nav a[aria-current="page"] .t-navegacion { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.barra-nav .icono { width: 22px; height: 22px; }
+
+/* ---------- Registro ---------- */
+.registro main { padding-bottom: var(--e-4); display: flex; flex-direction: column; min-height: calc(100vh - 28px); }
+/* El teclado y Guardar quedan abajo, en la zona del pulgar; el aire sobrante va arriba del teclado. */
+.registro .crece { flex: 1 1 auto; align-items: end; min-height: calc(4 * 52px + 18px + var(--e-3)); }
+.registro-cabeza { display: flex; align-items: center; gap: var(--e-2); padding: var(--e-1) var(--e-margen-der) var(--e-2) var(--e-1); }
+.registro-cabeza h1 { flex: 1; }
+.boton-icono { width: 48px; height: 48px; display: inline-flex; align-items: center; justify-content: center; border-radius: var(--forma-radio-tecla); }
+
+.tipo { display: flex; gap: var(--e-2); margin-bottom: var(--e-4); }
+.opcion {
+  min-height: 48px;
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--e-2);
+  padding: 0 var(--e-4);
+  border-radius: var(--forma-radio-sello);
+  border: var(--forma-borde-control) solid var(--c-trazo);
+  color: var(--c-tinta);
+  transition: background-color var(--m-cambiar) var(--curva-trazo), color var(--m-cambiar) var(--curva-trazo);
+}
+.opcion[aria-checked="true"] { background: var(--c-tinta); color: var(--c-papel); border: var(--forma-borde-elegido) solid var(--c-tinta); }
+.opcion .icono-sm { stroke-width: 1.8; }
+.tipo .opcion { flex: 1; }
+
+.paso { margin-bottom: var(--e-4); }
+.paso .margen { color: var(--c-lapiz); padding-top: 1px; }
+.paso .t-etiqueta { color: var(--c-lapiz); display: block; margin-bottom: var(--e-1); }
+.monto {
+  display: flex; align-items: baseline; gap: 2px;
+  border-bottom: 1px solid var(--c-tinta);
+  padding-bottom: var(--e-1);
+}
+.cursor { display: inline-block; width: 2px; height: 0.9em; background: var(--c-tinta); align-self: center; animation: parpadeo var(--m-cursor) steps(1) infinite; }
+@keyframes parpadeo { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .cursor { animation: none; } }
+
+.categorias-opciones { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: var(--e-2); }
+.categorias-opciones .opcion { justify-content: flex-start; padding: 0 var(--e-3); }
+.categorias-opciones .opcion .check { display: none; }
+.categorias-opciones .opcion[aria-checked="true"] .check { display: block; margin-left: auto; }
+.nota-registro { margin-top: var(--e-2); display: flex; gap: var(--e-2); align-items: flex-start; color: var(--c-tinta); }
+.nota-registro .icono { color: var(--rol-alerta-tope); }
+
+/* El teclado se encoge hasta 52 dp por fila en pantallas bajas y crece hasta 64 dp en las altas. */
+.teclado { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 1fr; gap: 6px; margin-bottom: var(--e-3); min-height: calc(4 * 52px + 18px); max-height: calc(4 * 64px + 18px); height: 100%; }
+.tecla {
+  min-height: 52px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--c-papel-hundido);
+  color: var(--c-tinta);
+  border-radius: var(--forma-radio-tecla);
+  transition: background-color var(--m-pulsar) linear, color var(--m-pulsar) linear;
+}
+.tecla:active { background: var(--c-tinta); color: var(--c-papel); }
+
+.guardar {
+  width: 100%; min-height: 56px;
+  display: flex; align-items: center; justify-content: center; gap: var(--e-2);
+  background: var(--rol-primary); color: var(--rol-on-primary);
+  border-radius: var(--forma-radio-tecla);
+}
+.paso-final { align-items: center; }
+/* /generado:estilo */
+</style>
+</head>
+<body>
+<!-- generado:iconos -->
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+  <!-- Iconos propios de Bolsillo, dibujados en una retícula de 24. Trazo y remates los define cada
+       dirección con CSS (--icono-trazo, stroke-linecap, stroke-linejoin): la forma es común, el
+       acabado es de la dirección. -->
+  <symbol id="i-mercado" viewBox="0 0 24 24"><path d="M5 8.5h14l-1.2 11a1 1 0 0 1-1 .9H7.2a1 1 0 0 1-1-.9L5 8.5Z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/></symbol>
+  <symbol id="i-transporte" viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="14" rx="2.5"/><path d="M5 11h14M8 17.5V20M16 17.5V20M8.5 14.25h.01M15.5 14.25h.01"/></symbol>
+  <symbol id="i-servicios" viewBox="0 0 24 24"><path d="M9.6 17h4.8M10.4 20.5h3.2"/><path d="M12 3.5a5.5 5.5 0 0 0-3.2 10c.5.4.8.9.8 1.5V17h4.8v-2c0-.6.3-1.1.8-1.5A5.5 5.5 0 0 0 12 3.5Z"/></symbol>
+  <symbol id="i-salud" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M8 12h8"/></symbol>
+  <symbol id="i-ocio" viewBox="0 0 24 24"><path d="M3.5 7.5h17v3a1.5 1.5 0 0 0 0 3v3h-17v-3a1.5 1.5 0 0 0 0-3v-3Z"/><path d="M14.5 8.5v1.5M14.5 11.25v1.5M14.5 14v1.5"/></symbol>
+  <symbol id="i-otros" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></symbol>
+  <symbol id="i-ingreso" viewBox="0 0 24 24"><path d="M5 10v3.5a7 7 0 0 0 14 0V10"/><path d="M12 2.5v11M8.5 10l3.5 3.5 3.5-3.5"/></symbol>
+  <symbol id="i-gasto" viewBox="0 0 24 24"><path d="M5 10v3.5a7 7 0 0 0 14 0V10"/><path d="M12 14V3M8.5 6.5 12 3l3.5 3.5"/></symbol>
+  <symbol id="i-tope" viewBox="0 0 24 24"><path d="M3 12h2.5M8 12h2M14 12h2M18.5 12H21"/><path d="M12 21V4.5M8 8.5l4-4 4 4"/></symbol>
+  <symbol id="i-borrar" viewBox="0 0 24 24"><path d="M9 5.5h10a1.5 1.5 0 0 1 1.5 1.5v10a1.5 1.5 0 0 1-1.5 1.5H9L3.5 12 9 5.5Z"/><path d="M12.5 9.5l5 5M17.5 9.5l-5 5"/></symbol>
+  <symbol id="i-cerrar" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-mas" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-lapiz" viewBox="0 0 24 24"><path d="M4 20l1-4.5L15.5 5a2.1 2.1 0 0 1 3 3L8 18.5 4 20Z"/><path d="M13.5 7l3 3"/></symbol>
+  <symbol id="i-inicio" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20h-5.5v-5.5h-5V20H4v-9.5Z"/></symbol>
+  <symbol id="i-historial" viewBox="0 0 24 24"><path d="M9 7h11M9 12h11M9 17h11M4.5 7h.01M4.5 12h.01M4.5 17h.01"/></symbol>
+  <symbol id="i-resumen" viewBox="0 0 24 24"><path d="M5 20v-8M10 20V5M15 20v-6M20 20v-3"/></symbol>
+  <symbol id="i-categorias" viewBox="0 0 24 24"><path d="M3.5 12.5v-8a1 1 0 0 1 1-1h8l8 8-9 9-8-8Z"/><path d="M8 8h.01"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-izq" viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></symbol>
+  <symbol id="i-der" viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></symbol>
+</svg>
+<!-- /generado:iconos -->
+
+<div class="estado" aria-hidden="true">
+  <span>10:24</span>
+  <span class="iconos">
+    <svg viewBox="0 0 24 24"><path d="M10.5 20.5h3l-.4-4.6 6.9 2.4v-2.6l-7-4.6V5a2 2 0 0 0-4 0v6.1l-7 4.6v2.6l6.9-2.4-.4 4.6Z"/></svg>
+    <svg viewBox="0 0 24 24"><rect x="3" y="7" width="16" height="10" rx="2"/><path d="M21.5 10.5v3"/><path d="M6 10v4M9 10v4M12 10v4"/></svg>
+  </span>
+</div>
+
+<main>
+  <header class="cabeza fila-margen">
+    <span></span>
+    <div class="cuerpo-cabeza">
+      <h1 class="t-titular">Octubre 2026</h1>
+      <p class="t-nota fecha">al miércoles 28</p>
+    </div>
+  </header>
+
+  <section class="suma fila-margen" aria-label="Balance del mes">
+    <span></span>
+    <div>
+      <p class="renglon"><span class="t-etiqueta">ingresos</span><span class="t-cifra ingreso">+&nbsp;$&nbsp;3.200.000</span></p>
+      <p class="renglon"><span class="t-etiqueta">gastos</span><span class="t-cifra">−&nbsp;$&nbsp;2.145.300</span></p>
+      <div class="total">
+        <p class="t-etiqueta">te quedan</p>
+        <p class="t-saldo saldo">$&nbsp;1.054.700</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="aviso fila-margen" aria-label="Aviso de tope">
+    <svg class="icono margen" aria-hidden="true"><use href="#i-tope"/></svg>
+    <div class="nota-tope">
+      <p class="t-boton">Ocio pasó su tope</p>
+      <p class="t-nota">Llevas $&nbsp;236.000 de $&nbsp;200.000. Es solo un aviso: puedes seguir anotando.</p>
+    </div>
+  </section>
+
+  <section class="categorias fila-margen" aria-labelledby="t-cat">
+    <span></span>
+    <div>
+      <div class="seccion-titulo"><h2 id="t-cat" class="t-boton">En qué se te va</h2><a class="ver-todo t-nota" href="#">Resumen</a></div>
+      <ol>
+        <li><span class="t-cuerpo">Mercado</span><span class="pista" aria-hidden="true"><span class="barra" style="--p:100"></span></span><span class="t-cifra">$&nbsp;812.400</span></li>
+        <li><span class="t-cuerpo">Servicios</span><span class="pista" aria-hidden="true"><span class="barra" style="--p:59.9"></span></span><span class="t-cifra">$&nbsp;486.900</span></li>
+        <li><span class="t-cuerpo">Transporte</span><span class="pista" aria-hidden="true"><span class="barra" style="--p:39.1"></span></span><span class="t-cifra">$&nbsp;318.000</span></li>
+        <li class="tope"><span class="t-cuerpo">Ocio <span class="sr">(pasó su tope)</span></span><span class="pista" aria-hidden="true"><span class="barra" style="--p:29.0" data-contraste="barra de Ocio, por encima del tope"></span><span class="marca-tope" style="--t:24.6" data-contraste="marca del tope de Ocio"></span></span><span class="t-cifra">$&nbsp;236.000</span></li>
+        <li><span class="t-cuerpo">Otros</span><span class="pista" aria-hidden="true"><span class="barra" style="--p:18.5"></span></span><span class="t-cifra">$&nbsp;150.000</span></li>
+        <li><span class="t-cuerpo">Salud</span><span class="pista" aria-hidden="true"><span class="barra" style="--p:17.5" data-contraste="barra de categoría"></span></span><span class="t-cifra">$&nbsp;142.000</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="movimientos" aria-labelledby="t-mov">
+    <div class="fila-margen"><span></span><div class="seccion-titulo"><h2 id="t-mov" class="t-boton">Últimos movimientos</h2><a class="ver-todo t-nota" href="#">Historial</a></div></div>
+    <ul>
+      <li class="fila-margen"><span class="margen t-nota" aria-label="28 de octubre">28</span>
+        <div class="movimiento"><svg class="icono" aria-hidden="true" data-contraste="icono de gasto" data-contraste-prop="color"><use href="#i-gasto"/></svg><div class="texto"><p class="t-cuerpo">Mercado del barrio</p><p class="t-nota">Mercado</p></div><span class="t-cifra"><span class="sr">Gasto</span>−&nbsp;$&nbsp;84.500</span></div></li>
+      <li class="fila-margen"><span class="margen t-nota" aria-label="28 de octubre">28</span>
+        <div class="movimiento"><svg class="icono" aria-hidden="true"><use href="#i-gasto"/></svg><div class="texto"><p class="t-cuerpo">Pasaje de bus</p><p class="t-nota">Transporte</p></div><span class="t-cifra"><span class="sr">Gasto</span>−&nbsp;$&nbsp;2.950</span></div></li>
+      <li class="fila-margen"><span class="margen t-nota" aria-label="27 de octubre">27</span>
+        <div class="movimiento es-ingreso"><svg class="icono" aria-hidden="true" data-contraste="icono de ingreso" data-contraste-prop="color"><use href="#i-ingreso"/></svg><div class="texto"><p class="t-cuerpo">Pago de nómina</p><p class="t-nota">Ingreso</p></div><span class="t-cifra"><span class="sr">Ingreso</span>+&nbsp;$&nbsp;3.200.000</span></div></li>
+      <li class="fila-margen"><span class="margen t-nota" aria-label="26 de octubre">26</span>
+        <div class="movimiento"><svg class="icono" aria-hidden="true"><use href="#i-gasto"/></svg><div class="texto"><p class="t-cuerpo">Farmacia</p><p class="t-nota">Salud</p></div><span class="t-cifra"><span class="sr">Gasto</span>−&nbsp;$&nbsp;37.800</span></div></li>
+    </ul>
+  </section>
+</main>
+
+<a class="anotar t-boton" href="registro.html" data-sin-desplazar><svg class="icono" aria-hidden="true"><use href="#i-lapiz"/></svg>Anotar</a>
+
+<nav class="barra-nav" aria-label="Secciones">
+  <a href="#" aria-current="page"><svg class="icono" aria-hidden="true"><use href="#i-inicio"/></svg><span class="t-navegacion">Inicio</span></a>
+  <a href="#"><svg class="icono" aria-hidden="true"><use href="#i-historial"/></svg><span class="t-navegacion">Historial</span></a>
+  <a href="#"><svg class="icono" aria-hidden="true"><use href="#i-resumen"/></svg><span class="t-navegacion">Resumen</span></a>
+  <a href="#"><svg class="icono" aria-hidden="true"><use href="#i-categorias"/></svg><span class="t-navegacion">Categorías</span></a>
+</nav>
+</body>
+</html>

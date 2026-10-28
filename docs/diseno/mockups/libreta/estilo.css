@@ -1,0 +1,226 @@
+/* Libreta: estilo de componentes. Los valores salen de las variables generadas desde tokens/libreta.json. */
+*, *::before, *::after { box-sizing: border-box; }
+html { font-size: 100%; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  position: relative;
+  color: var(--c-tinta);
+  background-color: var(--c-papel);
+  background-image: var(--textura);
+  font-family: 'Newsreader', Georgia, serif;
+  font-optical-sizing: auto;
+}
+h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+a { color: inherit; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.icono { width: 24px; height: 24px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.icono-sm { width: 20px; height: 20px; }
+:focus-visible { outline: var(--forma-foco-anillo) solid var(--rol-foco); outline-offset: 2px; border-radius: var(--forma-radio-tecla); }
+
+/* La línea roja del margen recorre toda la hoja. */
+body::before {
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0;
+  left: var(--e-margen-columna);
+  width: 1px;
+  background: var(--c-margen);
+  z-index: 0;
+}
+.estado, main, .barra-nav, .anotar { position: relative; z-index: 1; }
+
+/* Barra de estado del teléfono (decorativa): modo avión, porque la app no necesita red. */
+.estado {
+  height: 28px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 var(--e-margen-der) 0 var(--e-margen-izq);
+  color: var(--c-tinta);
+  font: 500 0.8125rem/1 'Newsreader', Georgia, serif;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+}
+.estado .iconos { display: flex; gap: 6px; align-items: center; }
+.estado svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Columna de margen + cuerpo */
+.fila-margen {
+  display: grid;
+  grid-template-columns: var(--e-margen-columna) 1fr;
+  column-gap: calc(var(--e-margen-izq) - var(--e-margen-columna));
+  padding-right: var(--e-margen-der);
+}
+.margen {
+  justify-self: center;
+  color: var(--c-lapiz);
+  padding-top: 2px;
+}
+
+main { padding-bottom: 168px; }
+
+.cabeza { padding-top: var(--e-3); padding-bottom: var(--e-4); align-items: end; }
+.cabeza .cuerpo-cabeza { display: flex; justify-content: space-between; align-items: baseline; gap: var(--e-3); flex-wrap: wrap; }
+.cabeza .fecha { color: var(--c-lapiz); }
+
+/* Balance como suma de libro: ingresos, gastos, raya, total con doble raya. */
+.suma { padding-bottom: var(--e-5); }
+.suma .renglon {
+  display: flex; justify-content: space-between; align-items: baseline; gap: var(--e-3);
+  padding: 3px 0;
+}
+.suma .renglon .t-etiqueta { color: var(--c-lapiz); }
+.suma .ingreso { color: var(--rol-ingreso); }
+.suma .total { border-top: 1px solid var(--c-tinta); margin-top: var(--e-2); padding-top: var(--e-2); }
+.suma .total .t-etiqueta { color: var(--c-lapiz); }
+.saldo {
+  display: block;
+  margin-top: var(--e-1);
+  /* Elemento de tensión: el saldo arranca en el borde de la hoja y cruza la línea del margen. */
+  margin-left: calc(var(--e-margen-der) - var(--e-margen-izq));
+  padding-bottom: 6px;
+  border-bottom: 4px double var(--c-tinta);
+  width: fit-content;
+  --colores-textura: var(--c-papel-fibra) var(--c-margen);
+}
+
+/* Aviso de tope: nota al margen, informa sin alarmar. */
+.aviso { margin-bottom: var(--e-5); }
+.aviso .margen { color: var(--rol-alerta-tope); padding-top: 0; margin-top: 12px; }
+.aviso .nota-tope {
+  background: var(--rol-alerta-tope-contenedor);
+  color: var(--rol-on-alerta-tope-contenedor);
+  border-radius: var(--forma-radio-hoja);
+  padding: var(--e-3) var(--e-4);
+}
+.aviso .nota-tope .t-boton { margin-bottom: 2px; }
+
+/* Encabezados de sección */
+.seccion-titulo { display: flex; justify-content: space-between; align-items: center; min-height: 48px; }
+.seccion-titulo h2 { color: var(--c-tinta); }
+.ver-todo { min-height: 48px; min-width: 48px; display: inline-flex; align-items: center; justify-content: flex-end; color: var(--c-tinta); text-decoration: underline; text-decoration-color: var(--c-trazo); text-underline-offset: 4px; }
+
+/* En qué se te va: barras que hacen de puntos guía, como en un índice. */
+.categorias { margin-bottom: var(--e-4); }
+.categorias ol {
+  display: grid;
+  grid-template-columns: max-content minmax(48px, 1fr) max-content;
+  column-gap: var(--e-3);
+}
+.categorias li {
+  display: grid; grid-column: 1 / -1; grid-template-columns: subgrid;
+  align-items: center;
+  min-height: 30px;
+}
+.categorias .pista { position: relative; height: 10px; border-bottom: 1.5px dotted var(--c-renglon); }
+.categorias .barra { position: absolute; left: 0; bottom: -1.5px; height: 4px; width: calc(var(--p) * 1%); background: var(--c-tinta); }
+.categorias .tope .barra { background: var(--rol-alerta-tope); }
+.categorias .marca-tope { position: absolute; left: calc(var(--t) * 1%); bottom: -6px; width: 1.5px; height: 14px; background: var(--c-tinta); }
+.categorias .t-cifra { text-align: right; }
+
+/* Movimientos: renglones de libro, el día va en el margen. */
+.movimientos li { border-bottom: var(--forma-borde-renglon) solid var(--c-renglon); }
+.movimientos .fila-margen { min-height: var(--e-fila); align-items: center; }
+.movimientos .margen { align-self: center; padding-top: 0; }
+.movimiento { display: flex; align-items: center; gap: var(--e-3); padding: var(--e-2) 0; }
+.movimiento .icono { color: var(--rol-gasto); }
+.movimiento.es-ingreso .icono, .movimiento.es-ingreso .t-cifra { color: var(--rol-ingreso); }
+.movimiento .texto { flex: 1; min-width: 0; }
+.movimiento .texto .t-nota { color: var(--c-lapiz); }
+.movimiento .t-cifra { text-align: right; white-space: nowrap; }
+
+/* Acción principal: tinta sobre papel. */
+.anotar {
+  position: fixed;
+  right: var(--e-margen-der);
+  bottom: calc(64px + var(--e-4));
+  display: inline-flex; align-items: center; gap: var(--e-2);
+  min-height: 56px;
+  padding: 0 var(--e-5) 0 var(--e-4);
+  background: var(--rol-primary);
+  color: var(--rol-on-primary);
+  border-radius: var(--forma-radio-tecla);
+  text-decoration: none;
+  transition: background-color var(--m-pulsar) linear;
+}
+.anotar .icono { stroke-width: 1.8; }
+
+/* Barra de navegación */
+.barra-nav {
+  position: fixed; left: 0; right: 0; bottom: 0;
+  min-height: 64px;
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  background: var(--c-papel-hundido);
+  border-top: var(--forma-borde-renglon) solid var(--c-renglon);
+}
+.barra-nav a {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  min-height: 64px; min-width: 48px;
+  text-decoration: none; color: var(--c-lapiz);
+  padding: 4px 2px;
+  text-align: center;
+}
+.barra-nav a[aria-current="page"] { color: var(--c-tinta); }
+.barra-nav a[aria-current="page"] .t-navegacion { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.barra-nav .icono { width: 22px; height: 22px; }
+
+/* ---------- Registro ---------- */
+.registro main { padding-bottom: var(--e-4); display: flex; flex-direction: column; min-height: calc(100vh - 28px); }
+/* El teclado y Guardar quedan abajo, en la zona del pulgar; el aire sobrante va arriba del teclado. */
+.registro .crece { flex: 1 1 auto; align-items: end; min-height: calc(4 * 52px + 18px + var(--e-3)); }
+.registro-cabeza { display: flex; align-items: center; gap: var(--e-2); padding: var(--e-1) var(--e-margen-der) var(--e-2) var(--e-1); }
+.registro-cabeza h1 { flex: 1; }
+.boton-icono { width: 48px; height: 48px; display: inline-flex; align-items: center; justify-content: center; border-radius: var(--forma-radio-tecla); }
+
+.tipo { display: flex; gap: var(--e-2); margin-bottom: var(--e-4); }
+.opcion {
+  min-height: 48px;
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--e-2);
+  padding: 0 var(--e-4);
+  border-radius: var(--forma-radio-sello);
+  border: var(--forma-borde-control) solid var(--c-trazo);
+  color: var(--c-tinta);
+  transition: background-color var(--m-cambiar) var(--curva-trazo), color var(--m-cambiar) var(--curva-trazo);
+}
+.opcion[aria-checked="true"] { background: var(--c-tinta); color: var(--c-papel); border: var(--forma-borde-elegido) solid var(--c-tinta); }
+.opcion .icono-sm { stroke-width: 1.8; }
+.tipo .opcion { flex: 1; }
+
+.paso { margin-bottom: var(--e-4); }
+.paso .margen { color: var(--c-lapiz); padding-top: 1px; }
+.paso .t-etiqueta { color: var(--c-lapiz); display: block; margin-bottom: var(--e-1); }
+.monto {
+  display: flex; align-items: baseline; gap: 2px;
+  border-bottom: 1px solid var(--c-tinta);
+  padding-bottom: var(--e-1);
+}
+.cursor { display: inline-block; width: 2px; height: 0.9em; background: var(--c-tinta); align-self: center; animation: parpadeo var(--m-cursor) steps(1) infinite; }
+@keyframes parpadeo { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .cursor { animation: none; } }
+
+.categorias-opciones { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: var(--e-2); }
+.categorias-opciones .opcion { justify-content: flex-start; padding: 0 var(--e-3); }
+.categorias-opciones .opcion .check { display: none; }
+.categorias-opciones .opcion[aria-checked="true"] .check { display: block; margin-left: auto; }
+.nota-registro { margin-top: var(--e-2); display: flex; gap: var(--e-2); align-items: flex-start; color: var(--c-tinta); }
+.nota-registro .icono { color: var(--rol-alerta-tope); }
+
+/* El teclado se encoge hasta 52 dp por fila en pantallas bajas y crece hasta 64 dp en las altas. */
+.teclado { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 1fr; gap: 6px; margin-bottom: var(--e-3); min-height: calc(4 * 52px + 18px); max-height: calc(4 * 64px + 18px); height: 100%; }
+.tecla {
+  min-height: 52px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--c-papel-hundido);
+  color: var(--c-tinta);
+  border-radius: var(--forma-radio-tecla);
+  transition: background-color var(--m-pulsar) linear, color var(--m-pulsar) linear;
+}
+.tecla:active { background: var(--c-tinta); color: var(--c-papel); }
+
+.guardar {
+  width: 100%; min-height: 56px;
+  display: flex; align-items: center; justify-content: center; gap: var(--e-2);
+  background: var(--rol-primary); color: var(--rol-on-primary);
+  border-radius: var(--forma-radio-tecla);
+}
+.paso-final { align-items: center; }

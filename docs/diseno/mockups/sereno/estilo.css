@@ -1,0 +1,175 @@
+/* Sereno: estilo de componentes. Los valores salen de las variables generadas desde tokens/sereno.json. */
+*, *::before, *::after { box-sizing: border-box; }
+html { font-size: 100%; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--c-voz);
+  background-color: var(--c-lienzo);
+  background-image: var(--textura);
+  font-family: 'Manrope', 'Segoe UI', sans-serif;
+}
+h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.icono { width: 24px; height: 24px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.icono-sm { width: 20px; height: 20px; }
+:focus-visible { outline: var(--forma-foco-anillo) solid var(--rol-foco); outline-offset: 3px; }
+
+.estado {
+  height: 28px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 var(--e-margen);
+  color: var(--c-voz);
+  font: 600 0.8125rem/1 'Manrope', sans-serif;
+  font-feature-settings: "tnum" 1;
+}
+.estado .iconos { display: flex; gap: 6px; align-items: center; }
+.estado svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+main { padding: 0 var(--e-margen) 168px; }
+
+.cabeza { display: flex; justify-content: space-between; align-items: baseline; gap: var(--e-2); padding: var(--e-3) 0 var(--e-5); flex-wrap: wrap; }
+.cabeza .t-nota { color: var(--c-susurro); }
+
+/* Saldo: lo único grande. */
+.balance { text-align: left; padding-bottom: var(--e-entre-bloques); }
+.balance .t-etiqueta { color: var(--c-susurro); }
+.saldo { margin: var(--e-1) 0 var(--e-4); color: var(--c-voz); }
+.flujo { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: var(--e-3); }
+.flujo div { display: flex; flex-direction: column; gap: 2px; }
+.flujo .t-etiqueta { color: var(--c-susurro); }
+.flujo .ingreso { color: var(--rol-ingreso); }
+
+/* Aviso de tope: única superficie con borde, y el borde es de lumbre. */
+.aviso {
+  display: flex; gap: var(--e-3); align-items: flex-start;
+  background: var(--rol-alerta-tope-contenedor);
+  color: var(--rol-on-alerta-tope-contenedor);
+  border: var(--forma-borde-aviso) solid var(--rol-alerta-tope);
+  border-radius: var(--forma-radio-velo);
+  padding: var(--e-3) var(--e-4) var(--e-3) var(--e-3);
+  margin-bottom: var(--e-entre-bloques);
+}
+.aviso .icono { color: var(--rol-alerta-tope); margin-top: 1px; }
+.aviso .t-nota { color: var(--c-susurro); }
+
+.seccion-titulo { display: flex; justify-content: space-between; align-items: center; min-height: 48px; margin-bottom: var(--e-1); }
+.seccion-titulo h2 { color: var(--c-voz); }
+.ver-todo { min-height: 48px; min-width: 48px; display: inline-flex; align-items: center; justify-content: flex-end; color: var(--c-susurro); }
+
+/* En qué se te va: seis celdas en dos columnas, barras finas en susurro. */
+.categorias { margin-bottom: var(--e-entre-bloques); }
+.rejilla-cat {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(5.75rem, 1fr)); gap: var(--e-3) var(--e-3);
+  background: var(--c-velo-1);
+  border-radius: var(--forma-radio-velo);
+  padding: var(--e-4) var(--e-4) var(--e-4);
+}
+.celda-cat { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.celda-cat .t-nota { color: var(--c-susurro); }
+.celda-cat .pista { position: relative; height: 4px; margin-top: 6px; border-radius: 2px; }
+.celda-cat .barra { position: absolute; left: 0; top: 0; height: 4px; border-radius: 2px; width: calc(var(--p) * 1%); background: var(--c-susurro); }
+.celda-cat.tope .barra { background: var(--rol-alerta-tope); }
+.celda-cat .marca-tope { position: absolute; left: calc(var(--t) * 1%); top: -4px; width: 2px; height: 12px; border-radius: 1px; background: var(--c-voz); }
+
+/* Movimientos sin separadores: el aire separa. */
+.movimiento { display: flex; align-items: center; gap: var(--e-3); min-height: var(--e-fila); padding: var(--e-1) 0; }
+.movimiento .contenedor-icono {
+  width: 40px; height: 40px; flex: none;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: var(--forma-radio-icono);
+  background: var(--c-velo-2);
+  color: var(--rol-gasto);
+}
+.movimiento.es-ingreso .contenedor-icono, .movimiento.es-ingreso .t-cifra { color: var(--rol-ingreso); }
+.movimiento .texto { flex: 1; min-width: 0; }
+.movimiento .texto .t-nota { color: var(--c-susurro); }
+.movimiento .t-cifra { white-space: nowrap; text-align: right; }
+
+/* Acción principal: la lumbre. */
+.anotar {
+  position: fixed; right: var(--e-margen); bottom: calc(72px + var(--e-3));
+  display: inline-flex; align-items: center; gap: var(--e-2);
+  min-height: 56px; padding: 0 var(--e-5) 0 var(--e-4);
+  background: var(--rol-primary); color: var(--rol-on-primary);
+  border-radius: var(--forma-radio-pastilla);
+  transition: transform var(--m-pulsar) var(--curva-pulsar);
+}
+.anotar:active { transform: scale(0.97); }
+
+.barra-nav {
+  position: fixed; left: 0; right: 0; bottom: 0;
+  min-height: 72px;
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  background: var(--c-velo-1);
+}
+.barra-nav a {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  min-height: 72px; min-width: 48px; padding: 6px 2px 10px;
+  color: var(--c-susurro); text-align: center; position: relative;
+}
+.barra-nav a[aria-current="page"] { color: var(--c-voz); }
+.barra-nav a[aria-current="page"]::after { content: ""; position: absolute; bottom: 6px; width: 4px; height: 4px; border-radius: 2px; background: var(--c-voz); }
+.barra-nav .icono { width: 22px; height: 22px; }
+
+/* ---------- Registro ---------- */
+.registro main { padding-bottom: var(--e-4); display: flex; flex-direction: column; min-height: calc(100vh - 28px); }
+.registro-cabeza { display: grid; grid-template-columns: 48px 1fr 48px; align-items: center; gap: var(--e-2); padding: var(--e-1) 0 var(--e-2); }
+.boton-redondo { width: 48px; height: 48px; display: inline-flex; align-items: center; justify-content: center; border-radius: var(--forma-radio-pastilla); background: var(--c-velo-2); }
+.selector {
+  justify-self: center;
+  display: inline-flex; padding: 4px; gap: 4px;
+  background: var(--c-velo-2); border-radius: var(--forma-radio-pastilla);
+}
+.selector .opcion-tipo {
+  min-height: 48px; min-width: 48px; padding: 0 var(--e-3);
+  display: inline-flex; align-items: center; gap: 6px;
+  border-radius: var(--forma-radio-pastilla); color: var(--c-susurro);
+  transition: background-color var(--m-posar) var(--curva-posar), color var(--m-posar) var(--curva-posar);
+}
+.selector .opcion-tipo[aria-checked="true"] { background: var(--c-voz); color: var(--c-lienzo); }
+
+.paso-etiqueta { display: flex; align-items: center; gap: var(--e-2); color: var(--c-susurro); margin-bottom: var(--e-2); }
+.num-paso { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 11px; background: var(--c-velo-2); color: var(--c-voz); font: 700 0.75rem/1 'Manrope', sans-serif; flex: none; }
+.monto-bloque { text-align: center; padding-bottom: var(--e-3); }
+.monto-bloque .paso-etiqueta { justify-content: center; }
+.monto { display: inline-flex; align-items: center; gap: 4px; color: var(--c-voz); }
+.cursor { display: inline-block; width: 2px; height: 0.85em; border-radius: 1px; background: var(--c-voz); animation: parpadeo var(--m-cursor) steps(1) infinite; }
+@keyframes parpadeo { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .cursor { animation: none; } }
+
+.opciones-cat { display: grid; grid-template-columns: repeat(auto-fill, minmax(6rem, 1fr)); gap: var(--e-1); }
+.opcion-cat {
+  position: relative;
+  min-height: 64px; padding: var(--e-1) 4px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  background: var(--c-velo-2); color: var(--c-voz);
+  border-radius: var(--forma-radio-opcion);
+  transition: background-color var(--m-posar) var(--curva-posar), color var(--m-posar) var(--curva-posar);
+}
+.opcion-cat[aria-checked="true"] { background: var(--c-voz); color: var(--c-lienzo); }
+.opcion-cat .check { display: none; position: absolute; top: 6px; right: 6px; width: 16px; height: 16px; stroke-width: 2.4; }
+.opcion-cat[aria-checked="true"] .check { display: block; }
+.nota-registro { display: flex; gap: var(--e-2); align-items: flex-start; margin-top: var(--e-2); color: var(--c-susurro); }
+.nota-registro .icono { color: var(--rol-alerta-tope); }
+
+.crece { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; padding-top: var(--e-2); }
+/* El teclado se encoge hasta 52 dp por fila en pantallas bajas y crece hasta 64 dp en las altas. */
+.teclado { flex: 1 1 auto; display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 1fr; gap: var(--e-1); margin-bottom: var(--e-3); min-height: calc(4 * 52px + 3 * var(--e-1)); max-height: calc(4 * 64px + 3 * var(--e-1)); }
+.tecla {
+  display: flex; align-items: center; justify-content: center;
+  background: var(--c-velo-1); color: var(--c-voz);
+  border-radius: var(--forma-radio-opcion);
+  transition: transform var(--m-pulsar) var(--curva-pulsar), background-color var(--m-pulsar) linear;
+}
+.tecla:active { transform: scale(0.97); background: var(--c-velo-3); }
+.guardar {
+  width: 100%; min-height: 56px;
+  display: flex; align-items: center; justify-content: center; gap: var(--e-2);
+  background: var(--rol-primary); color: var(--rol-on-primary);
+  border-radius: var(--forma-radio-pastilla);
+}
+.guardar .num-paso { background: var(--rol-on-primary); color: var(--rol-primary); }
