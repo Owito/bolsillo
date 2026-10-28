@@ -119,6 +119,38 @@ fecha: 2026-10-28
   terminó en `BUILD FAILED` con el mensaje de I-02; el cambio no se versionó. Descartado: buscar el
   texto en el manifiesto propio (una librería puede traer el permiso por la fusión).
 
+### D-15 · Fuentes: `.ttf` estáticos del historial de google/fonts
+
+- Supuesto que se cayó: en la rama principal de google/fonts ya no hay estáticos de Newsreader ni de
+  JetBrains Mono, solo las variables (`Newsreader[opsz,wght].ttf`). Los estáticos se quitaron en el
+  commit `70b0fc8a` (16-ago-2021, "Remove static fonts for unhinted variable font families") y se
+  bajaron de su padre, `10a708073179c32928eb894e53465fca8106772f`, con su `OFL.txt`.
+- Van siete cortes de Newsreader: Regular, Italic, Medium, MediumItalic, SemiBold y Bold de 16 pt
+  para la lectura, y SemiBold de 72 pt para el saldo y el monto que se escribe (el eje de tamaño
+  óptico aproximado con dos cortes). De JetBrains Mono va el Medium, porque el sello pide peso 500.
+  El peso 650 de los botones cae en el Bold con la regla de coincidencia de CSS que sigue Compose.
+- Las licencias van en `ui/src/commonMain/composeResources/files/licencias/`, dentro del APK.
+- SHA-256 de lo empaquetado: Newsreader16pt-Regular `0636887c...c75036`, Newsreader16pt-Italic
+  `292646cb...a33181d`, Newsreader16pt-Medium `ee2f66ee...18b1aed`, Newsreader16pt-MediumItalic
+  `a7e93b7f...2e2276`, Newsreader16pt-SemiBold `9e29bad1...4ba1c8f`, Newsreader16pt-Bold
+  `9e3d4852...46aea7`, Newsreader72pt-SemiBold `5b751eeb...f746f1b`, JetBrainsMono-Medium
+  `0a76fc33...2253324`.
+- Descartado: las variables con `FontVariation` (no se comprobó que el escritorio aplique los ejes)
+  y los `.woff2` del diseño (Compose en Android no los lee).
+
+### D-16 · Iconos propios como `ImageVector`
+
+- Los trazos de `docs/diseno/mockups/iconos.svg` pasan tal cual a `ImageVector` con el acabado de
+  Cartel (trazo 2,2, remates cuadrados); los `rect` y `circle` se reescribieron como trazos
+  equivalentes. Sin librerías de iconos, como en el diseño.
+
+### D-17 · Contraste medido también contra la retícula
+
+- La prueba de contraste mide cada texto contra el pliego y contra la retícula (las líneas pasan por
+  detrás de todo texto), además de la tecla presionada, la acción principal y la opción elegida. El
+  par más justo es minio sobre retícula en claro, 4,98:1; verde-alza sobre retícula da 5,26:1, igual
+  que la medición de `contrastes.mjs` en el navegador.
+
 ## Supuestos por confirmar
 
 - ❓ Pesos enteros sin centavos (I-03) con el grupo.

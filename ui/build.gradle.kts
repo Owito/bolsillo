@@ -21,6 +21,9 @@ kotlin {
     }
 
     sourceSets {
+        all {
+            languageSettings.optIn("kotlin.time.ExperimentalTime")
+        }
         commonMain.dependencies {
             // La interfaz ve el dominio y los puertos; no conoce Room (eso lo cablean las apps).
             api(project(":dominio"))
