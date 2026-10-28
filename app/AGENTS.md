@@ -5,7 +5,10 @@ Las aplicaciones que cablean `ui` con `datos`: `android/` (la que se entrega com
 
 ## Invariantes
 
-- I-02: el manifiesto de Android no declara el permiso `INTERNET` (prueba en el CI).
+- I-02: el manifiesto de Android no declara el permiso `INTERNET`. Lo verifica la tarea
+  `verificarSinInternet<Variante>` de `android/build.gradle.kts` sobre el manifiesto final
+  fusionado; corre con cada `assemble<Variante>` (así el CI la ejecuta con `assembleDebug`) y con
+  `check`, y falla si el permiso aparece.
 
 ## Qué no se hace aquí
 

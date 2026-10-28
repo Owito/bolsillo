@@ -29,7 +29,8 @@ kotlin {
         // Frontera como mecanismo: el dominio no declara Room, Compose ni corrutinas.
         // Si alguien los importa aquí, no compila.
         commonMain.dependencies {
-            implementation(libs.kotlinx.datetime)
+            // api: Mes y enBogota() exponen tipos de kotlinx-datetime.
+            api(libs.kotlinx.datetime)
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)

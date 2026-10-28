@@ -95,6 +95,30 @@ fecha: 2026-10-28
 - `Mes.de(instante)` no recibe zona: siempre es America/Bogota (I-06). Si fuera un parámetro,
   alguien acabaría pasándole la del teléfono.
 
+### D-12 · El instante se guarda exacto, en dos columnas
+
+- La tabla `movimiento` guarda `instante_segundos` y `instante_nanos`, y la consulta por intervalo
+  compara los dos. Así lo que se lee es exactamente lo que se guardó (I-01), sin redondear al
+  milisegundo. El reloj del sistema igual entrega milisegundos. Descartado: una sola columna en
+  milisegundos (perdía precisión si un instante traía nanosegundos) o texto ISO (ordenar y filtrar
+  por texto es frágil).
+
+### D-13 · Entidad y DAO internos; la base es pública
+
+- `MovimientoEntidad` y `MovimientoDao` son `internal`: fuera de `datos` solo salen tipos del
+  dominio. `BaseDeBolsillo` sí es pública (las apps la abren y la cierran), por eso `room-runtime`
+  va como `api`. `ui` no depende de `datos`, así que la interfaz nunca ve Room.
+- `kotlinx-datetime` pasa a `api` en el dominio: `Mes` y `enBogota()` exponen sus tipos.
+
+### D-14 · I-02 como tarea de Gradle sobre el manifiesto fusionado
+
+- `verificarSinInternet<Variante>` lee el manifiesto final (el que sale de fusionar el propio con
+  el de cada dependencia) y falla si declara `android.permission.INTERNET`. Va enganchada a
+  `assemble<Variante>` y a `check`, así que el CI la corre con `assembleDebug` sin tocar el
+  workflow. Se comprobó que falla: con el permiso agregado a mano al manifiesto, `assembleDebug`
+  terminó en `BUILD FAILED` con el mensaje de I-02; el cambio no se versionó. Descartado: buscar el
+  texto en el manifiesto propio (una librería puede traer el permiso por la fusión).
+
 ## Supuestos por confirmar
 
 - ❓ Pesos enteros sin centavos (I-03) con el grupo.
