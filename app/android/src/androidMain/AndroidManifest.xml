@@ -4,6 +4,7 @@
     <!-- Sin permiso INTERNET a propósito: los datos no salen del teléfono (intención I-02).
          Una prueba del CI falla si el manifiesto final llega a declararlo. -->
     <application
+        android:name=".AplicacionBolsillo"
         android:label="Bolsillo"
         android:supportsRtl="true"
         android:theme="@style/Theme.Bolsillo">

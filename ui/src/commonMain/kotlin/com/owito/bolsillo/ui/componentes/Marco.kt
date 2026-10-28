@@ -184,6 +184,7 @@ fun BarraDeNavegacion(destinos: List<DestinoDeBarra>) {
                 modifier = Modifier
                     .weight(1f)
                     .heightIn(min = Medidas.barra)
+                    .testTag("barra-${destino.etiqueta}")
                     .background(fondo)
                     .anilloDeFoco()
                     .clickable(role = Role.Tab, onClick = destino.alTocar)

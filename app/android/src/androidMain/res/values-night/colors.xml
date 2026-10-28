@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Pliego oscuro de docs/diseno/tokens/final.json. -->
+    <color name="pliego">#101010</color>
+</resources>

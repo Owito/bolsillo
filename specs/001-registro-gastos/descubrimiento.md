@@ -54,7 +54,7 @@ detonante: HU-001 dice que un gasto queda guardado con abrir el registro, escrib
 alternativas:
   - botón Guardar del mockup   # descartado: cuarta interacción desde Inicio
   - guardar al elegir la categoría y quedarse en Registro   # descartado: no se ve el balance que cambió
-evidencia: prueba de interfaz I-05 en ui/src/jvmTest (llega con S4)
+evidencia: RegistroEnTresPasosTest (ui/src/jvmTest) registra un gasto de 18.500 en Transporte con tres interacciones desde Inicio y comprueba que los gastos pasan de 2.145.300 a 2.163.800 y el saldo de 1.054.700 a 1.036.200
 invariante: I-05, un gasto en máximo tres interacciones desde Inicio
 condiciones: si el grupo o la tutora piden revisar antes de guardar, la salida es "Deshacer", no un paso más
 aprobado_por: Carlos (decisión dada con el encargo de S1 a S5)
@@ -150,6 +150,48 @@ fecha: 2026-10-28
   detrás de todo texto), además de la tecla presionada, la acción principal y la opción elegida. El
   par más justo es minio sobre retícula en claro, 4,98:1; verde-alza sobre retícula da 5,26:1, igual
   que la medición de `contrastes.mjs` en el navegador.
+
+### D-18 · Navegación propia con una pila
+
+- Sin librería de navegación: `Navegacion` guarda una pila de `Pantalla` con Inicio siempre al fondo.
+  Las secciones de la barra (Historial, Resumen, Categorías) no se apilan entre sí; Registro se abre
+  encima de donde se esté. En Android, `BackHandler` solo se activa si la pila tiene a dónde volver:
+  desde Registro vuelve, desde una sección va a Inicio y solo desde Inicio Android cierra la app.
+  Descartado: la navegación de Compose Multiplatform (la versión compatible con 1.11.1 quedó sin
+  averiguar en D-01 y cinco destinos no la justifican).
+
+### D-19 · Escribir el monto es una sola interacción
+
+- El monto se escribe con el teclado propio (dígitos, 000 y borrar; sin coma decimal) y también de
+  una vez: la línea del monto acepta las acciones de accesibilidad `SetText` e `InsertTextAtCursor`
+  y el teclado físico. La prueba I-05 escribe "18500" de una vez con esa acción; otra prueba hace lo
+  mismo tecla por tecla. Supuesto que se cayó: `performTextReplacement` no basta con `SetText`,
+  también exige `InsertTextAtCursor`.
+
+### D-20 · Lecturas y escrituras síncronas en el hilo de la interfaz
+
+- La interfaz llama al puerto síncrono directamente (Room hace el trabajo en su propio hilo y el
+  `runBlocking` del repositorio espera). Con una base local de pocos cientos de filas no se notó
+  demora en el emulador. Condición: si la medición de I-08 muestra que abrir la app tarda por la
+  lectura, las consultas pasan a un despachador de fondo.
+
+### D-21 · Los movimientos no tienen descripción
+
+- El mockup muestra descripciones ("Mercado del barrio", "Pasaje de bus") que ni HU-001 ni el modelo
+  piden. Cada fila muestra la categoría y debajo "Gasto · 10:22" o "Ingreso · 8:15". Ingreso y gasto
+  se distinguen con signo e icono, no solo con color. Si el grupo quiere descripción, es un campo
+  nuevo con su migración.
+
+### D-22 · Sin topes en esta tajada
+
+- Los topes (I-04, HU-006) son del Sprint 03: Inicio no muestra el aviso de tope y Categorías muestra
+  el porcentaje de los gastos en vez del estado del tope.
+
+### D-23 · Cursor fijo y confirmación sin temporizador
+
+- El cursor de bloque del monto no parpadea (como con reducción de movimiento) y la confirmación con
+  "Deshacer" no tiene temporizador: ninguna animación ni espera infinita en la interfaz, y nada
+  desaparece antes de que alguien lo lea.
 
 ## Supuestos por confirmar
 

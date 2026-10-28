@@ -5,7 +5,9 @@ las cinco pantallas (Inicio, Registro, Historial, Categorías, Resumen).
 
 ## Invariantes
 
-- I-05: un gasto se registra en máximo tres interacciones desde Inicio (prueba de interfaz).
+- I-05: un gasto se registra en máximo tres interacciones desde Inicio: tocar Registrar, escribir el
+  monto y tocar la categoría, que guarda (D-06). Prueba: `RegistroEnTresPasosTest`. Los escenarios
+  de HU-001 y HU-003 en pantalla están en `PantallasTest`.
 - Ningún contenido queda tapado por la acción principal ni por la barra de navegación: van en una zona
   fija inferior (`MarcoDePantalla`, un `Scaffold` con el muelle como barra inferior) y el contenido se
   desplaza por encima. Prueba: `MarcoTest`.
@@ -19,6 +21,9 @@ las cinco pantallas (Inicio, Registro, Historial, Categorías, Resumen).
 - `tema/`: `ColoresDeBolsillo` (claro y oscuro), `TipografiaDeBolsillo` (Newsreader y JetBrains Mono
   en `.ttf` estáticos de google/fonts, SIL OFL 1.1, licencias en
   `src/commonMain/composeResources/files/licencias`), `Medidas`, `TemaDeBolsillo` y la retícula.
+- `AppBolsillo` (raíz), `Navegacion` (pila propia, sin librería), `EstadoDeBolsillo` y
+  `DependenciasDeBolsillo` (lo que las apps inyectan), `MontoEnEdicion` y `Formato`.
+- `pantallas/`: Inicio (con su estado vacío), Registro, Historial, Categorías y Resumen.
 - `componentes/`: iconos propios (de `docs/diseno/mockups/iconos.svg`), `MarcoDePantalla`, la
   acción principal amarilla con sombra dura y la barra de navegación.
 

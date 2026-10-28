@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Tema mínimo de la ventana: el aspecto real lo pinta Compose con los tokens del diseño. -->
-    <style name="Theme.Bolsillo" parent="android:Theme.Material.Light.NoActionBar" />
+    <!-- Tema mínimo de la ventana: el aspecto real lo pinta Compose con los tokens del diseño. El
+         fondo de la ventana es el pliego, para que el arranque no destelle en otro color. -->
+    <style name="Theme.Bolsillo" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/pliego</item>
+    </style>
 </resources>
