@@ -8,6 +8,11 @@ de las cinco pantallas.
 Marcas, como en el plan: ✅ verificado (con el comando o archivo que lo respalda) · 🟡 inferido (de qué)
 · ❓ no se sabe (y cómo averiguarlo).
 
+**Decisión (28-oct-2026):** Carlos eligió Cartel con la tipografía de Libreta. La dirección resultante,
+`final`, con sus tokens, las seis pantallas, los contrastes medidos y el registro de decisión, está en
+[Dirección elegida](#dirección-elegida), al final de este documento. Las secciones 1 a 3 quedan como
+registro de la exploración.
+
 **Para mirar primero:** la lámina general [`capturas/lamina-general.png`](capturas/lamina-general.png)
 y la lámina de cada dirección (enlazadas en su sección). Los mockups vivos se abren con `npm run servir`
 (ver [`README.md`](README.md)).
@@ -827,3 +832,507 @@ _Generado por `herramientas/capturas.mjs` con Playwright y Chromium 156.0.8078.4
 **¿Cuál dirección eliges: Libreta, Sereno o Cartel?** También vale una mezcla, siempre que se diga qué se
 toma de cada una (por ejemplo, la paleta y la luz de una con la tipografía de otra), porque cada
 dirección tiene un solo elemento de tensión y al mezclar hay que escoger cuál se queda.
+
+**Respuesta (28-oct-2026):** Cartel, con la tipografía de Libreta. Se queda la tensión de Cartel (el
+sello en monoespaciada). Ver la sección siguiente.
+
+## Dirección elegida
+
+Carlos eligió el 28-oct-2026 "Cartel, con la tipografía de Libreta". De esa mezcla sale la dirección
+`final`: tokens del tema (claro y oscuro, con su mapeo a Material 3) y mockups de las cinco pantallas de
+las historias, más Inicio sin movimientos.
+
+**Lámina:** [`capturas/final/lamina.png`](capturas/final/lamina.png) (las seis pantallas a 412 dp,
+claro arriba y oscuro abajo) · mockups: [`inicio.html`](mockups/final/inicio.html),
+[`inicio-vacio.html`](mockups/final/inicio-vacio.html), [`registro.html`](mockups/final/registro.html),
+[`historial.html`](mockups/final/historial.html), [`categorias.html`](mockups/final/categorias.html),
+[`resumen.html`](mockups/final/resumen.html) · capturas: `capturas/final/<pantalla>-<ancho>x<alto>-<tema>.png`
+(24) y `capturas/final/<pantalla>-360-texto-130-claro.png` (6, alto completo).
+
+![Dirección final: seis pantallas, claro arriba y oscuro abajo](capturas/final/lamina.png)
+
+### Qué se tomó de cada una
+
+| Aspecto | Viene de | Cómo quedó y por qué |
+|---|---|---|
+| Retícula de cuatro columnas a la vista | Cartel | Igual. Queda quieta detrás del contenido, que se desplaza encima. El contraste de cada texto se mide también contra la línea de la retícula. |
+| Paleta: pliego, imprenta, menuda, celda y señal amarilla con tinta fija | Cartel | Igual en valores. La señal sigue siendo el único color de acción. |
+| Verde de ingreso y minio de tope | Cartel, ajustados | En claro, `verde-alza` pasa de `#00704A` a `#006643` (de 4,59:1 a 5,26:1 contra la retícula) y `minio` de `#B04410` a `#A03C0D` (de 4,26:1 a 4,98:1), para que el peor caso de texto normal supere el objetivo de 4,7:1. En oscuro no cambian. |
+| Tipografía: Newsreader en toda la interfaz | Libreta | Reemplaza a Archivo. Sin eje de ancho, la jerarquía que en Cartel hacían el ancho y las mayúsculas la hacen la itálica, el peso y el tamaño. El eje de tamaño óptico lo ajusta el navegador solo al tamaño de cada texto. |
+| Itálica como rótulo | Libreta | Las etiquetas (te quedan, ingresos, categoría y hora de un movimiento, día de la semana) van en itálica de 14 sp en vez de las mayúsculas expandidas de 12 sp de Cartel. Los números de paso, de puesto y de día también van en itálica, para distinguirlos de los montos. |
+| Escala de cartel | Cartel, adaptada | Se conserva el salto (tres tamaños de lectura y dos cifras gigantes): 14, 16, 24, 56 y 72 sp, más 13 sp solo para el sello. El piso sube de 12 a 14 sp; las cifras gigantes bajan de 80 y 72 a 72 y 56 sp, con tope por ancho, porque Newsreader no tiene corte condensado. |
+| Ranking de categorías (barra apilada numerada y leyenda) | Cartel | En Inicio igual que en Cartel; se extiende a Categorías (ranking con estado del tope) y a Resumen (barra apilada más una barra por porción). |
+| Elemento de tensión: el sello "guardado en este teléfono · fecha y hora" en JetBrains Mono | Cartel | Es el único uso de la monoespaciada y el único texto por debajo de 14 sp. Ahora va enmarcado con un filete de 1 dp y en dos líneas, como un sello de caucho: responde al riesgo anotado en Cartel puro (que pasara desapercibido) sin subirle el tamaño. Contra una interfaz toda en serif, el contraste de familia es mayor que contra la grotesca de Cartel. |
+| Forma, luz y movimiento | Cartel | Radio 0, bordes de 1, 2 y 8 dp; sombra dura solo en la acción principal; movimiento mecánico de 80 a 220 ms con su versión reducida. |
+| Cifras | Nuevo | Proporcionales en el saldo (una cifra sola a 72 sp; las tabulares se ven sueltas a ese tamaño) y tabulares en las columnas y en el monto que se escribe (los dígitos no saltan mientras se teclea). |
+| Acción principal y barra en un muelle fijo | Nuevo | Corrige el defecto de las tres direcciones (ver abajo). |
+| Lo que no pasó de Libreta | Libreta | La crema, la columna de margen con su línea roja y su tensión (el saldo que cruza el margen): la mezcla admite un solo elemento de tensión y se quedó el de Cartel. |
+
+### Ningún rótulo pequeño en mayúsculas: la decisión
+
+Las tres salidas posibles eran versalitas, peso o tamaño. **Se descartaron las versalitas:** la
+Newsreader empaquetada no trae versalitas reales. ✅ Con fontTools 4.68.0 sobre
+`fuentes/newsreader/newsreader-latin-standard-normal.woff2` y la itálica, la tabla GSUB solo tiene
+`liga`, `pnum`, `rvrn` y `tnum` (no hay `smcp` ni `c2sc`); pedirlas haría que Chromium las fabricara
+achicando mayúsculas, con trazos más delgados que el resto del texto. Por eso el `html` lleva
+`font-synthesis: none`, que impide fabricar versalitas, negritas o itálicas.
+
+**Se eligieron itálica, peso y tamaño:** los rótulos van en itálica de 14 sp, los títulos de bloque y
+los botones en peso 650 y los titulares a 24 sp, todos en caja baja (solo la inicial en mayúscula).
+Ningún rol tipográfico de `tokens/final.json` lleva mayúsculas, tampoco los de 14 sp o más: con serif,
+la palabra entera en mayúsculas pierde su silueta, y Cartel solo las usaba para compensar con el eje
+de ancho, que Newsreader no tiene. ✅ `capturas.mjs` cuenta los textos de menos de 14 sp en mayúsculas
+sostenidas: 0 en las 24 combinaciones de `final` (tabla de verificación); en Cartel puro la misma
+comprobación encuentra 16 en Inicio y 2 en Registro (`node capturas.mjs cartel --sin-capturas --estricto`).
+
+### El defecto de la acción flotante, corregido
+
+**Qué pasaba.** En las tres direcciones la acción principal flotaba (`position: fixed`) encima de la
+lista de Inicio, junto con la barra de navegación. Al final del desplazamiento el relleno inferior
+dejaba todo a la vista, pero en reposo había montos debajo del botón. ✅ Medido con la comprobación
+nueva (`node capturas.mjs libreta sereno cartel --sin-capturas --estricto`, que no escribe nada y sale
+con código 1): elementos de Inicio con su caja visible cruzada con un elemento fijo.
+
+| Dirección | 360, texto 100 % | 360, texto 130 % | 412, texto 100 % | 412, texto 130 % | Al desplazar hasta el final |
+|---|---|---|---|---|---|
+| Libreta | 9 | 4 | 6 | 6 | 0 en los cuatro casos |
+| Sereno | 3 | 8 | 6 | 6 | 0 en los cuatro casos |
+| Cartel | 14 | 15 | 11 | 9 | 0 en los cuatro casos |
+
+En Cartel a 360 dp, entre otros, "$ 150.000", "7,0 %", "$ 142.000" y "6,6 %" quedaban bajo
+Registrar, y "Mercado del barrio" y "− $ 84.500" bajo la barra. En Registro no aparece en ninguna de
+las tres.
+
+**Cómo se corrigió.** La acción principal deja de flotar. Cada pantalla tiene tres partes: la barra de
+estado, un lienzo que es lo único que se desplaza y un muelle fijo abajo con el bloque amarillo y la
+barra de navegación (en Registro, el teclado y Guardar). El lienzo termina donde empieza el muelle, así
+que ninguna fila puede quedar debajo: es la misma estructura que `Scaffold` con `innerPadding` en
+Compose. En Registro el lienzo mide lo que su contenido y el muelle toma el resto: el teclado crece de
+52 a 72 dp por fila cuando hay espacio y, con el texto al 130 %, lo que se desplaza es el contenido de
+arriba mientras el teclado y Guardar siguen enteros a la vista.
+
+**Cómo se comprueba.** `capturas.mjs` toma como cubiertas los elementos `fixed` o `sticky` y los
+marcados con `data-cubierta` (acción principal, barra de navegación, muelle). Como contenido toma cada
+texto (las cajas de línea de sus nodos de texto), cada icono SVG y cada gráfico marcado con
+`data-contraste` que no esté dentro de una cubierta. Recorta cada caja por la vista y por cada
+ancestro que recorta su desbordamiento, y falla si alguna se cruza con una cubierta. Lo hace en reposo y
+después de llevar al final cada contenedor que la persona puede desplazar, al 100 % y al 130 % de
+texto, a 360 y 412 dp. En `final` cualquier cruce termina con código 1; en las tres de exploración se
+reporta como defecto conocido y no detiene `npm run capturas`, salvo con `--estricto`. ✅ Resultado en
+`final`: 0 en reposo y 0 al final en las 24 combinaciones (tabla de verificación más abajo).
+
+**Una falla que apareció al medir, y su arreglo.** La primera corrida dio 0 elementos revisados al
+final del desplazamiento en Inicio al 130 %. La causa: los textos solo para lector de pantalla (`.sr`,
+posición absoluta) se ubicaban fuera del lienzo y estiraban el documento a 1451 px, y el script movía
+por código un documento que la persona no puede desplazar (`body` con `overflow: hidden`). Se corrigió
+en los dos lados: el lienzo lleva `position: relative` (✅ el documento vuelve a medir 800 px a
+360 x 800) y el script solo desplaza lo que el dedo puede desplazar.
+
+### Las seis pantallas
+
+Contenido coherente entre pantallas. ✅ Aritmética y fechas comprobadas con un script de Node: los días
+de la semana con `Intl.DateTimeFormat('es-CO', { timeZone: 'America/Bogota' })` (28-oct-2026 es
+miércoles y 1-nov-2026 es domingo); las sumas, con enteros.
+
+- **Inicio:** el mismo contenido de los tres Inicio de la exploración (saldo $ 1.054.700, ingresos
+  $ 3.200.000, gastos $ 2.145.300, aviso de Ocio, ranking y los mismos cuatro movimientos), con el sello
+  debajo del saldo.
+- **Inicio sin movimientos:** noviembre de 2026, al domingo 1. Saldo $ 0, ingresos y gastos en $ 0, los
+  tres pasos para registrar como invitación y el bloque amarillo dice "Registrar el primero". La
+  etiqueta del saldo cambia a "Saldo del mes": "Te quedan $ 0" en un mes que apenas empieza se lee como
+  "no te queda nada", y la app no presiona. No hay sello porque todavía no hay nada guardado.
+- **Registro:** pasos numerados 1 (monto, $ 18.500 a medio escribir, con cursor), 2 (categoría, Ocio
+  elegida) y 3 (Guardar gasto, en el bloque amarillo). La línea con franja de minio dice "Ocio ya pasó su
+  tope del mes. Igual se guarda." y Guardar sigue activo (I-04).
+- **Historial:** octubre de 2026 con selector de mes (el siguiente está deshabilitado porque noviembre
+  todavía no empieza), totales del mes y diez movimientos del 28 al 22 de octubre agrupados por día, del
+  más reciente al más antiguo. Cada uno con día, categoría y hora, signo, icono de bolsillo con la flecha
+  que entra o sale y el texto oculto "Gasto" o "Ingreso". Gastos mostrados $ 605.150 e ingresos
+  $ 3.200.000; el pie dice que del 1 al 21 de octubre hay gastos por $ 1.540.150 y ningún ingreso
+  (605.150 + 1.540.150 = 2.145.300), y ninguna categoría mostrada pasa su total del mes.
+- **Categorías:** el ranking de las seis, que suman $ 2.145.300. Ocio pasó su tope de $ 200.000 por
+  $ 36.000: icono y tramo de minio, mensaje en imprenta, sin rojo. Transporte tiene tope de $ 400.000 sin
+  superar ("Te quedan $ 82.000"). Mercado, Servicios, Otros y Salud no tienen tope. En la barra del
+  tope, la pista es el tope, el relleno lo gastado, el tramo de minio el exceso y una marca de imprenta
+  señala dónde estaba el tope.
+- **Resumen:** la barra apilada numerada y, debajo, cada porción con número, nombre, monto, porcentaje y
+  una barra del ancho de su porcentaje. Los porcentajes 37,9; 22,7; 14,8; 11,0; 7,0 y 6,6 suman 100,0 y
+  cada uno es el redondeo a un decimal de su valor (37,869; 22,696; 14,823; 11,001; 6,992; 6,619). Ocio
+  lleva además el texto "pasó su tope". La frase "Gastaste el 67 % de lo que entró" sale de
+  2.145.300 / 3.200.000 = 67,04 %.
+
+### Tokens finales
+
+<!-- generado:tokens:final -->
+_Generado desde [`tokens/final.json`](tokens/final.json) con `npm run construir`._
+
+#### Color
+
+| Token | Claro | Oscuro | Rol | Por qué |
+|---|---|---|---|---|
+| `pliego` | `#F3F3EF` | `#101010` | fondo | Igual que Cartel: blanco hueso neutro, ni crema (la crema era de Libreta y no se tomó) ni blanco puro de plantilla. En oscuro el cartel se invierte a casi negro. |
+| `reticula` | `#DFDFD8` | `#232321` | textura: columnas de la retícula | Igual que Cartel: las cuatro columnas se dibujan detrás del contenido. Se mide como peor caso del fondo de todo texto que pasa por encima. |
+| `celda` | `#E6E6E0` | `#1D1D1B` | contenedor: tecla presionada, pista de la barra de tope | Igual que Cartel: un gris de papel prensado para separar sin cambiar de color. |
+| `imprenta` | `#111111` | `#F1F1EC` | texto, filetes, bordes, opción elegida y foco | Igual que Cartel: la tinta de la estructura. Con Newsreader, que tiene trazos más finos que Archivo, el negro casi puro sostiene la lectura de la serif en tamaños de texto. |
+| `menuda` | `#4B4B47` | `#B3B3AC` | letra menuda: etiquetas, texto secundario y sello | Igual que Cartel. Ya pasaba 6,5:1 sobre la retícula en claro y 7,4:1 en oscuro, por encima del objetivo de 4,7:1 aun con la itálica fina de Newsreader. |
+| `senal` | `#FFD21F` | `#FFD21F` | acción principal (superficie fija) | Igual que Cartel: amarillo de señal de tránsito, el único color de acción. Superficie fija que no cambia con el tema; contra el pliego claro da 1,30:1, por eso el bloque lleva siempre su borde de imprenta de 2 dp. |
+| `sobre-senal` | `#111111` | `#111111` | texto e icono sobre la señal (tinta fija) | La señal es fija, así que su tinta también: 13,02:1 en los dos temas. Con la tinta de tema el texto del botón caería a 1,27:1 en oscuro. |
+| `verde-alza` | `#006643` | `#4FD39A` | ingreso | En claro se oscureció desde #00704A: en Cartel puro era el par de texto normal más justo (4,59:1 contra la retícula); ahora da 5,26:1 en el peor caso, por encima del objetivo de 4,7:1. Sigue siendo el verde de tablero de cotizaciones y va siempre con + y con la flecha que entra. |
+| `minio` | `#A03C0D` | `#FF8A4C` | alerta de tope | En claro se oscureció desde #B04410 (4,26:1 contra la retícula) a 4,98:1, para que pueda llevar texto si hace falta. Naranja minio: marca sin alarmar. En los avisos es franja, icono y tramo de barra; el mensaje sigue en imprenta. |
+| `fallo` | `#A61B1B` | `#FF8F86` | error de validación | Igual que Cartel: rojo reservado a errores reales (por ejemplo, guardar en cero), separado del minio para que pasarse del tope no parezca una falla. |
+
+#### Mapeo a roles de Material 3
+
+`primary` es la señal amarilla y `onPrimary` la tinta fija `sobre-senal`: en Compose se declaran iguales en el esquema claro y en el oscuro. La opción elegida y la sección actual de la barra se invierten (relleno de imprenta y texto de pliego): eso es exactamente `inverseSurface` e `inverseOnSurface`. `outline` es la imprenta del texto porque los bordes son estructura. Los roles propios (ingreso, gasto, alerta de tope, foco y sello) van en un `CompositionLocal`; en CSS ya son variables `--rol-*`.
+
+| Rol | Token | Claro | Oscuro |
+|---|---|---|---|
+| `primary` | `senal` | `#FFD21F` | `#FFD21F` |
+| `onPrimary` | `sobre-senal` | `#111111` | `#111111` |
+| `surface` | `pliego` | `#F3F3EF` | `#101010` |
+| `onSurface` | `imprenta` | `#111111` | `#F1F1EC` |
+| `onSurfaceVariant` | `menuda` | `#4B4B47` | `#B3B3AC` |
+| `surfaceContainer` | `celda` | `#E6E6E0` | `#1D1D1B` |
+| `inverseSurface` | `imprenta` | `#111111` | `#F1F1EC` |
+| `inverseOnSurface` | `pliego` | `#F3F3EF` | `#101010` |
+| `outline` | `imprenta` | `#111111` | `#F1F1EC` |
+| `outlineVariant` | `reticula` | `#DFDFD8` | `#232321` |
+| `error` | `fallo` | `#A61B1B` | `#FF8F86` |
+| `onError` | `pliego` | `#F3F3EF` | `#101010` |
+| propio `ingreso` | `verde-alza` | `#006643` | `#4FD39A` |
+| propio `gasto` | `imprenta` | `#111111` | `#F1F1EC` |
+| propio `alertaTope` | `minio` | `#A03C0D` | `#FF8A4C` |
+| propio `alertaTopeContenedor` | `pliego` | `#F3F3EF` | `#101010` |
+| propio `onAlertaTopeContenedor` | `imprenta` | `#111111` | `#F1F1EC` |
+| propio `foco` | `imprenta` | `#111111` | `#F1F1EC` |
+| propio `sello` | `menuda` | `#4B4B47` | `#B3B3AC` |
+
+#### Tipografía
+
+| Familia | Archivo empaquetado | Ejes y rasgos | Licencia | Por qué |
+|---|---|---|---|---|
+| Newsreader (Production Type) | `fuentes/newsreader/newsreader-latin-standard-normal.woff2`<br>`fuentes/newsreader/newsreader-latin-standard-italic.woff2` | variable: opsz 6 a 72, wght 200 a 800; cifras tabulares (tnum) y proporcionales (pnum); sin versalitas (smcp) | [SIL Open Font License 1.1](fuentes/newsreader/OFL.txt) | La tipografía de Libreta, ahora en toda la interfaz de Cartel. Serif de periódico con eje de tamaño óptico (el navegador lo ajusta solo al tamaño; en Compose va como FontVariation opsz): a 14 sp se abre para leerse, a 72 sp se afina como titular de primera página. Reemplaza a Archivo: sin eje de ancho, la jerarquía que en Cartel hacían el ancho y las mayúsculas aquí la hacen la itálica, el peso y el tamaño. |
+| JetBrains Mono (JetBrains, Philipp Nurullin y Konstantin Bulenkov) | `fuentes/jetbrains-mono/jetbrains-mono-latin-wght-normal.woff2` | variable: wght 100 a 800; monoespaciada | [SIL Open Font License 1.1](fuentes/jetbrains-mono/OFL.txt) | Se conserva de Cartel en un único rol, el sello de guardado (elemento de tensión). Contra la serif de periódico el contraste es aún mayor que contra la grotesca de Cartel. |
+
+| Rol | Familia y estilo | Peso | Tamaño | Interlínea | Rasgos | Uso y por qué |
+|---|---|---|---|---|---|---|
+| `saldo` | Newsreader (tracking -0.02em) | 600 | 72 sp (tope 17 % del ancho) | 0,95 | pnum | Cifra del saldo en Inicio. La cifra gigante de Cartel, ahora en serif de titular. Newsreader no tiene corte extracondensado, así que baja de 80 a 72 sp y el tope por ancho la mantiene dentro de 360 dp. Cifras proporcionales: es una cifra sola y a este tamaño las tabulares se ven sueltas. |
+| `cifra-grande` | Newsreader (tracking -0.01em) | 600 | 56 sp (tope 15 % del ancho) | 1 | tnum | Monto que se escribe en Registro. Misma voz que el saldo. Tabular a propósito: mientras se teclea, los dígitos no deben saltar de lugar. |
+| `titular` | Newsreader (tracking -0.01em) | 600 | 24 sp | 1,15 | ninguno | Mes y título de pantalla. Titular de periódico en caja baja (solo la inicial en mayúscula). Cartel lo ponía en mayúsculas expandidas; con serif, la palabra entera en mayúsculas pierde su silueta y el eje de ancho ya no existe. |
+| `cifra-media` | Newsreader | 600 | 24 sp | 1,1 | tnum | Ingresos y gastos del mes. Dos cifras de siete dígitos lado a lado a 360 dp; con el texto al 130 % pasan a una columna. |
+| `indice` | Newsreader (itálica) | 500 | 24 sp | 1 | tnum | Número de paso, de puesto en el ranking y día del mes. Los números de Cartel, en itálica de Newsreader: se leen como la numeración de una columna de periódico y se distinguen de los montos (rectos) sin cambiar de familia. |
+| `tecla` | Newsreader | 500 | 24 sp | 1 | tnum | Dígitos del teclado propio. Los dígitos del teclado son los mismos del monto: se ve que lo que tocas es lo que se escribe. |
+| `cifra` | Newsreader | 600 | 16 sp | 1,3 | tnum | Montos de listas y porcentajes. Tabulares y alineadas a la derecha: las unidades de mil caen en columna. |
+| `cuerpo` | Newsreader | 400 | 16 sp | 1,4 | ninguno | Descripciones y avisos. 16 sp con tamaño óptico de texto: abierto y legible. |
+| `boton` | Newsreader | 650 | 16 sp | 1,2 | ninguno | Botones, títulos de bloque y opciones del selector. La acción se reconoce por el peso, no por las mayúsculas: 650 sobre el 400 del cuerpo. |
+| `opcion` | Newsreader | 600 | 16 sp | 1,15 | ninguno | Nombre de la categoría en las opciones y en el ranking. Peso de opción; cabe en tres columnas a 360 dp y pasa a dos con el texto al 130 %. |
+| `etiqueta` | Newsreader (itálica) | 400 | 14 sp | 1,3 | ninguno | Rótulos: te quedan, ingresos, categoría y hora de un movimiento. Reemplaza la etiqueta de 12 sp en mayúsculas expandidas de Cartel. La itálica (de Libreta) hace de rótulo y el tamaño sube a 14 sp: se distingue por el estilo, no por ser diminuta ni por gritar en mayúsculas. |
+| `nota` | Newsreader | 400 | 14 sp | 1,35 | tnum | Texto de apoyo: estado del tope, totales al pie. Mismo tamaño que la etiqueta pero recta, para lo que se lee como frase. |
+| `navegacion` | Newsreader | 500 | 14 sp | 1,2 | ninguno | Etiquetas de la barra inferior. Siempre visibles junto al icono; 14 sp en caja baja para que Categorías quepa en un cuarto de 360 dp al 130 %. |
+| `sello` | JetBrains Mono | 500 | 13 sp | 1,45 | ninguno | Sello de guardado (tensión). La única monoespaciada y el único texto por debajo de 14 sp, en minúsculas. Va enmarcado en dos líneas como un sello de caucho. |
+
+**Escala tipográfica:** 13, 14, 16, 24, 56, 72 sp. El salto de cartel se conserva: tres tamaños de lectura (14, 16 y 24) y dos cifras gigantes, sin intermedios. El piso sube de 12 a 14 sp porque ya no hay rótulos expandidos en mayúsculas que compensen con ancho; los 13 sp son solo del sello. Las cifras gigantes bajan de 80 y 72 a 72 y 56 porque Newsreader no tiene corte condensado.
+
+#### Radios y bordes
+
+| Token | Valor | Por qué |
+|---|---|---|
+| `radio` | `0px` | De Cartel: esquinas rectas en todo como identidad; la variación está en el grosor de los bordes. |
+| `borde-estructura` | `2px` | Filetes y bordes de bloques y controles, en imprenta. |
+| `borde-reticula` | `1px` | Divisiones internas (teclado, filas, marco del sello): la mitad del filete principal. |
+| `borde-enfasis` | `8px` | Franja de minio del aviso de tope: el grosor marca la diferencia, no un color de alarma. |
+| `foco-anillo` | `3px` | Anillo de foco de imprenta a 2 dp del control: más grueso que el borde de 2 dp para que no se confunda con él. |
+
+#### Luz y sombra
+
+De Cartel: sombra dura sin desenfoque, solo en la acción principal (Registrar y Guardar). Al pulsar, el bloque baja 4 dp y la sombra se cierra. Nada más tiene sombra. En Compose: un `Modifier` de dibujo propio (rectángulo desplazado), no `shadowElevation`.
+
+| Token | Valor | Por qué |
+|---|---|---|
+| `bloque` | `4px 4px 0 0 var(--c-imprenta)` | Sombra dura de la acción principal: dice que se puede presionar. |
+| `bloque-presionado` | `0 0 0 0 var(--c-imprenta)` | Al presionar la sombra desaparece y el bloque se desplaza 4 dp. |
+
+#### Textura
+
+De Cartel: retícula visible, las cuatro columnas dibujadas con líneas de 1 dp en `reticula` detrás del contenido (un `linear-gradient` repetido; en Compose, un `drawBehind`). La retícula queda quieta y el contenido se desplaza encima. El contraste de cada texto se calcula también contra el color de la línea.
+
+#### Densidad y espaciado
+
+De Cartel: base de 8 dp con medio paso de 4 y densidad de herramienta, separada por filetes y no por aire. Nuevo: la acción principal y la barra de navegación viven en un muelle fijo y el contenido se desplaza solo en el espacio de arriba, así que nada puede quedar debajo de ellas. Pasos: 4, 8, 16, 24, 32 dp.
+
+| Token | Valor | Por qué |
+|---|---|---|
+| `margen` | `16px` | Margen lateral de la retícula. |
+| `medianil` | `8px` | Separación entre las cuatro columnas. |
+| `fila` | `56px` | Alto mínimo de un movimiento: objetivo táctil holgado con dos líneas de texto. |
+| `accion` | `56px` | Alto del bloque amarillo de la acción principal. |
+| `barra` | `64px` | Alto de la barra de navegación. |
+| `tecla` | `52px` | Alto mínimo de una fila del teclado propio, por encima de 48 dp. Cuando sobra espacio el teclado crece hasta 72 dp por fila; cuando falta (texto al 130 %), el que se desplaza es el contenido de arriba y el teclado sigue entero a la vista. |
+
+#### Movimiento
+
+De Cartel: mecánico y corto, cortes rápidos en el centro y frenos secos. El pulsado de la acción principal es un golpe: el bloque baja 4 dp y la sombra se cierra. Con reducción de movimiento todo cambia de estado al instante.
+
+| Token | Valor | Con movimiento reducido | Por qué |
+|---|---|---|---|
+| `golpe` | `80ms` | `0ms` | El bloque amarillo baja al pulsar: casi instantáneo, como una tecla. |
+| `corte` | `160ms` | `0ms` | Cambio de opción, de selector y de mes. |
+| `entrada` | `220ms` | `0ms` | La hoja de registro sube. Con reducción, aparece sin animar. |
+| `cursor` | `1000ms` | `0ms` | Cursor de bloque que parpadea en pasos secos; con reducción queda fijo. |
+
+| Token | Valor | Por qué |
+|---|---|---|
+| `corte` | `cubic-bezier(0.7, 0, 0.3, 1)` | Lento al arrancar y al frenar, muy rápido en el centro: se siente mecánico. |
+| `entrada` | `cubic-bezier(0.85, 0, 0.15, 1)` | Como una persiana: arranca lento, cruza rápido y frena seco. |
+| `golpe` | `linear` | Un golpe no tiene curva: va y vuelve. |
+<!-- /generado:tokens:final -->
+
+### Contrastes de la dirección final (calculados)
+
+Todos los valores los calcula [`herramientas/contrastes.mjs`](herramientas/contrastes.mjs) desde el DOM
+de las seis pantallas, en claro y en oscuro (`node contrastes.mjs final`). El objetivo de 4,7:1 para
+texto normal no es solo una cifra: `tokens/final.json` lo declara en `contraste.textoNormal` y el script
+lo exige en esta dirección en lugar del 4,5:1 de WCAG.
+
+<!-- generado:contrastes:final -->
+_Generado por `herramientas/contrastes.mjs` con Playwright y Chromium 156.0.8078.4. Fórmula de luminancia relativa y razón de contraste de WCAG 2.1 (umbral 0,03928), sin redondear hacia arriba: las razones se truncan a dos decimales. Los pares salen del DOM renderizado de las seis pantallas (Inicio, Inicio sin movimientos, Registro, Historial, Categorías y Resumen), no de una lista escrita a mano. Detalle completo en `herramientas/resultados/contrastes-final.json`._
+
+**Resumen por dirección y tema** (el mínimo es el peor par encontrado; "texto grande" es 24 px o más, o 18,66 px o más en negrita).
+
+| Dirección | Tema | Pares de texto | Mínimo texto normal (exige 4,7:1, objetivo propio; WCAG pide 4,5:1) | Mínimo texto grande (exige 3:1) | Mínimo gráficos y estados (exige 3:1) | Foco: elementos, mínimo (exige 3:1) | Resultado |
+|---|---|---|---|---|---|---|---|
+| Final | claro | 13 | 5,26:1 | 4,98:1 | 4,98:1 | 59, 7,87:1 | cumple AA |
+| Final | oscuro | 13 | 7,46:1 | 6,74:1 | 6,74:1 | 59, 9,02:1 | cumple AA |
+
+<details><summary><strong>Final</strong>: todos los pares medidos</summary>
+
+**Final, tema claro: texto**
+
+| Texto | Fondo | Peor caso con textura | Razón | Tamaño | Mínimo | Cumple | Ejemplo |
+|---|---|---|---|---|---|---|---|
+| `minio` | `pliego` | `reticula` | 4,98:1 | grande | 3:1 | sí | 4 |
+| `verde-alza` | `pliego` | `reticula` | 5,26:1 | grande | 3:1 | sí | + $ 3.200.000 |
+| `verde-alza` | `pliego` | `reticula` | 5,26:1 | normal | 4,7:1 | sí | + $ 3.200.000 |
+| `pliego` | `minio` | sin textura | 5,99:1 | normal | 4,7:1 | sí | 4 |
+| `menuda` | `pliego` | `reticula` | 6,54:1 | normal | 4,7:1 | sí | Al miércoles 28 / guardado en este teléfono · |
+| `menuda` | `pliego` | sin textura | 7,87:1 | normal | 4,7:1 | sí | Historial / Resumen |
+| `imprenta / sobre-senal` | `senal` | sin textura | 13,02:1 | normal | 4,7:1 | sí | Registrar / Registrar el primero |
+| `imprenta / sobre-senal` | `senal` | sin textura | 13,02:1 | grande | 3:1 | sí | 3 |
+| `imprenta / sobre-senal` | `pliego` | `reticula` | 14,10:1 | normal | 4,7:1 | sí | 10:24 / Te quedan |
+| `imprenta / sobre-senal` | `pliego` | `reticula` | 14,10:1 | grande | 3:1 | sí | Octubre de 2026 / $ 1.054.700 |
+| `imprenta / sobre-senal` | `pliego` | sin textura | 16,97:1 | normal | 4,7:1 | sí | Ocio pasó su tope / $ 236.000 de $ 200.000. Es solo un aviso: puedes |
+| `pliego` | `imprenta / sobre-senal` | sin textura | 16,97:1 | normal | 4,7:1 | sí | 1 / 2 |
+| `imprenta / sobre-senal` | `pliego` | sin textura | 16,97:1 | grande | 3:1 | sí | 1 / 2 |
+
+**Final, tema claro: gráficos, estados y foco**
+
+| Elemento | Color | Fondo adyacente | Razón | Mínimo | Cumple |
+|---|---|---|---|---|---|
+| tramo de Ocio, por encima del tope (inicio) | `minio` | `pliego` (peor caso `reticula`) | 4,98:1 | 3:1 | sí |
+| icono de tope en el ranking (inicio) | `minio` | `pliego` (peor caso `reticula`) | 4,98:1 | 3:1 | sí |
+| franja de minio de la nota de tope (registro) | `minio` | `pliego` (peor caso `reticula`) | 4,98:1 | 3:1 | sí |
+| icono de tope superado (categorias) | `minio` | `pliego` (peor caso `reticula`) | 4,98:1 | 3:1 | sí |
+| tramo por encima del tope (categorias) | `minio` | `pliego` (peor caso `reticula`) | 4,98:1 | 3:1 | sí |
+| icono de tope en el gráfico (resumen) | `minio` | `pliego` (peor caso `reticula`) | 4,98:1 | 3:1 | sí |
+| barra de Ocio, por encima del tope (resumen) | `minio` | `pliego` (peor caso `reticula`) | 4,98:1 | 3:1 | sí |
+| icono de ingreso (inicio) | `verde-alza` | `pliego` (peor caso `reticula`) | 5,26:1 | 3:1 | sí |
+| icono del aviso de tope (inicio) | `minio` | `pliego` | 5,99:1 | 3:1 | sí |
+| tramo de categoría (inicio) | `imprenta / sobre-senal` | `pliego` (peor caso `reticula`) | 14,10:1 | 3:1 | sí |
+| icono de gasto (inicio) | `imprenta / sobre-senal` | `pliego` (peor caso `reticula`) | 14,10:1 | 3:1 | sí |
+| borde del botón cerrar (registro) | `imprenta / sobre-senal` | `pliego` (peor caso `reticula`) | 14,10:1 | 3:1 | sí |
+| opción elegida (relleno de imprenta) (registro) | `imprenta / sobre-senal` | `pliego` (peor caso `reticula`) | 14,10:1 | 3:1 | sí |
+| categoría elegida (relleno de imprenta) (registro) | `imprenta / sobre-senal` | `pliego` (peor caso `reticula`) | 14,10:1 | 3:1 | sí |
+| borde del botón de mes (historial) | `imprenta / sobre-senal` | `pliego` (peor caso `reticula`) | 14,10:1 | 3:1 | sí |
+| icono de categoría (categorias) | `imprenta / sobre-senal` | `pliego` (peor caso `reticula`) | 14,10:1 | 3:1 | sí |
+| pista del tope (borde) (categorias) | `imprenta / sobre-senal` | `pliego` (peor caso `reticula`) | 14,10:1 | 3:1 | sí |
+| barra de lo gastado (categorias) | `imprenta / sobre-senal` | `pliego` (peor caso `reticula`) | 14,10:1 | 3:1 | sí |
+| marca del tope (categorias) | `imprenta / sobre-senal` | `pliego` (peor caso `reticula`) | 14,10:1 | 3:1 | sí |
+| barra de categoría (resumen) | `imprenta / sobre-senal` | `pliego` (peor caso `reticula`) | 14,10:1 | 3:1 | sí |
+| borde del bloque de acción (inicio) | `imprenta / sobre-senal` | `pliego` | 16,97:1 | 3:1 | sí |
+| anillo de foco, 38 elementos (3 px, separación 2 px) | `imprenta / sobre-senal` | `pliego` | 14,10:1 | 3:1 | sí |
+| anillo de foco, 5 elementos (3 px, separación -7 px) | `pliego` | `imprenta / sobre-senal` | 16,97:1 | 3:1 | sí |
+| anillo de foco, 15 elementos (3 px, separación -7 px) | `menuda` | `pliego` | 7,87:1 | 3:1 | sí |
+| anillo de foco, 1 elementos (3 px, separación -3 px) | `imprenta / sobre-senal` | `pliego` | 14,10:1 | 3:1 | sí |
+
+**Final, tema oscuro: texto**
+
+| Texto | Fondo | Peor caso con textura | Razón | Tamaño | Mínimo | Cumple | Ejemplo |
+|---|---|---|---|---|---|---|---|
+| `minio` | `pliego` | `reticula` | 6,74:1 | grande | 3:1 | sí | 4 |
+| `menuda` | `pliego` | `reticula` | 7,46:1 | normal | 4,7:1 | sí | Al miércoles 28 / guardado en este teléfono · |
+| `pliego` | `minio` | sin textura | 8,14:1 | normal | 4,7:1 | sí | 4 |
+| `verde-alza` | `pliego` | `reticula` | 8,33:1 | grande | 3:1 | sí | + $ 3.200.000 |
+| `verde-alza` | `pliego` | `reticula` | 8,33:1 | normal | 4,7:1 | sí | + $ 3.200.000 |
+| `menuda` | `pliego` | sin textura | 9,02:1 | normal | 4,7:1 | sí | Historial / Resumen |
+| `sobre-senal` | `senal` | sin textura | 13,02:1 | normal | 4,7:1 | sí | Registrar / Registrar el primero |
+| `sobre-senal` | `senal` | sin textura | 13,02:1 | grande | 3:1 | sí | 3 |
+| `imprenta` | `pliego` | `reticula` | 13,89:1 | normal | 4,7:1 | sí | 10:24 / Te quedan |
+| `imprenta` | `pliego` | `reticula` | 13,89:1 | grande | 3:1 | sí | Octubre de 2026 / $ 1.054.700 |
+| `imprenta` | `pliego` | sin textura | 16,79:1 | normal | 4,7:1 | sí | Ocio pasó su tope / $ 236.000 de $ 200.000. Es solo un aviso: puedes |
+| `pliego` | `imprenta` | sin textura | 16,79:1 | normal | 4,7:1 | sí | 1 / 2 |
+| `imprenta` | `pliego` | sin textura | 16,79:1 | grande | 3:1 | sí | 1 / 2 |
+
+**Final, tema oscuro: gráficos, estados y foco**
+
+| Elemento | Color | Fondo adyacente | Razón | Mínimo | Cumple |
+|---|---|---|---|---|---|
+| tramo de Ocio, por encima del tope (inicio) | `minio` | `pliego` (peor caso `reticula`) | 6,74:1 | 3:1 | sí |
+| icono de tope en el ranking (inicio) | `minio` | `pliego` (peor caso `reticula`) | 6,74:1 | 3:1 | sí |
+| franja de minio de la nota de tope (registro) | `minio` | `pliego` (peor caso `reticula`) | 6,74:1 | 3:1 | sí |
+| icono de tope superado (categorias) | `minio` | `pliego` (peor caso `reticula`) | 6,74:1 | 3:1 | sí |
+| tramo por encima del tope (categorias) | `minio` | `pliego` (peor caso `reticula`) | 6,74:1 | 3:1 | sí |
+| icono de tope en el gráfico (resumen) | `minio` | `pliego` (peor caso `reticula`) | 6,74:1 | 3:1 | sí |
+| barra de Ocio, por encima del tope (resumen) | `minio` | `pliego` (peor caso `reticula`) | 6,74:1 | 3:1 | sí |
+| icono del aviso de tope (inicio) | `minio` | `pliego` | 8,14:1 | 3:1 | sí |
+| icono de ingreso (inicio) | `verde-alza` | `pliego` (peor caso `reticula`) | 8,33:1 | 3:1 | sí |
+| tramo de categoría (inicio) | `imprenta` | `pliego` (peor caso `reticula`) | 13,89:1 | 3:1 | sí |
+| icono de gasto (inicio) | `imprenta` | `pliego` (peor caso `reticula`) | 13,89:1 | 3:1 | sí |
+| borde del botón cerrar (registro) | `imprenta` | `pliego` (peor caso `reticula`) | 13,89:1 | 3:1 | sí |
+| opción elegida (relleno de imprenta) (registro) | `imprenta` | `pliego` (peor caso `reticula`) | 13,89:1 | 3:1 | sí |
+| categoría elegida (relleno de imprenta) (registro) | `imprenta` | `pliego` (peor caso `reticula`) | 13,89:1 | 3:1 | sí |
+| borde del botón de mes (historial) | `imprenta` | `pliego` (peor caso `reticula`) | 13,89:1 | 3:1 | sí |
+| icono de categoría (categorias) | `imprenta` | `pliego` (peor caso `reticula`) | 13,89:1 | 3:1 | sí |
+| pista del tope (borde) (categorias) | `imprenta` | `pliego` (peor caso `reticula`) | 13,89:1 | 3:1 | sí |
+| barra de lo gastado (categorias) | `imprenta` | `pliego` (peor caso `reticula`) | 13,89:1 | 3:1 | sí |
+| marca del tope (categorias) | `imprenta` | `pliego` (peor caso `reticula`) | 13,89:1 | 3:1 | sí |
+| barra de categoría (resumen) | `imprenta` | `pliego` (peor caso `reticula`) | 13,89:1 | 3:1 | sí |
+| borde del bloque de acción (inicio) | `imprenta` | `pliego` | 16,79:1 | 3:1 | sí |
+| anillo de foco, 38 elementos (3 px, separación 2 px) | `imprenta` | `pliego` | 13,89:1 | 3:1 | sí |
+| anillo de foco, 5 elementos (3 px, separación -7 px) | `pliego` | `imprenta` | 16,79:1 | 3:1 | sí |
+| anillo de foco, 15 elementos (3 px, separación -7 px) | `menuda` | `pliego` | 9,02:1 | 3:1 | sí |
+| anillo de foco, 1 elementos (3 px, separación -3 px) | `imprenta` | `pliego` | 13,89:1 | 3:1 | sí |
+
+</details>
+<!-- /generado:contrastes:final -->
+
+Notas de lectura:
+
+- Los dos pares más justos de texto en claro son el minio del puesto 4 (texto grande, 4,98:1) y el
+  verde de los ingresos (texto normal, 5,26:1), ambos contra la línea de la retícula, que es el peor
+  caso.
+- El bloque amarillo contra el pliego claro da 1,30:1 (✅ calculado con `wcag.mjs`); por eso lleva
+  siempre su borde de imprenta de 2 dp, que es lo que se mide como límite del control (16,97:1).
+- El botón "mes siguiente" del Historial está deshabilitado y su borde va en menuda; WCAG 1.4.11 no
+  exige contraste a los controles inactivos, y aun así menuda da 7,87:1 sobre el pliego.
+
+### Verificaciones de la dirección final
+
+Capturas de cada pantalla con el texto al 130 % (360 dp, claro, alto completo):
+[Inicio](capturas/final/inicio-360-texto-130-claro.png) ·
+[Inicio sin movimientos](capturas/final/inicio-vacio-360-texto-130-claro.png) ·
+[Registro](capturas/final/registro-360-texto-130-claro.png) ·
+[Historial](capturas/final/historial-360-texto-130-claro.png) ·
+[Categorías](capturas/final/categorias-360-texto-130-claro.png) ·
+[Resumen](capturas/final/resumen-360-texto-130-claro.png).
+
+<!-- generado:verificacion:final -->
+_Generado por `herramientas/capturas.mjs` con Playwright y Chromium 156.0.8078.4. Texto al 130 %: `html { font-size: 130% }`, que escala todo lo que está en rem (el texto) y deja en dp el espaciado, como hace Android con sp y dp. "Tapados" cuenta los textos, iconos y gráficos cuya caja visible se cruza con la acción principal, la barra de navegación o el muelle inferior (o con cualquier elemento `fixed` o `sticky`), en reposo y después de llevar al final cada contenedor que se desplaza; "Elementos revisados" dice cuántos tenían caja visible en cada momento. "Mayúsculas < 14 sp" cuenta textos de menos de 14 sp en mayúsculas sostenidas. Detalle por elemento en `herramientas/resultados/verificacion-final.json`._
+
+| Pantalla | Ancho | Texto | Desborde horizontal | Fuera de la vista | Texto recortado | Acción principal sin desplazar | Se desplaza | Elementos revisados | Tapados en reposo | Tapados al final | Mayúsculas < 14 sp | Interactivos | Objetivos < 48 dp | Fuentes cargadas |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Inicio | 360 | 100 % | no | 0 | 0 | sí | sí | 46 / 61 | 0 | 0 | 0 | 7 | 0 | Newsreader 2/2, JetBrains Mono 1/1 |
+| Inicio sin movimientos | 360 | 100 % | no | 0 | 0 | sí | no | 22 / 22 | 0 | 0 | 0 | 5 | 0 | Newsreader 2/2 |
+| Registro | 360 | 100 % | no | 0 | 0 | sí | no | 30 / 30 | 0 | 0 | 0 | 22 | 0 | Newsreader 2/2 |
+| Historial | 360 | 100 % | no | 0 | 0 | sí | sí | 40 / 33 | 0 | 0 | 0 | 8 | 0 | Newsreader 2/2 |
+| Categorías | 360 | 100 % | no | 0 | 0 | sí | sí | 43 / 42 | 0 | 0 | 0 | 11 | 0 | Newsreader 2/2 |
+| Resumen | 360 | 100 % | no | 0 | 0 | sí | sí | 41 / 43 | 0 | 0 | 0 | 5 | 0 | Newsreader 2/2 |
+| Inicio | 360 | 130 % | no | 0 | 0 | sí | sí | 19 / 41 | 0 | 0 | 0 | 7 | 0 | Newsreader 2/2, JetBrains Mono 1/1 |
+| Inicio sin movimientos | 360 | 130 % | no | 0 | 0 | sí | sí | 17 / 18 | 0 | 0 | 0 | 5 | 0 | Newsreader 2/2 |
+| Registro | 360 | 130 % | no | 0 | 0 | sí | sí | 30 / 27 | 0 | 0 | 0 | 22 | 0 | Newsreader 2/2 |
+| Historial | 360 | 130 % | no | 0 | 0 | sí | sí | 31 / 31 | 0 | 0 | 0 | 8 | 0 | Newsreader 2/2 |
+| Categorías | 360 | 130 % | no | 0 | 0 | sí | sí | 31 / 31 | 0 | 0 | 0 | 11 | 0 | Newsreader 2/2 |
+| Resumen | 360 | 130 % | no | 0 | 0 | sí | sí | 34 / 42 | 0 | 0 | 0 | 5 | 0 | Newsreader 2/2 |
+| Inicio | 412 | 100 % | no | 0 | 0 | sí | sí | 53 / 65 | 0 | 0 | 0 | 7 | 0 | Newsreader 2/2, JetBrains Mono 1/1 |
+| Inicio sin movimientos | 412 | 100 % | no | 0 | 0 | sí | no | 22 / 22 | 0 | 0 | 0 | 5 | 0 | Newsreader 2/2 |
+| Registro | 412 | 100 % | no | 0 | 0 | sí | no | 30 / 30 | 0 | 0 | 0 | 22 | 0 | Newsreader 2/2 |
+| Historial | 412 | 100 % | no | 0 | 0 | sí | sí | 47 / 42 | 0 | 0 | 0 | 8 | 0 | Newsreader 2/2 |
+| Categorías | 412 | 100 % | no | 0 | 0 | sí | no | 44 / 44 | 0 | 0 | 0 | 11 | 0 | Newsreader 2/2 |
+| Resumen | 412 | 100 % | no | 0 | 0 | sí | sí | 49 / 49 | 0 | 0 | 0 | 5 | 0 | Newsreader 2/2 |
+| Inicio | 412 | 130 % | no | 0 | 0 | sí | sí | 31 / 51 | 0 | 0 | 0 | 7 | 0 | Newsreader 2/2, JetBrains Mono 1/1 |
+| Inicio sin movimientos | 412 | 130 % | no | 0 | 0 | sí | sí | 21 / 20 | 0 | 0 | 0 | 5 | 0 | Newsreader 2/2 |
+| Registro | 412 | 130 % | no | 0 | 0 | sí | no | 30 / 30 | 0 | 0 | 0 | 22 | 0 | Newsreader 2/2 |
+| Historial | 412 | 130 % | no | 0 | 0 | sí | sí | 39 / 37 | 0 | 0 | 0 | 8 | 0 | Newsreader 2/2 |
+| Categorías | 412 | 130 % | no | 0 | 0 | sí | sí | 43 / 42 | 0 | 0 | 0 | 11 | 0 | Newsreader 2/2 |
+| Resumen | 412 | 130 % | no | 0 | 0 | sí | sí | 41 / 44 | 0 | 0 | 0 | 5 | 0 | Newsreader 2/2 |
+
+**Movimiento.** Duraciones efectivas leídas de las variables CSS en Chromium, con `prefers-reduced-motion` emulado en `no-preference` y en `reduce`, comparadas con los valores del token.
+
+| Dirección | Modo | Duraciones iguales al token | Animación del cursor | Valores leídos |
+|---|---|---|---|---|
+| final | no-preference | sí | parpadeo | golpe 80ms, corte 160ms, entrada 220ms, cursor 1000ms |
+| final | reduce | sí | none | golpe 0ms, corte 0ms, entrada 0ms, cursor 0ms |
+<!-- /generado:verificacion:final -->
+
+Lo que la tabla no mide y se revisó mirando las capturas: choques entre un texto y un filete. En la
+primera corrida, en Resumen, la frase "Gastaste el 67 %..." quedaba tachada por el filete inferior de
+los totales (un margen negativo); ninguna comprobación automática lo detectó y se corrigió al ver la
+captura.
+
+### Registro de decisión
+
+```yaml
+decision: diseno/direccion-visual
+valor: >-
+  final: retícula, paleta amarilla y negra, ranking de categorías y sello en JetBrains Mono de Cartel,
+  con Newsreader (la tipografía de Libreta) en toda la interfaz; tokens en tokens/final.json y mockups
+  de seis pantallas en mockups/final/.
+detonante: >-
+  Elección del dueño el 28-oct-2026: "Cartel, con la tipografía de Libreta".
+alternativas:
+  - opcion: Libreta
+    por_que_se_descarto: >-
+      No se eligió como dirección completa; de ella se toma solo la tipografía (Newsreader y la itálica
+      como rótulo). Su paleta crema, la columna de margen y su tensión (el saldo que cruza el margen)
+      quedan fuera: la mezcla admite un solo elemento de tensión y conserva el de Cartel. En su
+      autoevaluación la forma quedó en "parcial" (iconos sin dibujo propio).
+  - opcion: Sereno
+    por_que_se_descarto: >-
+      No se eligió. En su autoevaluación quedaron en "parcial" la luz, la forma y la composición, por
+      coincidir con valores por defecto de Material 3 (elevación tonal, radio de 28 dp y botón flotante
+      extendido abajo a la derecha).
+  - opcion: Cartel puro
+    por_que_se_descarto: >-
+      El dueño pidió cambiarle la tipografía. Además, medido en esta carpeta: su par de texto normal más
+      justo era 4,59:1 en claro (verde de ingreso contra la retícula); 16 textos de Inicio y 2 de
+      Registro iban por debajo de 14 sp en mayúsculas sostenidas; y su acción principal flotante tapaba
+      en reposo entre 9 y 15 elementos de Inicio según ancho y tamaño de letra (defecto común a las
+      tres direcciones).
+evidencia:
+  - "capturas/final/lamina.png: las seis pantallas a 412 dp, claro arriba y oscuro abajo"
+  - "herramientas/resultados/contrastes-final.json (node contrastes.mjs final): 0 fallas; texto normal mínimo 5,26:1 en claro y 7,46:1 en oscuro; gráficos mínimo 4,98:1 y 6,74:1; 59 elementos enfocables con anillo de 7,87:1 o más"
+  - "herramientas/resultados/verificacion-final.json (node capturas.mjs final): en 24 combinaciones (6 pantallas, 360 y 412 dp, texto al 100 y al 130 %) 0 contenidos tapados en reposo y al final, 0 textos de menos de 14 sp en mayúsculas, 0 objetivos de menos de 48 dp, 0 desbordes y 0 recortes"
+  - "node capturas.mjs libreta sereno cartel --sin-capturas --estricto: la comprobación de contenido tapado detecta el defecto en el Inicio de las tres direcciones de exploración y sale con código 1"
+  - "fontTools 4.68.0 sobre la Newsreader empaquetada: GSUB con liga, pnum, rvrn y tnum, sin smcp ni c2sc"
+invariante: >-
+  En claro y en oscuro, medido desde el DOM: texto normal de al menos 4,7:1 y texto grande, gráficos y
+  anillo de foco de al menos 3:1. Ningún texto, icono o gráfico se cruza con la acción principal, la
+  barra de navegación o el muelle, en reposo ni al desplazar hasta el final. Ningún texto de menos de
+  14 sp en mayúsculas sostenidas. Una sola monoespaciada, JetBrains Mono, y solo en el sello de
+  guardado. Objetivos táctiles de al menos 48 x 48 dp. Superar un tope informa y nunca bloquea (I-04).
+  contrastes.mjs y capturas.mjs fallan con código 1 si algo de esto deja de cumplirse.
+condiciones:
+  - "Si la tutora exige Ionic, los tokens pasan a variables CSS sin cambios: en los mockups ya son variables (--c-*, --rol-*, --forma-*, --e-*, --m-*, --curva-*) generadas desde tokens/final.json por construir.mjs."
+  - "Si en un teléfono real el sello de 13 sp pasa desapercibido o cuesta leerlo, se sube a 14 sp; la tensión sigue siendo la monoespaciada, no el tamaño."
+  - "Si las categorías dejan de ser seis fijas (duda 3 de intencion.md), el ranking y la barra apilada siguen siendo monocromos: no se generan colores por categoría; el tope sigue siendo el único color, con icono y texto."
+  - "Si un cambio de contenido hace que algo quede bajo el muelle o baja un texto de 4,7:1, la tubería lo detiene: se corrige el contenido o el token, no la comprobación."
+no_se_sabia:
+  - "Por qué el dueño prefirió Newsreader a Archivo: el motivo no quedó registrado."
+  - "Cómo se ve y se lee en un teléfono real (brillo, sol, densidad de pantalla): solo hay render de Chromium."
+  - "Si Compose Multiplatform aplica el eje de tamaño óptico (opsz) de Newsreader igual en Android y en iOS."
+  - "Cómo lo lee TalkBack: el HTML tiene roles y textos ocultos, pero no se probó con un lector de pantalla."
+  - "El escalado de letra no lineal de Android 14 sobre las cifras con tope por ancho."
+aprobado_por: Carlos
+fecha: 2026-10-28
+```
+
+### Lo que no se verificó en la dirección final (obstáculos)
+
+| | Qué | Por qué no | Cómo se averigua |
+|---|---|---|---|
+| ❓ | Cómo se ve en un teléfono real | Solo hay render de Chromium 156; 🟡 se asume 1 px CSS = 1 dp | `npm run servir` y abrir `http://<IP del equipo>:4173/mockups/final/inicio.html` en el teléfono de pruebas, o esperar al tema en Compose |
+| ❓ | Lectura con TalkBack y VoiceOver | No se corrió un lector de pantalla | Probar con TalkBack cuando exista la pantalla en Compose |
+| ❓ | Eje `opsz` de Newsreader en Compose Multiplatform | No hay código de la app en este paso | Al implementar `Typography`: `FontVariation.Setting("opsz", tamaño)` en Android e iOS, y comparar capturas |
+| ❓ | Escalado de letra no lineal de Android 14 | La prueba al 130 % escala todo el texto por igual; las cifras gigantes tienen tope por ancho y no crecen | En el emulador, tamaño de fuente al máximo, con la app ya en Compose |
+| 🟡 | Que el muelle se traslade igual a Compose | Se infiere de que `Scaffold` reparte `innerPadding` entre contenido y barras; no se programó | Al implementar: `Scaffold(bottomBar = { muelle })` y `Modifier.padding(innerPadding)` en la lista, con la misma comprobación sobre capturas |
+| 🟡 | Choques entre texto y filetes | La comprobación automática cubre cruces con elementos fijos, no con bordes de otros bloques; se revisaron las capturas a ojo (así apareció y se corrigió el caso de Resumen) | Agregar a `capturas.mjs` una comprobación de cajas de línea contra bordes de otros elementos |
+| ❓ | Sensación del movimiento | Las capturas son estáticas; se verificaron los tokens y su reducción | Grabar las transiciones cuando existan en Compose |

@@ -1,0 +1,145 @@
+{
+  "nombre": "Final",
+  "slug": "final",
+  "version": "1.0.0",
+  "origen": "Cartel con la tipografía de Libreta: elección del dueño el 28-oct-2026.",
+  "concepto": "Las cuentas del mes como un cartel de periódico: la retícula de Cartel a la vista, tinta de imprenta sobre pliego, una sola cifra gigante que manda y el amarillo de señal como único color de acción; todo escrito en Newsreader, la serif de Libreta, así que el cartel se lee como una primera página y no como un tablero.",
+  "pantallas": ["inicio", "inicio-vacio", "registro", "historial", "categorias", "resumen"],
+  "contraste": {
+    "textoNormal": 4.7,
+    "porque": "Objetivo propio por encima del 4,5:1 de WCAG 2.1 AA: Cartel puro quedó en 4,59:1 en claro, y Newsreader tiene trazos más finos que Archivo. contrastes.mjs lo exige en esta dirección."
+  },
+  "tension": {
+    "elemento": "El sello de guardado en monoespaciada",
+    "donde": "Inicio, debajo del saldo",
+    "descripcion": "En una interfaz toda en serif de periódico, un solo texto va en JetBrains Mono, en minúsculas y enmarcado como un sello de caucho: guardado en este teléfono, con la fecha y la hora del último guardado. Es el único uso de la monoespaciada y el único texto por debajo de 14 sp. Recuerda la promesa de la app: nada sale del teléfono. El marco de 1 dp responde al riesgo que tenía Cartel puro (que el sello pasara desapercibido por su tamaño) sin subirle la voz."
+  },
+  "color": {
+    "pliego": { "claro": "#F3F3EF", "oscuro": "#101010", "rol": "fondo", "porque": "Igual que Cartel: blanco hueso neutro, ni crema (la crema era de Libreta y no se tomó) ni blanco puro de plantilla. En oscuro el cartel se invierte a casi negro." },
+    "reticula": { "claro": "#DFDFD8", "oscuro": "#232321", "rol": "textura: columnas de la retícula", "porque": "Igual que Cartel: las cuatro columnas se dibujan detrás del contenido. Se mide como peor caso del fondo de todo texto que pasa por encima." },
+    "celda": { "claro": "#E6E6E0", "oscuro": "#1D1D1B", "rol": "contenedor: tecla presionada, pista de la barra de tope", "porque": "Igual que Cartel: un gris de papel prensado para separar sin cambiar de color." },
+    "imprenta": { "claro": "#111111", "oscuro": "#F1F1EC", "rol": "texto, filetes, bordes, opción elegida y foco", "porque": "Igual que Cartel: la tinta de la estructura. Con Newsreader, que tiene trazos más finos que Archivo, el negro casi puro sostiene la lectura de la serif en tamaños de texto." },
+    "menuda": { "claro": "#4B4B47", "oscuro": "#B3B3AC", "rol": "letra menuda: etiquetas, texto secundario y sello", "porque": "Igual que Cartel. Ya pasaba 6,5:1 sobre la retícula en claro y 7,4:1 en oscuro, por encima del objetivo de 4,7:1 aun con la itálica fina de Newsreader." },
+    "senal": { "claro": "#FFD21F", "oscuro": "#FFD21F", "rol": "acción principal (superficie fija)", "porque": "Igual que Cartel: amarillo de señal de tránsito, el único color de acción. Superficie fija que no cambia con el tema; contra el pliego claro da 1,30:1, por eso el bloque lleva siempre su borde de imprenta de 2 dp." },
+    "sobre-senal": { "claro": "#111111", "oscuro": "#111111", "rol": "texto e icono sobre la señal (tinta fija)", "porque": "La señal es fija, así que su tinta también: 13,02:1 en los dos temas. Con la tinta de tema el texto del botón caería a 1,27:1 en oscuro." },
+    "verde-alza": { "claro": "#006643", "oscuro": "#4FD39A", "rol": "ingreso", "porque": "En claro se oscureció desde #00704A: en Cartel puro era el par de texto normal más justo (4,59:1 contra la retícula); ahora da 5,26:1 en el peor caso, por encima del objetivo de 4,7:1. Sigue siendo el verde de tablero de cotizaciones y va siempre con + y con la flecha que entra." },
+    "minio": { "claro": "#A03C0D", "oscuro": "#FF8A4C", "rol": "alerta de tope", "porque": "En claro se oscureció desde #B04410 (4,26:1 contra la retícula) a 4,98:1, para que pueda llevar texto si hace falta. Naranja minio: marca sin alarmar. En los avisos es franja, icono y tramo de barra; el mensaje sigue en imprenta." },
+    "fallo": { "claro": "#A61B1B", "oscuro": "#FF8F86", "rol": "error de validación", "porque": "Igual que Cartel: rojo reservado a errores reales (por ejemplo, guardar en cero), separado del minio para que pasarse del tope no parezca una falla." }
+  },
+  "notaMaterial3": "`primary` es la señal amarilla y `onPrimary` la tinta fija `sobre-senal`: en Compose se declaran iguales en el esquema claro y en el oscuro. La opción elegida y la sección actual de la barra se invierten (relleno de imprenta y texto de pliego): eso es exactamente `inverseSurface` e `inverseOnSurface`. `outline` es la imprenta del texto porque los bordes son estructura. Los roles propios (ingreso, gasto, alerta de tope, foco y sello) van en un `CompositionLocal`; en CSS ya son variables `--rol-*`.",
+  "material3": {
+    "primary": "senal",
+    "onPrimary": "sobre-senal",
+    "surface": "pliego",
+    "onSurface": "imprenta",
+    "onSurfaceVariant": "menuda",
+    "surfaceContainer": "celda",
+    "inverseSurface": "imprenta",
+    "inverseOnSurface": "pliego",
+    "outline": "imprenta",
+    "outlineVariant": "reticula",
+    "error": "fallo",
+    "onError": "pliego"
+  },
+  "propios": {
+    "ingreso": "verde-alza",
+    "gasto": "imprenta",
+    "alertaTope": "minio",
+    "alertaTopeContenedor": "pliego",
+    "onAlertaTopeContenedor": "imprenta",
+    "foco": "imprenta",
+    "sello": "menuda"
+  },
+  "tipografia": {
+    "familias": {
+      "newsreader": {
+        "nombre": "Newsreader",
+        "pila": "'Newsreader', Georgia, serif",
+        "autoria": "Production Type",
+        "archivos": [
+          { "ruta": "newsreader/newsreader-latin-standard-normal.woff2", "estilo": "normal", "peso": "200 800" },
+          { "ruta": "newsreader/newsreader-latin-standard-italic.woff2", "estilo": "italic", "peso": "200 800" }
+        ],
+        "ejes": "variable: opsz 6 a 72, wght 200 a 800; cifras tabulares (tnum) y proporcionales (pnum); sin versalitas (smcp)",
+        "licencia": "SIL Open Font License 1.1",
+        "licenciaArchivo": "fuentes/newsreader/OFL.txt",
+        "porque": "La tipografía de Libreta, ahora en toda la interfaz de Cartel. Serif de periódico con eje de tamaño óptico (el navegador lo ajusta solo al tamaño; en Compose va como FontVariation opsz): a 14 sp se abre para leerse, a 72 sp se afina como titular de primera página. Reemplaza a Archivo: sin eje de ancho, la jerarquía que en Cartel hacían el ancho y las mayúsculas aquí la hacen la itálica, el peso y el tamaño."
+      },
+      "jetbrains-mono": {
+        "nombre": "JetBrains Mono",
+        "pila": "'JetBrains Mono', Consolas, monospace",
+        "autoria": "JetBrains, Philipp Nurullin y Konstantin Bulenkov",
+        "archivos": [{ "ruta": "jetbrains-mono/jetbrains-mono-latin-wght-normal.woff2", "estilo": "normal", "peso": "100 800" }],
+        "ejes": "variable: wght 100 a 800; monoespaciada",
+        "licencia": "SIL Open Font License 1.1",
+        "licenciaArchivo": "fuentes/jetbrains-mono/OFL.txt",
+        "porque": "Se conserva de Cartel en un único rol, el sello de guardado (elemento de tensión). Contra la serif de periódico el contraste es aún mayor que contra la grotesca de Cartel."
+      }
+    },
+    "roles": {
+      "saldo": { "familia": "newsreader", "peso": 600, "tamano": 4.5, "tope": "17vw", "interlinea": 0.95, "espaciado": "-0.02em", "rasgos": "\"pnum\" 1", "uso": "Cifra del saldo en Inicio", "porque": "La cifra gigante de Cartel, ahora en serif de titular. Newsreader no tiene corte extracondensado, así que baja de 80 a 72 sp y el tope por ancho la mantiene dentro de 360 dp. Cifras proporcionales: es una cifra sola y a este tamaño las tabulares se ven sueltas." },
+      "cifra-grande": { "familia": "newsreader", "peso": 600, "tamano": 3.5, "tope": "15vw", "interlinea": 1, "espaciado": "-0.01em", "rasgos": "\"tnum\" 1", "uso": "Monto que se escribe en Registro", "porque": "Misma voz que el saldo. Tabular a propósito: mientras se teclea, los dígitos no deben saltar de lugar." },
+      "titular": { "familia": "newsreader", "peso": 600, "tamano": 1.5, "interlinea": 1.15, "espaciado": "-0.01em", "uso": "Mes y título de pantalla", "porque": "Titular de periódico en caja baja (solo la inicial en mayúscula). Cartel lo ponía en mayúsculas expandidas; con serif, la palabra entera en mayúsculas pierde su silueta y el eje de ancho ya no existe." },
+      "cifra-media": { "familia": "newsreader", "peso": 600, "tamano": 1.5, "interlinea": 1.1, "rasgos": "\"tnum\" 1", "uso": "Ingresos y gastos del mes", "porque": "Dos cifras de siete dígitos lado a lado a 360 dp; con el texto al 130 % pasan a una columna." },
+      "indice": { "familia": "newsreader", "estilo": "italic", "peso": 500, "tamano": 1.5, "interlinea": 1, "rasgos": "\"tnum\" 1", "uso": "Número de paso, de puesto en el ranking y día del mes", "porque": "Los números de Cartel, en itálica de Newsreader: se leen como la numeración de una columna de periódico y se distinguen de los montos (rectos) sin cambiar de familia." },
+      "tecla": { "familia": "newsreader", "peso": 500, "tamano": 1.5, "interlinea": 1, "rasgos": "\"tnum\" 1", "uso": "Dígitos del teclado propio", "porque": "Los dígitos del teclado son los mismos del monto: se ve que lo que tocas es lo que se escribe." },
+      "cifra": { "familia": "newsreader", "peso": 600, "tamano": 1, "interlinea": 1.3, "rasgos": "\"tnum\" 1", "uso": "Montos de listas y porcentajes", "porque": "Tabulares y alineadas a la derecha: las unidades de mil caen en columna." },
+      "cuerpo": { "familia": "newsreader", "peso": 400, "tamano": 1, "interlinea": 1.4, "uso": "Descripciones y avisos", "porque": "16 sp con tamaño óptico de texto: abierto y legible." },
+      "boton": { "familia": "newsreader", "peso": 650, "tamano": 1, "interlinea": 1.2, "uso": "Botones, títulos de bloque y opciones del selector", "porque": "La acción se reconoce por el peso, no por las mayúsculas: 650 sobre el 400 del cuerpo." },
+      "opcion": { "familia": "newsreader", "peso": 600, "tamano": 1, "interlinea": 1.15, "uso": "Nombre de la categoría en las opciones y en el ranking", "porque": "Peso de opción; cabe en tres columnas a 360 dp y pasa a dos con el texto al 130 %." },
+      "etiqueta": { "familia": "newsreader", "estilo": "italic", "peso": 400, "tamano": 0.875, "interlinea": 1.3, "uso": "Rótulos: te quedan, ingresos, categoría y hora de un movimiento", "porque": "Reemplaza la etiqueta de 12 sp en mayúsculas expandidas de Cartel. La itálica (de Libreta) hace de rótulo y el tamaño sube a 14 sp: se distingue por el estilo, no por ser diminuta ni por gritar en mayúsculas." },
+      "nota": { "familia": "newsreader", "peso": 400, "tamano": 0.875, "interlinea": 1.35, "rasgos": "\"tnum\" 1", "uso": "Texto de apoyo: estado del tope, totales al pie", "porque": "Mismo tamaño que la etiqueta pero recta, para lo que se lee como frase." },
+      "navegacion": { "familia": "newsreader", "peso": 500, "tamano": 0.875, "interlinea": 1.2, "uso": "Etiquetas de la barra inferior", "porque": "Siempre visibles junto al icono; 14 sp en caja baja para que Categorías quepa en un cuarto de 360 dp al 130 %." },
+      "sello": { "familia": "jetbrains-mono", "peso": 500, "tamano": 0.8125, "interlinea": 1.45, "uso": "Sello de guardado (tensión)", "porque": "La única monoespaciada y el único texto por debajo de 14 sp, en minúsculas. Va enmarcado en dos líneas como un sello de caucho." }
+    },
+    "escala": {
+      "pasos": [13, 14, 16, 24, 56, 72],
+      "porque": "El salto de cartel se conserva: tres tamaños de lectura (14, 16 y 24) y dos cifras gigantes, sin intermedios. El piso sube de 12 a 14 sp porque ya no hay rótulos expandidos en mayúsculas que compensen con ancho; los 13 sp son solo del sello. Las cifras gigantes bajan de 80 y 72 a 72 y 56 porque Newsreader no tiene corte condensado."
+    }
+  },
+  "forma": {
+    "radio": { "valor": "0px", "porque": "De Cartel: esquinas rectas en todo como identidad; la variación está en el grosor de los bordes." },
+    "borde-estructura": { "valor": "2px", "porque": "Filetes y bordes de bloques y controles, en imprenta." },
+    "borde-reticula": { "valor": "1px", "porque": "Divisiones internas (teclado, filas, marco del sello): la mitad del filete principal." },
+    "borde-enfasis": { "valor": "8px", "porque": "Franja de minio del aviso de tope: el grosor marca la diferencia, no un color de alarma." },
+    "foco-anillo": { "valor": "3px", "porque": "Anillo de foco de imprenta a 2 dp del control: más grueso que el borde de 2 dp para que no se confunda con él." }
+  },
+  "luz": {
+    "decision": "De Cartel: sombra dura sin desenfoque, solo en la acción principal (Registrar y Guardar). Al pulsar, el bloque baja 4 dp y la sombra se cierra. Nada más tiene sombra. En Compose: un `Modifier` de dibujo propio (rectángulo desplazado), no `shadowElevation`.",
+    "sombras": {
+      "bloque": { "valor": "4px 4px 0 0 var(--c-imprenta)", "porque": "Sombra dura de la acción principal: dice que se puede presionar." },
+      "bloque-presionado": { "valor": "0 0 0 0 var(--c-imprenta)", "porque": "Al presionar la sombra desaparece y el bloque se desplaza 4 dp." }
+    }
+  },
+  "textura": {
+    "decision": "De Cartel: retícula visible, las cuatro columnas dibujadas con líneas de 1 dp en `reticula` detrás del contenido (un `linear-gradient` repetido; en Compose, un `drawBehind`). La retícula queda quieta y el contenido se desplaza encima. El contraste de cada texto se calcula también contra el color de la línea.",
+    "colores": ["reticula"],
+    "plantilla": null
+  },
+  "espaciado": {
+    "pasos": [4, 8, 16, 24, 32],
+    "porque": "De Cartel: base de 8 dp con medio paso de 4 y densidad de herramienta, separada por filetes y no por aire. Nuevo: la acción principal y la barra de navegación viven en un muelle fijo y el contenido se desplaza solo en el espacio de arriba, así que nada puede quedar debajo de ellas.",
+    "nombrados": {
+      "margen": { "valor": "16px", "porque": "Margen lateral de la retícula." },
+      "medianil": { "valor": "8px", "porque": "Separación entre las cuatro columnas." },
+      "fila": { "valor": "56px", "porque": "Alto mínimo de un movimiento: objetivo táctil holgado con dos líneas de texto." },
+      "accion": { "valor": "56px", "porque": "Alto del bloque amarillo de la acción principal." },
+      "barra": { "valor": "64px", "porque": "Alto de la barra de navegación." },
+      "tecla": { "valor": "52px", "porque": "Alto mínimo de una fila del teclado propio, por encima de 48 dp. Cuando sobra espacio el teclado crece hasta 72 dp por fila; cuando falta (texto al 130 %), el que se desplaza es el contenido de arriba y el teclado sigue entero a la vista." }
+    }
+  },
+  "movimiento": {
+    "decision": "De Cartel: mecánico y corto, cortes rápidos en el centro y frenos secos. El pulsado de la acción principal es un golpe: el bloque baja 4 dp y la sombra se cierra. Con reducción de movimiento todo cambia de estado al instante.",
+    "duraciones": {
+      "golpe": { "valor": "80ms", "reducido": "0ms", "porque": "El bloque amarillo baja al pulsar: casi instantáneo, como una tecla." },
+      "corte": { "valor": "160ms", "reducido": "0ms", "porque": "Cambio de opción, de selector y de mes." },
+      "entrada": { "valor": "220ms", "reducido": "0ms", "porque": "La hoja de registro sube. Con reducción, aparece sin animar." },
+      "cursor": { "valor": "1000ms", "reducido": "0ms", "porque": "Cursor de bloque que parpadea en pasos secos; con reducción queda fijo." }
+    },
+    "curvas": {
+      "corte": { "valor": "cubic-bezier(0.7, 0, 0.3, 1)", "porque": "Lento al arrancar y al frenar, muy rápido en el centro: se siente mecánico." },
+      "entrada": { "valor": "cubic-bezier(0.85, 0, 0.15, 1)", "porque": "Como una persiana: arranca lento, cruza rápido y frena seco." },
+      "golpe": { "valor": "linear", "porque": "Un golpe no tiene curva: va y vuelve." }
+    }
+  }
+}

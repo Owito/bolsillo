@@ -7,13 +7,17 @@
 //   - Los elementos gráficos marcados con data-contraste (barras, iconos, bordes de controles,
 //     estados elegidos) se miden contra el fondo adyacente con el mínimo de 3:1 (WCAG 1.4.11).
 //   - El anillo de foco se mide recorriendo la pantalla con la tecla Tab (activa :focus-visible).
-// Salida: resultados/contrastes.json y las tablas de direcciones.md (entre marcadores).
+// Salida: para las tres direcciones de exploración, resultados/contrastes.json y el bloque
+// generado:contrastes de direcciones.md; para la dirección final, resultados/contrastes-final.json y
+// el bloque generado:contrastes:final. Cada salida se escribe solo si se midió su grupo completo.
+// Uso: npm run contrastes          (las cuatro)
+//      node contrastes.mjs final   (solo la final)
 // Termina con código 1 si algún par no cumple.
 import { chromium } from 'playwright';
 import { mkdir, writeFile, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { servir, RAIZ } from './servidor.mjs';
-import { DIRECCIONES, PANTALLAS, cargarTokens, reemplazarEntre } from './construir.mjs';
+import { EXPLORACION, pantallasDe, direccionesPedidas, cargarTokens, reemplazarEntre } from './construir.mjs';
 import { parseColor, componer, contraste, aHex, esTextoGrande, formatoRazon } from './wcag.mjs';
 
 const TEMAS = { claro: 'light', oscuro: 'dark' };
@@ -73,7 +77,10 @@ function focoActual() {
   if (!el || el === document.body) return null;
   const cs = getComputedStyle(el);
   const capas = [];
-  for (let n = el.parentElement; n && n.nodeType === 1; n = n.parentElement) {
+  // Un anillo exterior se ve contra lo que rodea al control; uno interior (separación negativa),
+  // contra el fondo del propio control.
+  const desde = parseFloat(cs.outlineOffset) < 0 ? el : el.parentElement;
+  for (let n = desde; n && n.nodeType === 1; n = n.parentElement) {
     const c = getComputedStyle(n);
     capas.push({ color: c.backgroundColor, imagen: c.backgroundImage !== 'none' });
   }
@@ -133,21 +140,25 @@ function nombres(t, tema) {
 }
 
 async function principal() {
+  const lista = direccionesPedidas();
   const { url, cerrar } = await servir();
   const navegador = await chromium.launch();
   const version = navegador.version();
   const resultado = { chromium: version, formula: 'WCAG 2.1, luminancia relativa con umbral 0,03928', direcciones: {} };
   try {
-    for (const slug of DIRECCIONES) {
+    for (const slug of lista) {
       const t = await cargarTokens(slug);
-      resultado.direcciones[slug] = { nombre: t.nombre, temas: {} };
+      const pantallas = pantallasDe(t);
+      // Mínimo para texto normal: 4,5:1 de WCAG, o el objetivo propio de la dirección si es mayor.
+      const minNormal = Math.max(4.5, t.contraste?.textoNormal ?? 4.5);
+      resultado.direcciones[slug] = { nombre: t.nombre, pantallas, minNormal, temas: {} };
       for (const [tema, esquema] of Object.entries(TEMAS)) {
         const nombre = nombres(t, tema);
         const textos = new Map();
         const graficos = new Map();
         const focos = [];
         const ctx = await navegador.newContext({ viewport: { width: 412, height: 915 }, deviceScaleFactor: 1, colorScheme: esquema });
-        for (const p of PANTALLAS) {
+        for (const p of pantallas) {
           const pag = await ctx.newPage();
           await pag.goto(`${url}/mockups/${slug}/${p}.html`, { waitUntil: 'load' });
           await pag.evaluate(() => document.fonts.ready);
@@ -169,9 +180,9 @@ async function principal() {
                 hexTexto: aHex(m.fg),
                 hexFondo: aHex(m.fondo),
                 grande,
-                minimo: grande ? 3 : 4.5,
+                minimo: grande ? 3 : minNormal,
                 razon: m.razon,
-                cumple: m.razon >= (grande ? 3 : 4.5),
+                cumple: m.razon >= (grande ? 3 : minNormal),
                 translucido: m.translucido,
                 elementos: 1,
                 ejemplos: [x.texto],
@@ -188,7 +199,7 @@ async function principal() {
           }
           // Foco: recorrer con Tab hasta volver al primero.
           const vistos = new Set();
-          for (let i = 0; i < 60; i++) {
+          for (let i = 0; i < 80; i++) {
             await pag.keyboard.press('Tab');
             const f = await pag.evaluate(focoActual);
             if (!f) continue;
@@ -211,68 +222,84 @@ async function principal() {
     await cerrar();
   }
 
-  // ---------- Informe ----------
-  const md = [];
-  const fallas = [];
   const min = (arr) => (arr.length ? Math.min(...arr.map((x) => x.razon)) : null);
-  md.push(`_Generado por \`herramientas/contrastes.mjs\` con Playwright y Chromium ${resultado.chromium}. Fórmula de luminancia relativa y razón de contraste de WCAG 2.1 (umbral 0,03928), sin redondear hacia arriba: las razones se truncan a dos decimales. Los pares salen del DOM renderizado de Inicio y Registro, no de una lista escrita a mano. Detalle completo en \`herramientas/resultados/contrastes.json\`._`);
-  md.push('');
-  md.push('**Resumen por dirección y tema** (el mínimo es el peor par encontrado; "texto grande" es 24 px o más, o 18,66 px o más en negrita).');
-  md.push('');
-  md.push('| Dirección | Tema | Pares de texto | Mínimo texto normal (exige 4,5:1) | Mínimo texto grande (exige 3:1) | Mínimo gráficos y estados (exige 3:1) | Foco: elementos, mínimo (exige 3:1) | Resultado |');
-  md.push('|---|---|---|---|---|---|---|---|');
+  const fallas = [];
   for (const [slug, d] of Object.entries(resultado.direcciones)) {
     for (const [tema, r] of Object.entries(d.temas)) {
-      const normal = min(r.textos.filter((x) => !x.grande));
-      const grande = min(r.textos.filter((x) => x.grande));
-      const graf = min(r.graficos);
-      const foco = min(r.focos);
-      const malos = [...r.textos, ...r.graficos, ...r.focos].filter((x) => !x.cumple);
-      fallas.push(...malos.map((x) => ({ slug, tema, ...x })));
-      const f = (v) => (v === null ? 'sin pares' : formatoRazon(v));
-      md.push(`| ${d.nombre} | ${tema} | ${r.textos.length} | ${f(normal)} | ${f(grande)} | ${f(graf)} | ${r.focos.length}, ${f(foco)} | ${malos.length ? `**${malos.length} no cumplen**` : 'cumple AA'} |`);
+      fallas.push(...[...r.textos, ...r.graficos, ...r.focos].filter((x) => !x.cumple).map((x) => ({ slug, tema, ...x })));
     }
   }
-  for (const [slug, d] of Object.entries(resultado.direcciones)) {
-    md.push('', `<details><summary><strong>${d.nombre}</strong>: todos los pares medidos</summary>`, '');
-    for (const [tema, r] of Object.entries(d.temas)) {
-      md.push(`**${d.nombre}, tema ${tema}: texto**`, '');
-      md.push('| Texto | Fondo | Peor caso con textura | Razón | Tamaño | Mínimo | Cumple | Ejemplo |');
-      md.push('|---|---|---|---|---|---|---|---|');
-      for (const x of r.textos) {
-        md.push(`| \`${x.texto}\` | \`${x.fondo}\` | ${x.peorFondo ? `\`${x.peorFondo}\`` : 'sin textura'} | ${formatoRazon(x.razon)} | ${x.grande ? 'grande' : 'normal'} | ${String(x.minimo).replace('.', ',')}:1 | ${x.cumple ? 'sí' : '**no**'} | ${x.ejemplos.map((e) => e.replace(/\|/g, '/')).join(' / ')} |`);
+
+  // ---------- Informe ----------
+  function informe(slugs, dePantallas, archivo) {
+    const md = [];
+    md.push(`_Generado por \`herramientas/contrastes.mjs\` con Playwright y Chromium ${resultado.chromium}. Fórmula de luminancia relativa y razón de contraste de WCAG 2.1 (umbral 0,03928), sin redondear hacia arriba: las razones se truncan a dos decimales. Los pares salen del DOM renderizado de ${dePantallas}, no de una lista escrita a mano. Detalle completo en \`herramientas/resultados/${archivo}\`._`);
+    md.push('');
+    md.push('**Resumen por dirección y tema** (el mínimo es el peor par encontrado; "texto grande" es 24 px o más, o 18,66 px o más en negrita).');
+    md.push('');
+    const exige = Math.max(...slugs.map((x) => resultado.direcciones[x].minNormal));
+    md.push(`| Dirección | Tema | Pares de texto | Mínimo texto normal (exige ${String(exige).replace('.', ',')}:1${exige > 4.5 ? ', objetivo propio; WCAG pide 4,5:1' : ''}) | Mínimo texto grande (exige 3:1) | Mínimo gráficos y estados (exige 3:1) | Foco: elementos, mínimo (exige 3:1) | Resultado |`);
+    md.push('|---|---|---|---|---|---|---|---|');
+    for (const slug of slugs) {
+      const d = resultado.direcciones[slug];
+      for (const [tema, r] of Object.entries(d.temas)) {
+        const malos = [...r.textos, ...r.graficos, ...r.focos].filter((x) => !x.cumple);
+        const f = (v) => (v === null ? 'sin pares' : formatoRazon(v));
+        md.push(`| ${d.nombre} | ${tema} | ${r.textos.length} | ${f(min(r.textos.filter((x) => !x.grande)))} | ${f(min(r.textos.filter((x) => x.grande)))} | ${f(min(r.graficos))} | ${r.focos.length}, ${f(min(r.focos))} | ${malos.length ? `**${malos.length} no cumplen**` : 'cumple AA'} |`);
       }
-      md.push('', `**${d.nombre}, tema ${tema}: gráficos, estados y foco**`, '');
-      md.push('| Elemento | Color | Fondo adyacente | Razón | Mínimo | Cumple |');
-      md.push('|---|---|---|---|---|---|');
-      for (const g of r.graficos) md.push(`| ${g.descripcion} (${g.pantalla}) | \`${g.color}\` | \`${g.fondo}\`${g.peorFondo ? ` (peor caso \`${g.peorFondo}\`)` : ''} | ${formatoRazon(g.razon)} | 3:1 | ${g.cumple ? 'sí' : '**no**'} |`);
-      const porColor = new Map();
-      for (const f of r.focos) {
-        const k = `${f.color}|${f.fondo}|${f.ancho}|${f.separacion}`;
-        const v = porColor.get(k) ?? { ...f, n: 0, malos: 0 };
-        v.n++;
-        if (!f.cumple) v.malos++;
-        v.razon = Math.min(v.razon, f.razon);
-        porColor.set(k, v);
-      }
-      for (const v of porColor.values()) md.push(`| anillo de foco, ${v.n} elementos (${String(v.ancho).replace('.', ',')} px, separación ${String(v.separacion).replace('.', ',')} px) | \`${v.color}\` | \`${v.fondo}\` | ${formatoRazon(v.razon)} | 3:1 | ${v.malos ? `**${v.malos} no**` : 'sí'} |`);
-      md.push('');
     }
-    md.push('</details>');
+    for (const slug of slugs) {
+      const d = resultado.direcciones[slug];
+      md.push('', `<details><summary><strong>${d.nombre}</strong>: todos los pares medidos</summary>`, '');
+      for (const [tema, r] of Object.entries(d.temas)) {
+        md.push(`**${d.nombre}, tema ${tema}: texto**`, '');
+        md.push('| Texto | Fondo | Peor caso con textura | Razón | Tamaño | Mínimo | Cumple | Ejemplo |');
+        md.push('|---|---|---|---|---|---|---|---|');
+        for (const x of r.textos) {
+          md.push(`| \`${x.texto}\` | \`${x.fondo}\` | ${x.peorFondo ? `\`${x.peorFondo}\`` : 'sin textura'} | ${formatoRazon(x.razon)} | ${x.grande ? 'grande' : 'normal'} | ${String(x.minimo).replace('.', ',')}:1 | ${x.cumple ? 'sí' : '**no**'} | ${x.ejemplos.map((e) => e.replace(/\|/g, '/')).join(' / ')} |`);
+        }
+        md.push('', `**${d.nombre}, tema ${tema}: gráficos, estados y foco**`, '');
+        md.push('| Elemento | Color | Fondo adyacente | Razón | Mínimo | Cumple |');
+        md.push('|---|---|---|---|---|---|');
+        for (const g of r.graficos) md.push(`| ${g.descripcion} (${g.pantalla}) | \`${g.color}\` | \`${g.fondo}\`${g.peorFondo ? ` (peor caso \`${g.peorFondo}\`)` : ''} | ${formatoRazon(g.razon)} | 3:1 | ${g.cumple ? 'sí' : '**no**'} |`);
+        const porColor = new Map();
+        for (const f of r.focos) {
+          const k = `${f.color}|${f.fondo}|${f.ancho}|${f.separacion}`;
+          const v = porColor.get(k) ?? { ...f, n: 0, malos: 0 };
+          v.n++;
+          if (!f.cumple) v.malos++;
+          v.razon = Math.min(v.razon, f.razon);
+          porColor.set(k, v);
+        }
+        for (const v of porColor.values()) md.push(`| anillo de foco, ${v.n} elementos (${String(v.ancho).replace('.', ',')} px, separación ${String(v.separacion).replace('.', ',')} px) | \`${v.color}\` | \`${v.fondo}\` | ${formatoRazon(v.razon)} | 3:1 | ${v.malos ? `**${v.malos} no**` : 'sí'} |`);
+        md.push('');
+      }
+      md.push('</details>');
+    }
+    return md.join('\n');
   }
 
   await mkdir(join(RAIZ, 'herramientas', 'resultados'), { recursive: true });
-  await writeFile(join(RAIZ, 'herramientas', 'resultados', 'contrastes.json'), JSON.stringify(resultado, null, 2) + '\n');
   let doc = await readFile(join(RAIZ, 'direcciones.md'), 'utf8');
-  doc = reemplazarEntre(doc, '<!-- generado:contrastes -->', '<!-- /generado:contrastes -->', md.join('\n'));
+  if (EXPLORACION.every((s) => lista.includes(s))) {
+    const parcial = { ...resultado, direcciones: Object.fromEntries(EXPLORACION.map((s) => [s, resultado.direcciones[s]])) };
+    await writeFile(join(RAIZ, 'herramientas', 'resultados', 'contrastes.json'), JSON.stringify(parcial, null, 2) + '\n');
+    doc = reemplazarEntre(doc, '<!-- generado:contrastes -->', '<!-- /generado:contrastes -->', informe(EXPLORACION, 'Inicio y Registro', 'contrastes.json'));
+  }
+  if (lista.includes('final')) {
+    const parcial = { ...resultado, direcciones: { final: resultado.direcciones.final } };
+    await writeFile(join(RAIZ, 'herramientas', 'resultados', 'contrastes-final.json'), JSON.stringify(parcial, null, 2) + '\n');
+    doc = reemplazarEntre(doc, '<!-- generado:contrastes:final -->', '<!-- /generado:contrastes:final -->', informe(['final'], 'las seis pantallas (Inicio, Inicio sin movimientos, Registro, Historial, Categorías y Resumen)', 'contrastes-final.json'));
+  }
   await writeFile(join(RAIZ, 'direcciones.md'), doc);
 
-  for (const [slug, d] of Object.entries(resultado.direcciones)) {
+  for (const [, d] of Object.entries(resultado.direcciones)) {
     for (const [tema, r] of Object.entries(d.temas)) {
       console.log(`${d.nombre.padEnd(8)} ${tema.padEnd(7)} textos ${String(r.textos.length).padStart(2)}  min normal ${formatoRazon(min(r.textos.filter((x) => !x.grande)) ?? 0)}  min grande ${formatoRazon(min(r.textos.filter((x) => x.grande)) ?? 0)}  graficos ${formatoRazon(min(r.graficos) ?? 0)}  foco ${r.focos.length} ${formatoRazon(min(r.focos) ?? 0)}`);
     }
   }
   for (const f of fallas) console.log(`NO CUMPLE ${f.slug} ${f.tema}: ${f.texto ?? f.descripcion ?? f.elemento} sobre ${f.fondo} = ${formatoRazon(f.razon)}`);
+  console.log(`Fallas: ${fallas.length}`);
   if (fallas.length) process.exitCode = 1;
 }
 

@@ -8,8 +8,20 @@ import { readFile, writeFile, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { RAIZ } from './servidor.mjs';
 
-export const DIRECCIONES = ['libreta', 'sereno', 'cartel'];
+// Las tres direcciones de exploración (paso 1b) quedan como registro histórico; `final` es la elegida.
+export const EXPLORACION = ['libreta', 'sereno', 'cartel'];
+export const DIRECCIONES = [...EXPLORACION, 'final'];
 export const PANTALLAS = ['inicio', 'registro'];
+
+/** Pantallas de una dirección: las que declara su JSON o, si no declara, Inicio y Registro. */
+export const pantallasDe = (t) => t.pantallas ?? PANTALLAS;
+
+/** Direcciones pedidas por línea de comandos (argumentos que no empiezan por --), o todas. */
+export function direccionesPedidas(argv = process.argv.slice(2)) {
+  const pedidas = argv.filter((a) => !a.startsWith('--'));
+  for (const p of pedidas) if (!DIRECCIONES.includes(p)) throw new Error(`Dirección desconocida: ${p}. Opciones: ${DIRECCIONES.join(', ')}`);
+  return pedidas.length ? pedidas : DIRECCIONES;
+}
 
 export async function cargarTokens(slug) {
   return JSON.parse(await readFile(join(RAIZ, 'tokens', `${slug}.json`), 'utf8'));
@@ -179,8 +191,7 @@ export function docTokens(t) {
 async function construir() {
   const iconos = await readFile(join(RAIZ, 'mockups', 'iconos.svg'), 'utf8');
   let doc = await readFile(join(RAIZ, 'direcciones.md'), 'utf8');
-  const elegidas = process.argv.slice(2).filter((a) => !a.startsWith('--'));
-  for (const slug of elegidas.length ? elegidas : DIRECCIONES) {
+  for (const slug of direccionesPedidas()) {
     const t = await cargarTokens(slug);
     const css = cssTokens(t);
     const estilo = await readFile(join(RAIZ, 'mockups', slug, 'estilo.css'), 'utf8');
