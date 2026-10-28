@@ -1,0 +1,53 @@
+name: iOS
+
+# Compila el código común para iOS y corre sus pruebas en el simulador. En un repo privado los minutos
+# de macOS cuentan con multiplicador, por eso solo corre a mano y al integrar a main.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ios:
+    name: Código común en iOS (simulador)
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: gradle/actions/setup-gradle@v6
+
+      # En macOS los targets de Apple sí se declaran (HostManager.hostIsMac): el dominio corre sus
+      # pruebas en el simulador y datos y ui se compilan para iOS.
+      - name: Pruebas del dominio en el simulador y compilación de datos y ui
+        run: >-
+          ./gradlew
+          :dominio:iosSimulatorArm64Test
+          :datos:compileKotlinIosSimulatorArm64
+          :ui:compileKotlinIosSimulatorArm64
+          --no-daemon --console=plain
+
+      - name: Resumen
+        if: always()
+        run: |
+          dir="dominio/build/test-results/iosSimulatorArm64Test"
+          {
+            echo "### iOS (simulador)"
+            echo ""
+            if ls "$dir"/*.xml >/dev/null 2>&1; then
+              total=$(grep -ho 'tests="[0-9]*"' "$dir"/*.xml | grep -o '[0-9]*' | awk '{s+=$1} END {print s+0}')
+              fallos=$(grep -ho 'failures="[0-9]*"' "$dir"/*.xml | grep -o '[0-9]*' | awk '{s+=$1} END {print s+0}')
+              echo "Pruebas del dominio: $total, fallos: $fallos"
+            else
+              echo "Sin resultados de pruebas del dominio."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"

@@ -35,6 +35,11 @@ jobs:
       - name: Ensamblar el APK y compilar el escritorio
         run: ./gradlew :app:android:assembleDebug :app:escritorio:compileKotlinJvm --no-daemon --console=plain
 
+      # Intención I-07: proporción de código común. Se registra en el resumen; no detiene el build.
+      - name: Medir el código común
+        if: always()
+        run: bash scripts/metrica-codigo-comun.sh
+
       - name: Publicar el APK de depuración
         if: success()
         uses: actions/upload-artifact@v7
