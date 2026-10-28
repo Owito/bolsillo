@@ -1,0 +1,15 @@
+# Gradle
+.gradle/
+build/
+**/build/
+.kotlin/
+# Local
+local.properties
+*.log
+# IDE
+.idea/
+*.iml
+.vscode/
+# OS
+.DS_Store
+Thumbs.db

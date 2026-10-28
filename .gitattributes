@@ -1,0 +1,17 @@
+# El wrapper de Gradle tiene que ir con LF: con CRLF, bash en Linux y en Git Bash parte mal los argumentos.
+gradlew text eol=lf
+*.sh text eol=lf
+*.bat text eol=crlf
+*.kt text eol=lf
+*.kts text eol=lf
+*.md text eol=lf
+*.toml text eol=lf
+*.yml text eol=lf
+*.json text eol=lf
+*.html text eol=lf
+*.css text eol=lf
+*.mjs text eol=lf
+*.png binary
+*.woff2 binary
+*.ttf binary
+*.jar binary
