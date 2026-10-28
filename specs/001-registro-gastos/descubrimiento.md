@@ -234,3 +234,23 @@ con los textos del mismo volcado.
 
 - ❓ Pesos enteros sin centavos (I-03) con el grupo.
 - ❓ Las cinco dudas de `intencion.md`.
+
+## 2026-10-28 · S6 y S7, iOS en CI y métrica de código común
+
+### D-25 · iOS solo a mano y al integrar a main
+
+- `.github/workflows/ios.yml` corre en macOS: pruebas del dominio en el simulador y compilación de datos y
+  ui para iOS. Descartado: correrlo en cada PR, porque en un repo privado los minutos de macOS cuentan con
+  multiplicador. ❓ Un workflow con `workflow_dispatch` solo se puede lanzar a mano cuando ya existe en la
+  rama por defecto: la primera corrida real será al integrar a `main`.
+
+### D-26 · I-07 se mide, no detiene el build
+
+- `scripts/metrica-codigo-comun.sh` cuenta líneas no vacías de Kotlin de producción y escribe la proporción
+  en el resumen del CI. Medido en local al cerrar S5 (commit `0b73c60`): 2.244 de 2.342 líneas en
+  `commonMain` = 95,8 % (meta 85 %). Con el esqueleto de S0 era 44,8 %.
+
+### Verificación al cerrar el paso 2 (corrida local con `--rerun-tasks`)
+
+- 63 pruebas, 0 fallos: dominio 33, datos 7, ui 23. `verificarSinInternetDebug` pasa y `aapt2 dump
+  permissions` no muestra `INTERNET`. `RegistroEnTresPasosTest` pasa (2 casos).
