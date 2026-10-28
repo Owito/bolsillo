@@ -193,6 +193,43 @@ fecha: 2026-10-28
   "Deshacer" no tiene temporizador: ninguna animación ni espera infinita en la interfaz, y nada
   desaparece antes de que alguien lo lea.
 
+### D-24 · Las barras del sistema siguen al tema
+
+- Defecto visto en el emulador: la actividad maneja el cambio de modo claro u oscuro sin recrearse
+  (`configChanges` con `uiMode`) y `enableEdgeToEdge` calcula el color de los iconos de las barras
+  solo al arrancar; al pasar a claro con la app abierta, el reloj quedaba blanco sobre el pliego.
+  `ActividadPrincipal` ahora ajusta los iconos en cada cambio de tema. Comprobado de nuevo en el
+  emulador: en claro salen oscuros y en oscuro salen claros. La ventana de arranque usa el pliego de
+  cada modo (`values` y `values-night`) para que no destelle en blanco.
+
+### S5 · Corrida en el emulador `Pixel_6_API_35` (28-oct, 9:46 a 9:52)
+
+El APK de depuración de S4 en el emulador (Android 15, API 35, 1080 x 2400, densidad 420, modo del
+sistema oscuro), con la app sin datos (`pm clear`). Los toques se hicieron con `adb shell input tap`
+sobre los nodos encontrados por texto con `uiautomator dump`, y lo que se lee en pantalla se comparó
+con los textos del mismo volcado.
+
+| Paso | Qué se vio | Captura |
+|---|---|---|
+| Abrir sin datos | Octubre de 2026, saldo $ 0, "Octubre todavía no tiene movimientos", "Registrar el primero" | `capturas/01-inicio-vacio.png` |
+| Ingreso | Se tecleó 3, 2, 000, 000 por error (32.000.000); "Deshacer" lo quitó y el saldo volvió a $ 0 con el estado vacío. Luego 3, 2, 000, 0, 0 en Otros: saldo 3.200.000 | |
+| Gasto (HU-001) | Registrar, 1-8-5-0-0 con el teclado propio ("Monto: 18.500 pesos"), tocar Transporte | `capturas/02-registro.png` |
+| Inicio después de guardar | "Te quedan $ 3.181.500", ingresos + $ 3.200.000, gastos − $ 18.500, sello "28.10.2026 09:48", Transporte 100,0 %, confirmación con "Deshacer" | `capturas/03-inicio.png` |
+| Cerrar y reabrir (HU-008) | `am force-stop` (pid 4451, después ninguno), arranque en frío (pid 5300): los 36 textos de Inicio idénticos a los de antes, salvo la confirmación con "Deshacer", que vive en memoria | `capturas/04-inicio-tras-reabrir.png` |
+| Secciones | Historial (28, miércoles, los dos movimientos), Categorías (Transporte 100,0 % de tus gastos, total $ 18.500), Resumen (total $ 18.500 · 100,0 %) | `capturas/05-historial.png`, `capturas/06-categorias.png`, `capturas/07-resumen.png` |
+| Tema claro | Modo del sistema en claro con la app abierta (y vuelto a oscuro al terminar): mismo Inicio en pliego claro; aquí apareció el defecto de D-24, corregido y vuelto a capturar | `capturas/08-inicio-claro.png` |
+| Versión nueva encima (HU-008) | `adb install -r` con la corrección de D-24: los textos de Inicio idénticos a los de antes de instalar | |
+| Atrás del sistema | Desde Registro vuelve a Inicio y la actividad sigue al frente; desde Inicio queda el launcher | |
+
+- Arranque (dato para I-08, no umbral): `am start -W` dio `TotalTime` de 1.611 ms tras `pm clear`,
+  1.501 ms en frío tras `force-stop` y 5.371 ms en el primer arranque después de instalar. Ese tiempo
+  llega hasta el primer cuadro dibujado, que ya trae el balance porque la lectura es síncrona (D-20).
+  🟡 Es el emulador en un computador, no el teléfono de pruebas: el umbral de I-08 sigue sin fijar.
+- ❓ No se probó en modo avión (escenario 3 de HU-008) ni reiniciando el teléfono. Con I-02 la app no
+  puede usar la red, pero eso no reemplaza correrlo.
+- La verificación de I-05 en el teléfono fue con el teclado propio (cinco toques para el monto); la
+  cuenta de tres interacciones la sostiene `RegistroEnTresPasosTest`, que escribe el monto de una vez.
+
 ## Supuestos por confirmar
 
 - ❓ Pesos enteros sin centavos (I-03) con el grupo.
