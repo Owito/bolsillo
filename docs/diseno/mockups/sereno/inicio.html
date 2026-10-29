@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bolsillo · Sereno · Inicio</title>
+<style>
+/* generado:tokens */
+/* Generado desde tokens/sereno.json con `npm run construir`. No editar a mano. */
+@font-face { font-family: 'Manrope'; src: url('../../fuentes/manrope/manrope-latin-wght-normal.woff2') format('woff2'); font-style: normal; font-weight: 200 800; font-display: block; }
+@font-face { font-family: 'Instrument Serif'; src: url('../../fuentes/instrument-serif/instrument-serif-latin-400-italic.woff2') format('woff2'); font-style: italic; font-weight: 400; font-display: block; }
+:root {
+  color-scheme: light dark;
+  --c-lienzo: #EEF1EE;
+  --c-grano: #E5E9E5;
+  --c-velo-1: #E7EBE7;
+  --c-velo-2: #DFE5E0;
+  --c-velo-3: #D5DCD7;
+  --c-voz: #13181B;
+  --c-susurro: #4F5A5F;
+  --c-hilo: #CBD2CE;
+  --c-contorno: #76828A;
+  --c-lumbre: #9A4F0E;
+  --c-sobre-lumbre: #FFF4E6;
+  --c-salvia: #2C6A45;
+  --c-coral: #A8322B;
+  --textura: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'9'%20height%3D'9'%3E%3Cg%20fill%3D'%23E5E9E5'%3E%3Crect%20x%3D'1'%20y%3D'2'%20width%3D'1'%20height%3D'1'%2F%3E%3Crect%20x%3D'5'%20y%3D'6'%20width%3D'1'%20height%3D'1'%2F%3E%3Crect%20x%3D'7'%20y%3D'1'%20width%3D'1'%20height%3D'1'%2F%3E%3Crect%20x%3D'3'%20y%3D'8'%20width%3D'1'%20height%3D'1'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --rol-primary: var(--c-lumbre);
+  --rol-on-primary: var(--c-sobre-lumbre);
+  --rol-surface: var(--c-lienzo);
+  --rol-on-surface: var(--c-voz);
+  --rol-on-surface-variant: var(--c-susurro);
+  --rol-surface-container-low: var(--c-velo-1);
+  --rol-surface-container: var(--c-velo-2);
+  --rol-surface-container-high: var(--c-velo-3);
+  --rol-outline: var(--c-contorno);
+  --rol-outline-variant: var(--c-hilo);
+  --rol-error: var(--c-coral);
+  --rol-on-error: var(--c-lienzo);
+  --rol-ingreso: var(--c-salvia);
+  --rol-gasto: var(--c-voz);
+  --rol-alerta-tope: var(--c-lumbre);
+  --rol-alerta-tope-contenedor: var(--c-velo-1);
+  --rol-on-alerta-tope-contenedor: var(--c-voz);
+  --rol-foco: var(--c-voz);
+  --colores-textura: var(--c-grano);
+  --forma-radio-velo: 28px;
+  --forma-radio-opcion: 18px;
+  --forma-radio-icono: 14px;
+  --forma-radio-pastilla: 999px;
+  --forma-borde-aviso: 1px;
+  --forma-foco-anillo: 2px;
+  --e-1: 8px;
+  --e-2: 12px;
+  --e-3: 16px;
+  --e-4: 24px;
+  --e-5: 32px;
+  --e-6: 40px;
+  --e-7: 56px;
+  --e-margen: 24px;
+  --e-entre-bloques: 32px;
+  --e-fila: 64px;
+  --m-pulsar: 140ms;
+  --m-posar: 320ms;
+  --m-respirar: 420ms;
+  --m-cifra: 480ms;
+  --m-cursor: 1200ms;
+  --curva-respirar: cubic-bezier(0.22, 1, 0.36, 1);
+  --curva-posar: cubic-bezier(0.33, 1, 0.68, 1);
+  --curva-pulsar: cubic-bezier(0.4, 0, 0.6, 1);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="claro"]) {
+    --c-lienzo: #0F1214;
+    --c-grano: #171B1E;
+    --c-velo-1: #161B1E;
+    --c-velo-2: #1C2226;
+    --c-velo-3: #252C31;
+    --c-voz: #E4E7E1;
+    --c-susurro: #9DA6A9;
+    --c-hilo: #2A3237;
+    --c-contorno: #66737A;
+    --c-lumbre: #F2A65A;
+    --c-sobre-lumbre: #2B1704;
+    --c-salvia: #8CCBA0;
+    --c-coral: #F4A0A0;
+    --textura: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'9'%20height%3D'9'%3E%3Cg%20fill%3D'%23171B1E'%3E%3Crect%20x%3D'1'%20y%3D'2'%20width%3D'1'%20height%3D'1'%2F%3E%3Crect%20x%3D'5'%20y%3D'6'%20width%3D'1'%20height%3D'1'%2F%3E%3Crect%20x%3D'7'%20y%3D'1'%20width%3D'1'%20height%3D'1'%2F%3E%3Crect%20x%3D'3'%20y%3D'8'%20width%3D'1'%20height%3D'1'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  }
+}
+:root[data-tema="oscuro"] {
+  color-scheme: dark;
+  --c-lienzo: #0F1214;
+  --c-grano: #171B1E;
+  --c-velo-1: #161B1E;
+  --c-velo-2: #1C2226;
+  --c-velo-3: #252C31;
+  --c-voz: #E4E7E1;
+  --c-susurro: #9DA6A9;
+  --c-hilo: #2A3237;
+  --c-contorno: #66737A;
+  --c-lumbre: #F2A65A;
+  --c-sobre-lumbre: #2B1704;
+  --c-salvia: #8CCBA0;
+  --c-coral: #F4A0A0;
+  --textura: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'9'%20height%3D'9'%3E%3Cg%20fill%3D'%23171B1E'%3E%3Crect%20x%3D'1'%20y%3D'2'%20width%3D'1'%20height%3D'1'%2F%3E%3Crect%20x%3D'5'%20y%3D'6'%20width%3D'1'%20height%3D'1'%2F%3E%3Crect%20x%3D'7'%20y%3D'1'%20width%3D'1'%20height%3D'1'%2F%3E%3Crect%20x%3D'3'%20y%3D'8'%20width%3D'1'%20height%3D'1'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+}
+:root[data-tema="claro"] { color-scheme: light; }
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --m-pulsar: 0ms;
+    --m-posar: 0ms;
+    --m-respirar: 150ms;
+    --m-cifra: 0ms;
+    --m-cursor: 0ms;
+  }
+}
+.t-saldo { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; font-size: min(3.75rem, 16vw); line-height: 1; letter-spacing: -0.01em; }
+.t-titular { font-family: 'Manrope', 'Segoe UI', sans-serif; font-style: normal; font-weight: 700; font-size: 1.25rem; line-height: 1.2; letter-spacing: -0.01em; }
+.t-cifra-grande { font-family: 'Manrope', 'Segoe UI', sans-serif; font-style: normal; font-weight: 600; font-size: min(3.25rem, 14vw); line-height: 1.05; letter-spacing: -0.03em; font-feature-settings: "tnum" 1; }
+.t-cifra { font-family: 'Manrope', 'Segoe UI', sans-serif; font-style: normal; font-weight: 600; font-size: 1rem; line-height: 1.3; font-feature-settings: "tnum" 1; }
+.t-cuerpo { font-family: 'Manrope', 'Segoe UI', sans-serif; font-style: normal; font-weight: 500; font-size: 1rem; line-height: 1.4; }
+.t-etiqueta { font-family: 'Manrope', 'Segoe UI', sans-serif; font-style: normal; font-weight: 600; font-size: 0.8125rem; line-height: 1.3; letter-spacing: 0.02em; }
+.t-nota { font-family: 'Manrope', 'Segoe UI', sans-serif; font-style: normal; font-weight: 500; font-size: 0.875rem; line-height: 1.4; font-feature-settings: "tnum" 1; }
+.t-opcion { font-family: 'Manrope', 'Segoe UI', sans-serif; font-style: normal; font-weight: 600; font-size: 0.875rem; line-height: 1.2; }
+.t-tecla { font-family: 'Manrope', 'Segoe UI', sans-serif; font-style: normal; font-weight: 500; font-size: 1.5rem; line-height: 1; font-feature-settings: "tnum" 1; }
+.t-boton { font-family: 'Manrope', 'Segoe UI', sans-serif; font-style: normal; font-weight: 700; font-size: 1rem; line-height: 1.2; }
+.t-navegacion { font-family: 'Manrope', 'Segoe UI', sans-serif; font-style: normal; font-weight: 600; font-size: 0.75rem; line-height: 1.2; }
+/* /generado:tokens */
+/* generado:estilo */
+/* Sereno: estilo de componentes. Los valores salen de las variables generadas desde tokens/sereno.json. */
+*, *::before, *::after { box-sizing: border-box; }
+html { font-size: 100%; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--c-voz);
+  background-color: var(--c-lienzo);
+  background-image: var(--textura);
+  font-family: 'Manrope', 'Segoe UI', sans-serif;
+}
+h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.icono { width: 24px; height: 24px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.icono-sm { width: 20px; height: 20px; }
+:focus-visible { outline: var(--forma-foco-anillo) solid var(--rol-foco); outline-offset: 3px; }
+
+.estado {
+  height: 28px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 var(--e-margen);
+  color: var(--c-voz);
+  font: 600 0.8125rem/1 'Manrope', sans-serif;
+  font-feature-settings: "tnum" 1;
+}
+.estado .iconos { display: flex; gap: 6px; align-items: center; }
+.estado svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+main { padding: 0 var(--e-margen) 168px; }
+
+.cabeza { display: flex; justify-content: space-between; align-items: baseline; gap: var(--e-2); padding: var(--e-3) 0 var(--e-5); flex-wrap: wrap; }
+.cabeza .t-nota { color: var(--c-susurro); }
+
+/* Saldo: lo único grande. */
+.balance { text-align: left; padding-bottom: var(--e-entre-bloques); }
+.balance .t-etiqueta { color: var(--c-susurro); }
+.saldo { margin: var(--e-1) 0 var(--e-4); color: var(--c-voz); }
+.flujo { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: var(--e-3); }
+.flujo div { display: flex; flex-direction: column; gap: 2px; }
+.flujo .t-etiqueta { color: var(--c-susurro); }
+.flujo .ingreso { color: var(--rol-ingreso); }
+
+/* Aviso de tope: única superficie con borde, y el borde es de lumbre. */
+.aviso {
+  display: flex; gap: var(--e-3); align-items: flex-start;
+  background: var(--rol-alerta-tope-contenedor);
+  color: var(--rol-on-alerta-tope-contenedor);
+  border: var(--forma-borde-aviso) solid var(--rol-alerta-tope);
+  border-radius: var(--forma-radio-velo);
+  padding: var(--e-3) var(--e-4) var(--e-3) var(--e-3);
+  margin-bottom: var(--e-entre-bloques);
+}
+.aviso .icono { color: var(--rol-alerta-tope); margin-top: 1px; }
+.aviso .t-nota { color: var(--c-susurro); }
+
+.seccion-titulo { display: flex; justify-content: space-between; align-items: center; min-height: 48px; margin-bottom: var(--e-1); }
+.seccion-titulo h2 { color: var(--c-voz); }
+.ver-todo { min-height: 48px; min-width: 48px; display: inline-flex; align-items: center; justify-content: flex-end; color: var(--c-susurro); }
+
+/* En qué se te va: seis celdas en dos columnas, barras finas en susurro. */
+.categorias { margin-bottom: var(--e-entre-bloques); }
+.rejilla-cat {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(5.75rem, 1fr)); gap: var(--e-3) var(--e-3);
+  background: var(--c-velo-1);
+  border-radius: var(--forma-radio-velo);
+  padding: var(--e-4) var(--e-4) var(--e-4);
+}
+.celda-cat { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.celda-cat .t-nota { color: var(--c-susurro); }
+.celda-cat .pista { position: relative; height: 4px; margin-top: 6px; border-radius: 2px; }
+.celda-cat .barra { position: absolute; left: 0; top: 0; height: 4px; border-radius: 2px; width: calc(var(--p) * 1%); background: var(--c-susurro); }
+.celda-cat.tope .barra { background: var(--rol-alerta-tope); }
+.celda-cat .marca-tope { position: absolute; left: calc(var(--t) * 1%); top: -4px; width: 2px; height: 12px; border-radius: 1px; background: var(--c-voz); }
+
+/* Movimientos sin separadores: el aire separa. */
+.movimiento { display: flex; align-items: center; gap: var(--e-3); min-height: var(--e-fila); padding: var(--e-1) 0; }
+.movimiento .contenedor-icono {
+  width: 40px; height: 40px; flex: none;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: var(--forma-radio-icono);
+  background: var(--c-velo-2);
+  color: var(--rol-gasto);
+}
+.movimiento.es-ingreso .contenedor-icono, .movimiento.es-ingreso .t-cifra { color: var(--rol-ingreso); }
+.movimiento .texto { flex: 1; min-width: 0; }
+.movimiento .texto .t-nota { color: var(--c-susurro); }
+.movimiento .t-cifra { white-space: nowrap; text-align: right; }
+
+/* Acción principal: la lumbre. */
+.anotar {
+  position: fixed; right: var(--e-margen); bottom: calc(72px + var(--e-3));
+  display: inline-flex; align-items: center; gap: var(--e-2);
+  min-height: 56px; padding: 0 var(--e-5) 0 var(--e-4);
+  background: var(--rol-primary); color: var(--rol-on-primary);
+  border-radius: var(--forma-radio-pastilla);
+  transition: transform var(--m-pulsar) var(--curva-pulsar);
+}
+.anotar:active { transform: scale(0.97); }
+
+.barra-nav {
+  position: fixed; left: 0; right: 0; bottom: 0;
+  min-height: 72px;
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  background: var(--c-velo-1);
+}
+.barra-nav a {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  min-height: 72px; min-width: 48px; padding: 6px 2px 10px;
+  color: var(--c-susurro); text-align: center; position: relative;
+}
+.barra-nav a[aria-current="page"] { color: var(--c-voz); }
+.barra-nav a[aria-current="page"]::after { content: ""; position: absolute; bottom: 6px; width: 4px; height: 4px; border-radius: 2px; background: var(--c-voz); }
+.barra-nav .icono { width: 22px; height: 22px; }
+
+/* ---------- Registro ---------- */
+.registro main { padding-bottom: var(--e-4); display: flex; flex-direction: column; min-height: calc(100vh - 28px); }
+.registro-cabeza { display: grid; grid-template-columns: 48px 1fr 48px; align-items: center; gap: var(--e-2); padding: var(--e-1) 0 var(--e-2); }
+.boton-redondo { width: 48px; height: 48px; display: inline-flex; align-items: center; justify-content: center; border-radius: var(--forma-radio-pastilla); background: var(--c-velo-2); }
+.selector {
+  justify-self: center;
+  display: inline-flex; padding: 4px; gap: 4px;
+  background: var(--c-velo-2); border-radius: var(--forma-radio-pastilla);
+}
+.selector .opcion-tipo {
+  min-height: 48px; min-width: 48px; padding: 0 var(--e-3);
+  display: inline-flex; align-items: center; gap: 6px;
+  border-radius: var(--forma-radio-pastilla); color: var(--c-susurro);
+  transition: background-color var(--m-posar) var(--curva-posar), color var(--m-posar) var(--curva-posar);
+}
+.selector .opcion-tipo[aria-checked="true"] { background: var(--c-voz); color: var(--c-lienzo); }
+
+.paso-etiqueta { display: flex; align-items: center; gap: var(--e-2); color: var(--c-susurro); margin-bottom: var(--e-2); }
+.num-paso { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 11px; background: var(--c-velo-2); color: var(--c-voz); font: 700 0.75rem/1 'Manrope', sans-serif; flex: none; }
+.monto-bloque { text-align: center; padding-bottom: var(--e-3); }
+.monto-bloque .paso-etiqueta { justify-content: center; }
+.monto { display: inline-flex; align-items: center; gap: 4px; color: var(--c-voz); }
+.cursor { display: inline-block; width: 2px; height: 0.85em; border-radius: 1px; background: var(--c-voz); animation: parpadeo var(--m-cursor) steps(1) infinite; }
+@keyframes parpadeo { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .cursor { animation: none; } }
+
+.opciones-cat { display: grid; grid-template-columns: repeat(auto-fill, minmax(6rem, 1fr)); gap: var(--e-1); }
+.opcion-cat {
+  position: relative;
+  min-height: 64px; padding: var(--e-1) 4px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  background: var(--c-velo-2); color: var(--c-voz);
+  border-radius: var(--forma-radio-opcion);
+  transition: background-color var(--m-posar) var(--curva-posar), color var(--m-posar) var(--curva-posar);
+}
+.opcion-cat[aria-checked="true"] { background: var(--c-voz); color: var(--c-lienzo); }
+.opcion-cat .check { display: none; position: absolute; top: 6px; right: 6px; width: 16px; height: 16px; stroke-width: 2.4; }
+.opcion-cat[aria-checked="true"] .check { display: block; }
+.nota-registro { display: flex; gap: var(--e-2); align-items: flex-start; margin-top: var(--e-2); color: var(--c-susurro); }
+.nota-registro .icono { color: var(--rol-alerta-tope); }
+
+.crece { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; padding-top: var(--e-2); }
+/* El teclado se encoge hasta 52 dp por fila en pantallas bajas y crece hasta 64 dp en las altas. */
+.teclado { flex: 1 1 auto; display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 1fr; gap: var(--e-1); margin-bottom: var(--e-3); min-height: calc(4 * 52px + 3 * var(--e-1)); max-height: calc(4 * 64px + 3 * var(--e-1)); }
+.tecla {
+  display: flex; align-items: center; justify-content: center;
+  background: var(--c-velo-1); color: var(--c-voz);
+  border-radius: var(--forma-radio-opcion);
+  transition: transform var(--m-pulsar) var(--curva-pulsar), background-color var(--m-pulsar) linear;
+}
+.tecla:active { transform: scale(0.97); background: var(--c-velo-3); }
+.guardar {
+  width: 100%; min-height: 56px;
+  display: flex; align-items: center; justify-content: center; gap: var(--e-2);
+  background: var(--rol-primary); color: var(--rol-on-primary);
+  border-radius: var(--forma-radio-pastilla);
+}
+.guardar .num-paso { background: var(--rol-on-primary); color: var(--rol-primary); }
+/* /generado:estilo */
+</style>
+</head>
+<body>
+<!-- generado:iconos -->
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+  <!-- Iconos propios de Bolsillo, dibujados en una retícula de 24. Trazo y remates los define cada
+       dirección con CSS (--icono-trazo, stroke-linecap, stroke-linejoin): la forma es común, el
+       acabado es de la dirección. -->
+  <symbol id="i-mercado" viewBox="0 0 24 24"><path d="M5 8.5h14l-1.2 11a1 1 0 0 1-1 .9H7.2a1 1 0 0 1-1-.9L5 8.5Z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/></symbol>
+  <symbol id="i-transporte" viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="14" rx="2.5"/><path d="M5 11h14M8 17.5V20M16 17.5V20M8.5 14.25h.01M15.5 14.25h.01"/></symbol>
+  <symbol id="i-servicios" viewBox="0 0 24 24"><path d="M9.6 17h4.8M10.4 20.5h3.2"/><path d="M12 3.5a5.5 5.5 0 0 0-3.2 10c.5.4.8.9.8 1.5V17h4.8v-2c0-.6.3-1.1.8-1.5A5.5 5.5 0 0 0 12 3.5Z"/></symbol>
+  <symbol id="i-salud" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M8 12h8"/></symbol>
+  <symbol id="i-ocio" viewBox="0 0 24 24"><path d="M3.5 7.5h17v3a1.5 1.5 0 0 0 0 3v3h-17v-3a1.5 1.5 0 0 0 0-3v-3Z"/><path d="M14.5 8.5v1.5M14.5 11.25v1.5M14.5 14v1.5"/></symbol>
+  <symbol id="i-otros" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></symbol>
+  <symbol id="i-ingreso" viewBox="0 0 24 24"><path d="M5 10v3.5a7 7 0 0 0 14 0V10"/><path d="M12 2.5v11M8.5 10l3.5 3.5 3.5-3.5"/></symbol>
+  <symbol id="i-gasto" viewBox="0 0 24 24"><path d="M5 10v3.5a7 7 0 0 0 14 0V10"/><path d="M12 14V3M8.5 6.5 12 3l3.5 3.5"/></symbol>
+  <symbol id="i-tope" viewBox="0 0 24 24"><path d="M3 12h2.5M8 12h2M14 12h2M18.5 12H21"/><path d="M12 21V4.5M8 8.5l4-4 4 4"/></symbol>
+  <symbol id="i-borrar" viewBox="0 0 24 24"><path d="M9 5.5h10a1.5 1.5 0 0 1 1.5 1.5v10a1.5 1.5 0 0 1-1.5 1.5H9L3.5 12 9 5.5Z"/><path d="M12.5 9.5l5 5M17.5 9.5l-5 5"/></symbol>
+  <symbol id="i-cerrar" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-mas" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-lapiz" viewBox="0 0 24 24"><path d="M4 20l1-4.5L15.5 5a2.1 2.1 0 0 1 3 3L8 18.5 4 20Z"/><path d="M13.5 7l3 3"/></symbol>
+  <symbol id="i-inicio" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20h-5.5v-5.5h-5V20H4v-9.5Z"/></symbol>
+  <symbol id="i-historial" viewBox="0 0 24 24"><path d="M9 7h11M9 12h11M9 17h11M4.5 7h.01M4.5 12h.01M4.5 17h.01"/></symbol>
+  <symbol id="i-resumen" viewBox="0 0 24 24"><path d="M5 20v-8M10 20V5M15 20v-6M20 20v-3"/></symbol>
+  <symbol id="i-categorias" viewBox="0 0 24 24"><path d="M3.5 12.5v-8a1 1 0 0 1 1-1h8l8 8-9 9-8-8Z"/><path d="M8 8h.01"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-izq" viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></symbol>
+  <symbol id="i-der" viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></symbol>
+</svg>
+<!-- /generado:iconos -->
+
+<div class="estado" aria-hidden="true">
+  <span>10:24</span>
+  <span class="iconos">
+    <svg viewBox="0 0 24 24"><path d="M10.5 20.5h3l-.4-4.6 6.9 2.4v-2.6l-7-4.6V5a2 2 0 0 0-4 0v6.1l-7 4.6v2.6l6.9-2.4-.4 4.6Z"/></svg>
+    <svg viewBox="0 0 24 24"><rect x="3" y="7" width="16" height="10" rx="2"/><path d="M21.5 10.5v3"/><path d="M6 10v4M9 10v4M12 10v4"/></svg>
+  </span>
+</div>
+
+<main>
+  <header class="cabeza">
+    <h1 class="t-titular">Octubre 2026</h1>
+    <p class="t-nota">al miércoles 28</p>
+  </header>
+
+  <section class="balance" aria-label="Balance del mes">
+    <p class="t-etiqueta">Te quedan</p>
+    <p class="t-saldo saldo">$&nbsp;1.054.700</p>
+    <div class="flujo">
+      <div><span class="t-etiqueta">Ingresos</span><span class="t-cifra ingreso">+&nbsp;$&nbsp;3.200.000</span></div>
+      <div><span class="t-etiqueta">Gastos</span><span class="t-cifra">−&nbsp;$&nbsp;2.145.300</span></div>
+    </div>
+  </section>
+
+  <section class="aviso" aria-label="Aviso de tope">
+    <svg class="icono" aria-hidden="true" data-contraste="icono del aviso de tope" data-contraste-prop="color"><use href="#i-tope"/></svg>
+    <div>
+      <p class="t-boton">Ocio pasó su tope</p>
+      <p class="t-nota">$&nbsp;236.000 de $&nbsp;200.000. Es solo un aviso: puedes seguir anotando.</p>
+    </div>
+  </section>
+
+  <section class="categorias" aria-labelledby="t-cat">
+    <div class="seccion-titulo"><h2 id="t-cat" class="t-titular">En qué se te va</h2><a class="ver-todo t-nota" href="#">Resumen</a></div>
+    <ul class="rejilla-cat">
+      <li class="celda-cat"><span class="t-nota">Mercado</span><span class="t-cifra">$&nbsp;812.400</span><span class="pista" aria-hidden="true"><span class="barra" style="--p:100" data-contraste="barra de categoría"></span></span></li>
+      <li class="celda-cat"><span class="t-nota">Servicios</span><span class="t-cifra">$&nbsp;486.900</span><span class="pista" aria-hidden="true"><span class="barra" style="--p:59.9"></span></span></li>
+      <li class="celda-cat"><span class="t-nota">Transporte</span><span class="t-cifra">$&nbsp;318.000</span><span class="pista" aria-hidden="true"><span class="barra" style="--p:39.1"></span></span></li>
+      <li class="celda-cat tope"><span class="t-nota">Ocio <span class="sr">(pasó su tope)</span></span><span class="t-cifra">$&nbsp;236.000</span><span class="pista" aria-hidden="true"><span class="barra" style="--p:29.0" data-contraste="barra de Ocio, por encima del tope"></span><span class="marca-tope" style="--t:24.6" data-contraste="marca del tope de Ocio"></span></span></li>
+      <li class="celda-cat"><span class="t-nota">Otros</span><span class="t-cifra">$&nbsp;150.000</span><span class="pista" aria-hidden="true"><span class="barra" style="--p:18.5"></span></span></li>
+      <li class="celda-cat"><span class="t-nota">Salud</span><span class="t-cifra">$&nbsp;142.000</span><span class="pista" aria-hidden="true"><span class="barra" style="--p:17.5"></span></span></li>
+    </ul>
+  </section>
+
+  <section class="movimientos" aria-labelledby="t-mov">
+    <div class="seccion-titulo"><h2 id="t-mov" class="t-titular">Últimos movimientos</h2><a class="ver-todo t-nota" href="#">Historial</a></div>
+    <ul>
+      <li class="movimiento"><span class="contenedor-icono" data-contraste="icono de gasto" data-contraste-prop="color"><svg class="icono icono-sm" aria-hidden="true"><use href="#i-gasto"/></svg></span><div class="texto"><p class="t-cuerpo">Mercado del barrio</p><p class="t-nota">Mercado ·&nbsp;28&nbsp;oct</p></div><span class="t-cifra"><span class="sr">Gasto</span>−&nbsp;$&nbsp;84.500</span></li>
+      <li class="movimiento"><span class="contenedor-icono"><svg class="icono icono-sm" aria-hidden="true"><use href="#i-gasto"/></svg></span><div class="texto"><p class="t-cuerpo">Pasaje de bus</p><p class="t-nota">Transporte ·&nbsp;28&nbsp;oct</p></div><span class="t-cifra"><span class="sr">Gasto</span>−&nbsp;$&nbsp;2.950</span></li>
+      <li class="movimiento es-ingreso"><span class="contenedor-icono" data-contraste="icono de ingreso" data-contraste-prop="color"><svg class="icono icono-sm" aria-hidden="true"><use href="#i-ingreso"/></svg></span><div class="texto"><p class="t-cuerpo">Pago de nómina</p><p class="t-nota">Ingreso ·&nbsp;27&nbsp;oct</p></div><span class="t-cifra"><span class="sr">Ingreso</span>+&nbsp;$&nbsp;3.200.000</span></li>
+      <li class="movimiento"><span class="contenedor-icono"><svg class="icono icono-sm" aria-hidden="true"><use href="#i-gasto"/></svg></span><div class="texto"><p class="t-cuerpo">Farmacia</p><p class="t-nota">Salud ·&nbsp;26&nbsp;oct</p></div><span class="t-cifra"><span class="sr">Gasto</span>−&nbsp;$&nbsp;37.800</span></li>
+    </ul>
+  </section>
+</main>
+
+<a class="anotar t-boton" href="registro.html" data-sin-desplazar><svg class="icono" aria-hidden="true"><use href="#i-mas"/></svg>Anotar</a>
+
+<nav class="barra-nav" aria-label="Secciones">
+  <a href="#" aria-current="page"><svg class="icono" aria-hidden="true"><use href="#i-inicio"/></svg><span class="t-navegacion">Inicio</span></a>
+  <a href="#"><svg class="icono" aria-hidden="true"><use href="#i-historial"/></svg><span class="t-navegacion">Historial</span></a>
+  <a href="#"><svg class="icono" aria-hidden="true"><use href="#i-resumen"/></svg><span class="t-navegacion">Resumen</span></a>
+  <a href="#"><svg class="icono" aria-hidden="true"><use href="#i-categorias"/></svg><span class="t-navegacion">Categorías</span></a>
+</nav>
+</body>
+</html>

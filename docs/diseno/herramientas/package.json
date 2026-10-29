@@ -1,0 +1,16 @@
+{
+  "name": "bolsillo-diseno-herramientas",
+  "private": true,
+  "type": "module",
+  "description": "Construye los mockups desde los tokens, calcula contrastes WCAG 2.1 y genera las capturas de las direcciones visuales de Bolsillo.",
+  "scripts": {
+    "construir": "node construir.mjs",
+    "contrastes": "node contrastes.mjs",
+    "capturas": "node capturas.mjs",
+    "todo": "node construir.mjs && node contrastes.mjs && node capturas.mjs",
+    "servir": "node servidor.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.64.1"
+  }
+}

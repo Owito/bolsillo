@@ -1,0 +1,1121 @@
+{
+  "chromium": "156.0.8078.4",
+  "deviceScaleFactor": 2,
+  "filas": [
+    {
+      "direccion": "final",
+      "pantalla": "inicio",
+      "ancho": 360,
+      "texto": "100 %",
+      "anchoVista": 360,
+      "anchoDocumento": 360,
+      "desbordeHorizontal": false,
+      "fueraDeVista": [],
+      "recortes": [],
+      "tactiles": [],
+      "interactivos": 7,
+      "fuentes": [
+        {
+          "familia": "Newsreader",
+          "caras": 2,
+          "cargadas": 2
+        },
+        {
+          "familia": "JetBrains Mono",
+          "caras": 1,
+          "cargadas": 1
+        }
+      ],
+      "sinDesplazar": [],
+      "mayusculas": [],
+      "tapados": {
+        "reposo": {
+          "cubiertas": [
+            "zona fija inferior",
+            "acción principal",
+            "barra de navegación"
+          ],
+          "revisados": 46,
+          "tapados": []
+        },
+        "alFinal": {
+          "cubiertas": [
+            "zona fija inferior",
+            "acción principal",
+            "barra de navegación"
+          ],
+          "revisados": 61,
+          "tapados": []
+        },
+        "desplazables": 1
+      }
+    },
+    {
+      "direccion": "final",
+      "pantalla": "inicio-vacio",
+      "ancho": 360,
+      "texto": "100 %",
+      "anchoVista": 360,
+      "anchoDocumento": 360,
+      "desbordeHorizontal": false,
+      "fueraDeVista": [],
+      "recortes": [],
+      "tactiles": [],
+      "interactivos": 5,
+      "fuentes": [
+        {
+          "familia": "Newsreader",
+          "caras": 2,
+          "cargadas": 2
+        }
+      ],
+      "sinDesplazar": [],
+      "mayusculas": [],
+      "tapados": {
+        "reposo": {
+          "cubiertas": [
+            "zona fija inferior",
+            "acción principal",
+            "barra de navegación"
+          ],
+          "revisados": 22,
+          "tapados": []
+        },
+        "alFinal": {
+          "cubiertas": [
+            "zona fija inferior",
+            "acción principal",
+            "barra de navegación"
+          ],
+          "revisados": 22,
+          "tapados": []
+        },
+        "desplazables": 0
+      }
+    },
+    {
+      "direccion": "final",
+      "pantalla": "registro",
+      "ancho": 360,
+      "texto": "100 %",
+      "anchoVista": 360,
+      "anchoDocumento": 360,
+      "desbordeHorizontal": false,
+      "fueraDeVista": [],
+      "recortes": [],
+      "tactiles": [],
+      "interactivos": 22,
+      "fuentes": [
+        {
+          "familia": "Newsreader",
+          "caras": 2,
+          "cargadas": 2
+        }
+      ],
+      "sinDesplazar": [],
+      "mayusculas": [],
+      "tapados": {
+        "reposo": {
+          "cubiertas": [
+            "zona fija inferior",
+            "acción principal"
+          ],
+          "revisados": 30,
+          "tapados": []
+        },
+        "alFinal": {
+          "cubiertas": [
+            "zona fija inferior",
+            "acción principal"
+          ],
+          "revisados": 30,
+          "tapados": []
+        },
+        "desplazables": 0
+      }
+    },
+    {
+      "direccion": "final",
+      "pantalla": "historial",
+      "ancho": 360,
+      "texto": "100 %",
+      "anchoVista": 360,
+      "anchoDocumento": 360,
+      "desbordeHorizontal": false,
+      "fueraDeVista": [],
+      "recortes": [],
+      "tactiles": [],
+      "interactivos": 8,
+      "fuentes": [
+        {
+          "familia": "Newsreader",
+          "caras": 2,
+          "cargadas": 2
+        }
+      ],
+      "sinDesplazar": [],
+      "mayusculas": [],
+      "tapados": {
+        "reposo": {
+          "cubiertas": [
+            "zona fija inferior",
+            "acción principal",
+            "barra de navegación"
+          ],
+          "revisados": 40,
+          "tapados": []
+        },
+        "alFinal": {
+          "cubiertas": [
+            "zona fija inferior",
+            "acción principal",
+            "barra de navegación"
+          ],
+          "revisados": 33,
+          "tapados": []
+        },
+        "desplazables": 1
+      }
+    },
+    {
+      "direccion": "final",
+      "pantalla": "categorias",
+      "ancho": 360,
+      "texto": "100 %",
+      "anchoVista": 360,
+      "anchoDocumento": 360,
+      "desbordeHorizontal": false,
+      "fueraDeVista": [],
+      "recortes": [],
+      "tactiles": [],
+      "interactivos": 11,
+      "fuentes": [
+        {
+          "familia": "Newsreader",
+          "caras": 2,
+          "cargadas": 2
+        }
+      ],
+      "sinDesplazar": [],
+      "mayusculas": [],
+      "tapados": {
+        "reposo": {
+          "cubiertas": [
+            "zona fija inferior",
+            "acción principal",
+            "barra de navegación"
+          ],
+          "revisados": 43,
+          "tapados": []
+        },
+        "alFinal": {
+          "cubiertas": [
+            "zona fija inferior",
+            "acción principal",
+            "barra de navegación"
+          ],
+          "revisados": 42,
+          "tapados": []
+        },
+        "desplazables": 1
+      }
+    },
+    {
+      "direccion": "final",
+      "pantalla": "resumen",
+      "ancho": 360,
+      "texto": "100 %",
+      "anchoVista": 360,
+      "anchoDocumento": 360,
+      "desbordeHorizontal": false,
+      "fueraDeVista": [],
+      "recortes": [],
+      "tactiles": [],
+      "interactivos": 5,
+      "fuentes": [
+        {
+          "familia": "Newsreader",
+          "caras": 2,
+          "cargadas": 2
+        }
+      ],
+      "sinDesplazar": [],
+      "mayusculas": [],
+      "tapados": {
+        "reposo": {
+          "cubiertas": [
+            "zona fija inferior",
+            "acción principal",
+            "barra de navegación"
+          ],
+          "revisados": 41,
+          "tapados": []
+        },
+        "alFinal": {
+          "cubiertas": [
+            "zona fija inferior",
+            "acción principal",
+            "barra de navegación"
+          ],
+          "revisados": 43,
+          "tapados": []
+        },
+        "desplazables": 1
+      }
+    },
+    {
+      "direccion": "final",
+      "pantalla": "inicio",
+      "ancho": 360,
+      "texto": "130 %",
+      "anchoVista": 360,
+      "anchoDocumento": 360,
+      "desbordeHorizontal": false,
+      "fueraDeVista": [],
+      "recortes": [],
+      "tactiles": [],
+      "interactivos": 7,
+      "fuentes": [
+        {
+          "familia": "Newsreader",
+          "caras": 2,
+          "cargadas": 2
+        },
+        {
+          "familia": "JetBrains Mono",
+          "caras": 1,
+          "cargadas": 1
+        }
+      ],
+      "sinDesplazar": [],
+      "mayusculas": [],
+      "tapados": {
+        "reposo": {
+          "cubiertas": [
+            "zona fija inferior",
+            "acción principal",
+            "barra de navegación"
+          ],
+          "revisados": 19,
+          "tapados": []
+        },
+        "alFinal": {
+          "cubiertas": [
+            "zona fija inferior",
+            "acción principal",
+            "barra de navegación"
+          ],
+          "revisados": 41,
+          "tapados": []
+        },
+        "desplazables": 1
+      }
+    },
+    {
+      "direccion": "final",
+      "pantalla": "inicio-vacio",
+      "ancho": 360,
+      "texto": "130 %",
+      "anchoVista": 360,
+      "anchoDocumento": 360,
+      "desbordeHorizontal": false,
+      "fueraDeVista": [],
+      "recortes": [],
+      "tactiles": [],
+      "interactivos": 5,
+      "fuentes": [
+        {
+          "familia": "Newsreader",
+          "caras": 2,
+          "cargadas": 2
+        }
+      ],
+      "sinDesplazar": [],
+      "mayusculas": [],
+      "tapados": {
+        "reposo": {
+          "cubiertas": [
+            "zona fija inferior",
+            "acción principal",
+            "barra de navegación"
+          ],
+          "revisados": 17,
+          "tapados": []
+        },
+        "alFinal": {
+          "cubiertas": [
+            "zona fija inferior",
+            "acción principal",
+            "barra de navegación"
+          ],
+          "revisados": 18,
+          "tapados": []
+        },
+        "desplazables": 1
+      }
+    },
+    {
+      "direccion": "final",
+      "pantalla": "registro",
+      "ancho": 360,
+      "texto": "130 %",
+      "anchoVista": 360,
+      "anchoDocumento": 360,
+      "desbordeHorizontal": false,
+      "fueraDeVista": [],
+      "recortes": [],
+      "tactiles": [],
+      "interactivos": 22,
+      "fuentes": [
+        {
+          "familia": "Newsreader",
+          "caras": 2,
+          "cargadas": 2
+        }
+      ],
+      "sinDesplazar": [],
+      "mayusculas": [],
+      "tapados": {
+        "reposo": {
+          "cubiertas": [
+            "zona fija inferior",
+            "acción principal"
+          ],
+          "revisados": 30,
+          "tapados": []
+        },
+        "alFinal": {
+          "cubiertas": [
+            "zona fija inferior",
+            "acción principal"
+          ],
+          "revisados": 27,
+          "tapados": []
+        },
+        "desplazables": 1
+      }
+    },
+    {
+      "direccion": "final",
+      "pantalla": "historial",
+      "ancho": 360,
+      "texto": "130 %",
+      "anchoVista": 360,
+      "anchoDocumento": 360,
+      "desbordeHorizontal": false,
+      "fueraDeVista": [],
+      "recortes": [],
+      "tactiles": [],
+      "interactivos": 8,
+      "fuentes": [
+        {
+          "familia": "Newsreader",
+          "caras": 2,
+          "cargadas": 2
+        }
+      ],
+      "sinDesplazar": [],
+      "mayusculas": [],
+      "tapados": {
+        "reposo": {
+          "cubiertas": [
+            "zona fija inferior",
+            "acción principal",
+            "barra de navegación"
+          ],
+          "revisados": 31,
+          "tapados": []
+        },
+        "alFinal": {
+          "cubiertas": [
+            "zona fija inferior",
+            "acción principal",
+            "barra de navegación"
+          ],
+          "revisados": 31,
+          "tapados": []
+        },
+        "desplazables": 1
+      }
+    },
+    {
+      "direccion": "final",
+      "pantalla": "categorias",
+      "ancho": 360,
+      "texto": "130 %",
+      "anchoVista": 360,
+      "anchoDocumento": 360,
+      "desbordeHorizontal": false,
+      "fueraDeVista": [],
+      "recortes": [],
+      "tactiles": [],
+      "interactivos": 11,
+      "fuentes": [
+        {
+          "familia": "Newsreader",
+          "caras": 2,
+          "cargadas": 2
+        }
+      ],
+      "sinDesplazar": [],
+      "mayusculas": [],
+      "tapados": {
+        "reposo": {
+          "cubiertas": [
+            "zona fija inferior",
+            "acción principal",
+            "barra de navegación"
+          ],
+          "revisados": 31,
+          "tapados": []
+        },
+        "alFinal": {
+          "cubiertas": [
+            "zona fija inferior",
+            "acción principal",
+            "barra de navegación"
+          ],
+          "revisados": 31,
+          "tapados": []
+        },
+        "desplazables": 1
+      }
+    },
+    {
+      "direccion": "final",
+      "pantalla": "resumen",
+      "ancho": 360,
+      "texto": "130 %",
+      "anchoVista": 360,
+      "anchoDocumento": 360,
+      "desbordeHorizontal": false,
+      "fueraDeVista": [],
+      "recortes": [],
+      "tactiles": [],
+      "interactivos": 5,
+      "fuentes": [
+        {
+          "familia": "Newsreader",
+          "caras": 2,
+          "cargadas": 2
+        }
+      ],
+      "sinDesplazar": [],
+      "mayusculas": [],
+      "tapados": {
+        "reposo": {
+          "cubiertas": [
+            "zona fija inferior",
+            "acción principal",
+            "barra de navegación"
+          ],
+          "revisados": 34,
+          "tapados": []
+        },
+        "alFinal": {
+          "cubiertas": [
+            "zona fija inferior",
+            "acción principal",
+            "barra de navegación"
+          ],
+          "revisados": 42,
+          "tapados": []
+        },
+        "desplazables": 1
+      }
+    },
+    {
+      "direccion": "final",
+      "pantalla": "inicio",
+      "ancho": 412,
+      "texto": "100 %",
+      "anchoVista": 412,
+      "anchoDocumento": 412,
+      "desbordeHorizontal": false,
+      "fueraDeVista": [],
+      "recortes": [],
+      "tactiles": [],
+      "interactivos": 7,
+      "fuentes": [
+        {
+          "familia": "Newsreader",
+          "caras": 2,
+          "cargadas": 2
+        },
+        {
+          "familia": "JetBrains Mono",
+          "caras": 1,
+          "cargadas": 1
+        }
+      ],
+      "sinDesplazar": [],
+      "mayusculas": [],
+      "tapados": {
+        "reposo": {
+          "cubiertas": [
+            "zona fija inferior",
+            "acción principal",
+            "barra de navegación"
+          ],
+          "revisados": 53,
+          "tapados": []
+        },
+        "alFinal": {
+          "cubiertas": [
+            "zona fija inferior",
+            "acción principal",
+            "barra de navegación"
+          ],
+          "revisados": 65,
+          "tapados": []
+        },
+        "desplazables": 1
+      }
+    },
+    {
+      "direccion": "final",
+      "pantalla": "inicio-vacio",
+      "ancho": 412,
+      "texto": "100 %",
+      "anchoVista": 412,
+      "anchoDocumento": 412,
+      "desbordeHorizontal": false,
+      "fueraDeVista": [],
+      "recortes": [],
+      "tactiles": [],
+      "interactivos": 5,
+      "fuentes": [
+        {
+          "familia": "Newsreader",
+          "caras": 2,
+          "cargadas": 2
+        }
+      ],
+      "sinDesplazar": [],
+      "mayusculas": [],
+      "tapados": {
+        "reposo": {
+          "cubiertas": [
+            "zona fija inferior",
+            "acción principal",
+            "barra de navegación"
+          ],
+          "revisados": 22,
+          "tapados": []
+        },
+        "alFinal": {
+          "cubiertas": [
+            "zona fija inferior",
+            "acción principal",
+            "barra de navegación"
+          ],
+          "revisados": 22,
+          "tapados": []
+        },
+        "desplazables": 0
+      }
+    },
+    {
+      "direccion": "final",
+      "pantalla": "registro",
+      "ancho": 412,
+      "texto": "100 %",
+      "anchoVista": 412,
+      "anchoDocumento": 412,
+      "desbordeHorizontal": false,
+      "fueraDeVista": [],
+      "recortes": [],
+      "tactiles": [],
+      "interactivos": 22,
+      "fuentes": [
+        {
+          "familia": "Newsreader",
+          "caras": 2,
+          "cargadas": 2
+        }
+      ],
+      "sinDesplazar": [],
+      "mayusculas": [],
+      "tapados": {
+        "reposo": {
+          "cubiertas": [
+            "zona fija inferior",
+            "acción principal"
+          ],
+          "revisados": 30,
+          "tapados": []
+        },
+        "alFinal": {
+          "cubiertas": [
+            "zona fija inferior",
+            "acción principal"
+          ],
+          "revisados": 30,
+          "tapados": []
+        },
+        "desplazables": 0
+      }
+    },
+    {
+      "direccion": "final",
+      "pantalla": "historial",
+      "ancho": 412,
+      "texto": "100 %",
+      "anchoVista": 412,
+      "anchoDocumento": 412,
+      "desbordeHorizontal": false,
+      "fueraDeVista": [],
+      "recortes": [],
+      "tactiles": [],
+      "interactivos": 8,
+      "fuentes": [
+        {
+          "familia": "Newsreader",
+          "caras": 2,
+          "cargadas": 2
+        }
+      ],
+      "sinDesplazar": [],
+      "mayusculas": [],
+      "tapados": {
+        "reposo": {
+          "cubiertas": [
+            "zona fija inferior",
+            "acción principal",
+            "barra de navegación"
+          ],
+          "revisados": 47,
+          "tapados": []
+        },
+        "alFinal": {
+          "cubiertas": [
+            "zona fija inferior",
+            "acción principal",
+            "barra de navegación"
+          ],
+          "revisados": 42,
+          "tapados": []
+        },
+        "desplazables": 1
+      }
+    },
+    {
+      "direccion": "final",
+      "pantalla": "categorias",
+      "ancho": 412,
+      "texto": "100 %",
+      "anchoVista": 412,
+      "anchoDocumento": 412,
+      "desbordeHorizontal": false,
+      "fueraDeVista": [],
+      "recortes": [],
+      "tactiles": [],
+      "interactivos": 11,
+      "fuentes": [
+        {
+          "familia": "Newsreader",
+          "caras": 2,
+          "cargadas": 2
+        }
+      ],
+      "sinDesplazar": [],
+      "mayusculas": [],
+      "tapados": {
+        "reposo": {
+          "cubiertas": [
+            "zona fija inferior",
+            "acción principal",
+            "barra de navegación"
+          ],
+          "revisados": 44,
+          "tapados": []
+        },
+        "alFinal": {
+          "cubiertas": [
+            "zona fija inferior",
+            "acción principal",
+            "barra de navegación"
+          ],
+          "revisados": 44,
+          "tapados": []
+        },
+        "desplazables": 0
+      }
+    },
+    {
+      "direccion": "final",
+      "pantalla": "resumen",
+      "ancho": 412,
+      "texto": "100 %",
+      "anchoVista": 412,
+      "anchoDocumento": 412,
+      "desbordeHorizontal": false,
+      "fueraDeVista": [],
+      "recortes": [],
+      "tactiles": [],
+      "interactivos": 5,
+      "fuentes": [
+        {
+          "familia": "Newsreader",
+          "caras": 2,
+          "cargadas": 2
+        }
+      ],
+      "sinDesplazar": [],
+      "mayusculas": [],
+      "tapados": {
+        "reposo": {
+          "cubiertas": [
+            "zona fija inferior",
+            "acción principal",
+            "barra de navegación"
+          ],
+          "revisados": 49,
+          "tapados": []
+        },
+        "alFinal": {
+          "cubiertas": [
+            "zona fija inferior",
+            "acción principal",
+            "barra de navegación"
+          ],
+          "revisados": 49,
+          "tapados": []
+        },
+        "desplazables": 1
+      }
+    },
+    {
+      "direccion": "final",
+      "pantalla": "inicio",
+      "ancho": 412,
+      "texto": "130 %",
+      "anchoVista": 412,
+      "anchoDocumento": 412,
+      "desbordeHorizontal": false,
+      "fueraDeVista": [],
+      "recortes": [],
+      "tactiles": [],
+      "interactivos": 7,
+      "fuentes": [
+        {
+          "familia": "Newsreader",
+          "caras": 2,
+          "cargadas": 2
+        },
+        {
+          "familia": "JetBrains Mono",
+          "caras": 1,
+          "cargadas": 1
+        }
+      ],
+      "sinDesplazar": [],
+      "mayusculas": [],
+      "tapados": {
+        "reposo": {
+          "cubiertas": [
+            "zona fija inferior",
+            "acción principal",
+            "barra de navegación"
+          ],
+          "revisados": 31,
+          "tapados": []
+        },
+        "alFinal": {
+          "cubiertas": [
+            "zona fija inferior",
+            "acción principal",
+            "barra de navegación"
+          ],
+          "revisados": 51,
+          "tapados": []
+        },
+        "desplazables": 1
+      }
+    },
+    {
+      "direccion": "final",
+      "pantalla": "inicio-vacio",
+      "ancho": 412,
+      "texto": "130 %",
+      "anchoVista": 412,
+      "anchoDocumento": 412,
+      "desbordeHorizontal": false,
+      "fueraDeVista": [],
+      "recortes": [],
+      "tactiles": [],
+      "interactivos": 5,
+      "fuentes": [
+        {
+          "familia": "Newsreader",
+          "caras": 2,
+          "cargadas": 2
+        }
+      ],
+      "sinDesplazar": [],
+      "mayusculas": [],
+      "tapados": {
+        "reposo": {
+          "cubiertas": [
+            "zona fija inferior",
+            "acción principal",
+            "barra de navegación"
+          ],
+          "revisados": 21,
+          "tapados": []
+        },
+        "alFinal": {
+          "cubiertas": [
+            "zona fija inferior",
+            "acción principal",
+            "barra de navegación"
+          ],
+          "revisados": 20,
+          "tapados": []
+        },
+        "desplazables": 1
+      }
+    },
+    {
+      "direccion": "final",
+      "pantalla": "registro",
+      "ancho": 412,
+      "texto": "130 %",
+      "anchoVista": 412,
+      "anchoDocumento": 412,
+      "desbordeHorizontal": false,
+      "fueraDeVista": [],
+      "recortes": [],
+      "tactiles": [],
+      "interactivos": 22,
+      "fuentes": [
+        {
+          "familia": "Newsreader",
+          "caras": 2,
+          "cargadas": 2
+        }
+      ],
+      "sinDesplazar": [],
+      "mayusculas": [],
+      "tapados": {
+        "reposo": {
+          "cubiertas": [
+            "zona fija inferior",
+            "acción principal"
+          ],
+          "revisados": 30,
+          "tapados": []
+        },
+        "alFinal": {
+          "cubiertas": [
+            "zona fija inferior",
+            "acción principal"
+          ],
+          "revisados": 30,
+          "tapados": []
+        },
+        "desplazables": 0
+      }
+    },
+    {
+      "direccion": "final",
+      "pantalla": "historial",
+      "ancho": 412,
+      "texto": "130 %",
+      "anchoVista": 412,
+      "anchoDocumento": 412,
+      "desbordeHorizontal": false,
+      "fueraDeVista": [],
+      "recortes": [],
+      "tactiles": [],
+      "interactivos": 8,
+      "fuentes": [
+        {
+          "familia": "Newsreader",
+          "caras": 2,
+          "cargadas": 2
+        }
+      ],
+      "sinDesplazar": [],
+      "mayusculas": [],
+      "tapados": {
+        "reposo": {
+          "cubiertas": [
+            "zona fija inferior",
+            "acción principal",
+            "barra de navegación"
+          ],
+          "revisados": 39,
+          "tapados": []
+        },
+        "alFinal": {
+          "cubiertas": [
+            "zona fija inferior",
+            "acción principal",
+            "barra de navegación"
+          ],
+          "revisados": 37,
+          "tapados": []
+        },
+        "desplazables": 1
+      }
+    },
+    {
+      "direccion": "final",
+      "pantalla": "categorias",
+      "ancho": 412,
+      "texto": "130 %",
+      "anchoVista": 412,
+      "anchoDocumento": 412,
+      "desbordeHorizontal": false,
+      "fueraDeVista": [],
+      "recortes": [],
+      "tactiles": [],
+      "interactivos": 11,
+      "fuentes": [
+        {
+          "familia": "Newsreader",
+          "caras": 2,
+          "cargadas": 2
+        }
+      ],
+      "sinDesplazar": [],
+      "mayusculas": [],
+      "tapados": {
+        "reposo": {
+          "cubiertas": [
+            "zona fija inferior",
+            "acción principal",
+            "barra de navegación"
+          ],
+          "revisados": 43,
+          "tapados": []
+        },
+        "alFinal": {
+          "cubiertas": [
+            "zona fija inferior",
+            "acción principal",
+            "barra de navegación"
+          ],
+          "revisados": 42,
+          "tapados": []
+        },
+        "desplazables": 1
+      }
+    },
+    {
+      "direccion": "final",
+      "pantalla": "resumen",
+      "ancho": 412,
+      "texto": "130 %",
+      "anchoVista": 412,
+      "anchoDocumento": 412,
+      "desbordeHorizontal": false,
+      "fueraDeVista": [],
+      "recortes": [],
+      "tactiles": [],
+      "interactivos": 5,
+      "fuentes": [
+        {
+          "familia": "Newsreader",
+          "caras": 2,
+          "cargadas": 2
+        }
+      ],
+      "sinDesplazar": [],
+      "mayusculas": [],
+      "tapados": {
+        "reposo": {
+          "cubiertas": [
+            "zona fija inferior",
+            "acción principal",
+            "barra de navegación"
+          ],
+          "revisados": 41,
+          "tapados": []
+        },
+        "alFinal": {
+          "cubiertas": [
+            "zona fija inferior",
+            "acción principal",
+            "barra de navegación"
+          ],
+          "revisados": 44,
+          "tapados": []
+        },
+        "desplazables": 1
+      }
+    }
+  ],
+  "movimiento": [
+    {
+      "direccion": "final",
+      "modo": "no-preference",
+      "iguales": true,
+      "cursor": "parpadeo",
+      "leido": {
+        "golpe": "80ms",
+        "corte": "160ms",
+        "entrada": "220ms",
+        "cursor": "1000ms"
+      },
+      "esperado": {
+        "golpe": "80ms",
+        "corte": "160ms",
+        "entrada": "220ms",
+        "cursor": "1000ms"
+      }
+    },
+    {
+      "direccion": "final",
+      "modo": "reduce",
+      "iguales": true,
+      "cursor": "none",
+      "leido": {
+        "golpe": "0ms",
+        "corte": "0ms",
+        "entrada": "0ms",
+        "cursor": "0ms"
+      },
+      "esperado": {
+        "golpe": "0ms",
+        "corte": "0ms",
+        "entrada": "0ms",
+        "cursor": "0ms"
+      }
+    }
+  ],
+  "capturas": [
+    "capturas/final/inicio-360x800-claro.png",
+    "capturas/final/inicio-vacio-360x800-claro.png",
+    "capturas/final/registro-360x800-claro.png",
+    "capturas/final/historial-360x800-claro.png",
+    "capturas/final/categorias-360x800-claro.png",
+    "capturas/final/resumen-360x800-claro.png",
+    "capturas/final/inicio-360x800-oscuro.png",
+    "capturas/final/inicio-vacio-360x800-oscuro.png",
+    "capturas/final/registro-360x800-oscuro.png",
+    "capturas/final/historial-360x800-oscuro.png",
+    "capturas/final/categorias-360x800-oscuro.png",
+    "capturas/final/resumen-360x800-oscuro.png",
+    "capturas/final/inicio-360-texto-130-claro.png",
+    "capturas/final/inicio-vacio-360-texto-130-claro.png",
+    "capturas/final/registro-360-texto-130-claro.png",
+    "capturas/final/historial-360-texto-130-claro.png",
+    "capturas/final/categorias-360-texto-130-claro.png",
+    "capturas/final/resumen-360-texto-130-claro.png",
+    "capturas/final/inicio-412x915-claro.png",
+    "capturas/final/inicio-vacio-412x915-claro.png",
+    "capturas/final/registro-412x915-claro.png",
+    "capturas/final/historial-412x915-claro.png",
+    "capturas/final/categorias-412x915-claro.png",
+    "capturas/final/resumen-412x915-claro.png",
+    "capturas/final/inicio-412x915-oscuro.png",
+    "capturas/final/inicio-vacio-412x915-oscuro.png",
+    "capturas/final/registro-412x915-oscuro.png",
+    "capturas/final/historial-412x915-oscuro.png",
+    "capturas/final/categorias-412x915-oscuro.png",
+    "capturas/final/resumen-412x915-oscuro.png",
+    "capturas/final/lamina.png"
+  ]
+}

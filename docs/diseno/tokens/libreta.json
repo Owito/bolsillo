@@ -1,0 +1,351 @@
+{
+  "nombre": "Libreta",
+  "slug": "libreta",
+  "version": "0.1.0",
+  "concepto": "La libreta donde en la casa se llevaban las cuentas: papel crema, tinta, renglones y números en columna. Cada cifra se lee como una suma hecha a mano y revisada sin afán. Calidez de papel con la precisión de un contador.",
+  "tension": {
+    "elemento": "El saldo se sale del margen",
+    "donde": "Inicio, bloque del balance",
+    "descripcion": "Todo el contenido respeta la línea roja del margen, como en un cuaderno, menos la cifra del saldo: arranca a la izquierda de la línea y la cruza. Es lo único que rompe la retícula, y es justo lo que la persona vino a ver."
+  },
+  "color": {
+    "papel": {
+      "claro": "#F4EEE3",
+      "oscuro": "#1B1712",
+      "rol": "fondo y superficie base",
+      "porque": "Crema de libreta. En claro evita el blanco puro, que encandila y delata plantilla; en oscuro es papel carbón tibio (marrón casi negro), no el gris azulado de los temas oscuros por defecto."
+    },
+    "papel-fibra": {
+      "claro": "#EAE1D0",
+      "oscuro": "#231E18",
+      "rol": "textura: fibras del papel",
+      "porque": "Un tono apenas distinto del papel para dibujar fibras cortas. Como hay texto encima, el script de contraste lo mide como peor caso del fondo."
+    },
+    "papel-hundido": {
+      "claro": "#EAE1D1",
+      "oscuro": "#29231C",
+      "rol": "contenedor: teclas y barra de navegación",
+      "porque": "Una hoja más gastada, no una tarjeta que flota: los contenedores se hunden en el papel en vez de levantarse con sombra."
+    },
+    "papel-ocre": {
+      "claro": "#F4E3BD",
+      "oscuro": "#3A2C12",
+      "rol": "contenedor del aviso de tope",
+      "porque": "El color de un resaltador viejo sobre la libreta: se nota sin el rojo de alarma."
+    },
+    "tinta": {
+      "claro": "#221B14",
+      "oscuro": "#F0E7D8",
+      "rol": "texto principal, acción principal y foco",
+      "porque": "Negro tibio de estilógrafo, no #000: contraste alto sin la dureza del negro puro. La acción principal es de tinta porque anotar es escribir."
+    },
+    "lapiz": {
+      "claro": "#5E5345",
+      "oscuro": "#BFB3A1",
+      "rol": "texto secundario: etiquetas, fechas, notas",
+      "porque": "Grafito cálido para lo que acompaña a la cifra. Supera 4,5:1 en todos los fondos donde aparece, así que puede ir en texto pequeño."
+    },
+    "trazo": {
+      "claro": "#82735F",
+      "oscuro": "#8E806C",
+      "rol": "borde de controles",
+      "porque": "Borde de lo que se puede tocar. Llega a 3:1 contra el papel y el papel hundido, para que un control sin relleno no desaparezca."
+    },
+    "renglon": {
+      "claro": "#D3C6B0",
+      "oscuro": "#3B342A",
+      "rol": "renglones y separadores",
+      "porque": "Las líneas de la libreta. Son decorativas (separan filas que ya se distinguen por su texto), por eso no se les exige 3:1."
+    },
+    "margen": {
+      "claro": "#D9917C",
+      "oscuro": "#7E4636",
+      "rol": "línea de margen, decorativa",
+      "porque": "La línea roja del cuaderno escolar, apagada para no competir con el texto. Separa la columna de días y pasos del cuerpo de la página."
+    },
+    "verde-libro": {
+      "claro": "#2D6744",
+      "oscuro": "#8FCB9F",
+      "rol": "ingreso",
+      "porque": "Tinta verde de libro mayor para lo que entra. Va siempre con signo + y con la flecha que entra al bolsillo: el color nunca es la única señal."
+    },
+    "ocre": {
+      "claro": "#7A4B06",
+      "oscuro": "#E8B65E",
+      "rol": "alerta de tope: icono y énfasis",
+      "porque": "Ocre de lápiz de color. Informa que pasaste el tope sin el rojo de error: pasarse del tope no es una falla, y la app no lo trata como tal."
+    },
+    "bermellon": {
+      "claro": "#A3301E",
+      "oscuro": "#F29C8A",
+      "rol": "error de validación",
+      "porque": "Reservado a errores reales (por ejemplo, guardar un monto en cero). Distinto del ocre para que avisar y fallar no se confundan."
+    }
+  },
+  "notaMaterial3": "La acción principal (primary) es la tinta, no un color de marca: el botón de anotar se ve como tinta sobre papel. El gasto no tiene color propio (es tinta), por decisión: gastar no es un error. Para Compose, cada fila es un campo de `ColorScheme` o de un `CompositionLocal` propio para los roles que Material 3 no trae.",
+  "material3": {
+    "primary": "tinta",
+    "onPrimary": "papel",
+    "surface": "papel",
+    "onSurface": "tinta",
+    "onSurfaceVariant": "lapiz",
+    "surfaceContainer": "papel-hundido",
+    "outline": "trazo",
+    "outlineVariant": "renglon",
+    "error": "bermellon",
+    "onError": "papel"
+  },
+  "propios": {
+    "ingreso": "verde-libro",
+    "gasto": "tinta",
+    "alertaTope": "ocre",
+    "alertaTopeContenedor": "papel-ocre",
+    "onAlertaTopeContenedor": "tinta",
+    "foco": "tinta"
+  },
+  "tipografia": {
+    "familias": {
+      "newsreader": {
+        "nombre": "Newsreader",
+        "pila": "'Newsreader', Georgia, serif",
+        "autoria": "Production Type",
+        "archivos": [
+          {
+            "ruta": "newsreader/newsreader-latin-standard-normal.woff2",
+            "estilo": "normal",
+            "peso": "200 800"
+          },
+          {
+            "ruta": "newsreader/newsreader-latin-standard-italic.woff2",
+            "estilo": "italic",
+            "peso": "200 800"
+          }
+        ],
+        "ejes": "variable: opsz 6 a 72, wght 200 a 800; cifras tabulares (tnum)",
+        "licencia": "SIL Open Font License 1.1",
+        "licenciaArchivo": "fuentes/newsreader/OFL.txt",
+        "porque": "Serif de periódico con eje de tamaño óptico: a 13 sp se abre y gana legibilidad, a 48 sp se afina como titular. Tiene cifras tabulares, así que los montos quedan en columna como en un libro de cuentas. Una sola familia para toda la interfaz, como un libro."
+      }
+    },
+    "roles": {
+      "saldo": {
+        "familia": "newsreader",
+        "peso": 500,
+        "tamano": 3,
+        "tope": "13.5vw",
+        "interlinea": 1,
+        "espaciado": "-0.015em",
+        "rasgos": "\"tnum\" 1, \"lnum\" 1",
+        "uso": "Cifra del saldo en Inicio",
+        "porque": "El número más grande de la app; tabular para que no baile cuando cambia."
+      },
+      "titular": {
+        "familia": "newsreader",
+        "peso": 600,
+        "tamano": 1.75,
+        "interlinea": 1.1,
+        "espaciado": "-0.01em",
+        "uso": "Mes y título de pantalla",
+        "porque": "Peso 600 con tamaño óptico grande: titular de diario, no de dashboard."
+      },
+      "cifra-grande": {
+        "familia": "newsreader",
+        "peso": 500,
+        "tamano": 2.5,
+        "tope": "12vw",
+        "interlinea": 1.05,
+        "rasgos": "\"tnum\" 1, \"lnum\" 1",
+        "uso": "Monto que se escribe en Registro",
+        "porque": "Grande para leerlo de un vistazo mientras se teclea."
+      },
+      "cifra": {
+        "familia": "newsreader",
+        "peso": 500,
+        "tamano": 1,
+        "interlinea": 1.3,
+        "rasgos": "\"tnum\" 1, \"lnum\" 1",
+        "uso": "Montos de listas y del balance",
+        "porque": "Tabulares y alineadas a la derecha: las unidades de mil caen una debajo de otra."
+      },
+      "cuerpo": {
+        "familia": "newsreader",
+        "peso": 400,
+        "tamano": 1,
+        "interlinea": 1.4,
+        "uso": "Descripciones y textos",
+        "porque": "16 sp con tamaño óptico de texto: abierto y legible en pantalla pequeña."
+      },
+      "etiqueta": {
+        "familia": "newsreader",
+        "estilo": "italic",
+        "peso": 400,
+        "tamano": 1,
+        "interlinea": 1.3,
+        "uso": "Etiquetas como ingresos, gastos, saldo",
+        "porque": "La itálica hace de etiqueta sin bajar el tamaño: se distingue de la cifra por el estilo, no por ser diminuta."
+      },
+      "nota": {
+        "familia": "newsreader",
+        "peso": 400,
+        "tamano": 0.8125,
+        "interlinea": 1.35,
+        "rasgos": "\"tnum\" 1, \"lnum\" 1",
+        "uso": "Días del margen, notas y textos de apoyo",
+        "porque": "El tamaño mínimo de la app; con eje óptico pequeño sigue siendo legible."
+      },
+      "tecla": {
+        "familia": "newsreader",
+        "peso": 500,
+        "tamano": 1.4375,
+        "interlinea": 1,
+        "rasgos": "\"tnum\" 1, \"lnum\" 1",
+        "uso": "Dígitos del teclado propio",
+        "porque": "Los dígitos del teclado son los mismos del monto: se ve que lo que tocas es lo que se escribe."
+      },
+      "boton": {
+        "familia": "newsreader",
+        "peso": 600,
+        "tamano": 1,
+        "interlinea": 1.2,
+        "uso": "Botones y opciones",
+        "porque": "Peso 600 para que la acción se lea como acción sin pasar a mayúsculas."
+      },
+      "navegacion": {
+        "familia": "newsreader",
+        "peso": 500,
+        "tamano": 0.8125,
+        "interlinea": 1.2,
+        "uso": "Etiquetas de la barra inferior",
+        "porque": "Pequeña pero siempre visible: los iconos solos no bastan para navegar."
+      }
+    },
+    "escala": {
+      "pasos": [
+        13,
+        16,
+        19,
+        23,
+        28,
+        33,
+        40,
+        48
+      ],
+      "porque": "Escala modular de razón 1,2 (tercera menor) a partir de 16: saltos suaves, de libro, donde ningún tamaño grita. La jerarquía la hace la itálica y el peso tanto como el tamaño."
+    }
+  },
+  "forma": {
+    "radio-hoja": {
+      "valor": "2px",
+      "porque": "Bloques y avisos: esquina de papel cortado, casi recta."
+    },
+    "radio-tecla": {
+      "valor": "6px",
+      "porque": "Teclas y botones: un poco redondeados para que se lean tocables, como una sumadora."
+    },
+    "radio-sello": {
+      "valor": "999px",
+      "porque": "Opciones que se eligen (categorías, gasto o ingreso): redondas como un sello de caucho. Lo que se elige es redondo, lo que se lee es recto."
+    },
+    "borde-renglon": {
+      "valor": "1px",
+      "porque": "Separadores: el grosor de una línea de cuaderno."
+    },
+    "borde-control": {
+      "valor": "1.5px",
+      "porque": "Opciones sin elegir: visibles en trazo, sin ruido."
+    },
+    "borde-elegido": {
+      "valor": "2px",
+      "porque": "Opción elegida: el trazo se engruesa y se llena, como cuando uno repasa con el lapicero."
+    },
+    "foco-anillo": {
+      "valor": "2px",
+      "porque": "Anillo de foco de tinta, separado 2 dp del control para que se vea incluso sobre el botón de tinta."
+    }
+  },
+  "luz": {
+    "decision": "Ninguna sombra. La luz es la del papel: mate y pareja. Lo que separa son los renglones y el tono del papel hundido; lo que se toca se reconoce por su borde o por su relleno de tinta. En Compose: `tonalElevation` y `shadowElevation` en 0.",
+    "sombras": {}
+  },
+  "textura": {
+    "decision": "Fibras de papel: un mosaico SVG de trazos cortos en `papel-fibra` sobre `papel`, más la línea de margen. No se anima. El contraste del texto se calcula también contra el color de la fibra (peor caso), así que la textura no puede bajar un texto de AA.",
+    "colores": [
+      "papel-fibra"
+    ],
+    "plantilla": "<svg xmlns='http://www.w3.org/2000/svg' width='96' height='96'><g fill='none' stroke='{papel-fibra}' stroke-width='0.9' stroke-linecap='round'><path d='M6 10l7 1'/><path d='M40 4l5 3'/><path d='M70 18l8-1'/><path d='M22 30l6 2'/><path d='M58 40l7-2'/><path d='M84 52l5 4'/><path d='M10 60l8 1'/><path d='M36 70l5-3'/><path d='M66 82l7 2'/><path d='M16 88l5 2'/><path d='M88 90l4-3'/><path d='M48 56l3 4'/></g></svg>"
+  },
+  "espaciado": {
+    "pasos": [
+      4,
+      8,
+      12,
+      16,
+      24,
+      32,
+      48
+    ],
+    "porque": "Base de 4 dp. Densidad media: filas de 52 dp, aire de cuaderno sin desperdiciar pantalla.",
+    "nombrados": {
+      "margen-columna": {
+        "valor": "40px",
+        "porque": "Ancho de la columna de margen (días del movimiento y número de paso). La línea roja va en su borde derecho."
+      },
+      "margen-izq": {
+        "valor": "52px",
+        "porque": "Donde empieza el cuerpo: columna de margen más 12 dp de aire."
+      },
+      "margen-der": {
+        "valor": "16px",
+        "porque": "Margen derecho estándar de teléfono; las cifras se alinean contra él."
+      },
+      "fila": {
+        "valor": "52px",
+        "porque": "Alto mínimo de un movimiento: deja el objetivo táctil por encima de 48 dp."
+      }
+    }
+  },
+  "movimiento": {
+    "decision": "Movimiento de papel: la pantalla de registro entra como una hoja que se posa, y el pulsado es un cambio de tinta inmediato. Con reducción de movimiento no hay desplazamientos: la hoja aparece con un fundido corto y el pulsado sigue siendo cambio de color.",
+    "duraciones": {
+      "pulsar": {
+        "valor": "90ms",
+        "reducido": "90ms",
+        "porque": "La tinta marca al instante: es cambio de color, no movimiento, así que no se reduce."
+      },
+      "cambiar": {
+        "valor": "200ms",
+        "reducido": "0ms",
+        "porque": "Cambio de opción (gasto o ingreso, categoría): lo justo para seguirlo con el ojo."
+      },
+      "entrar": {
+        "valor": "280ms",
+        "reducido": "120ms",
+        "porque": "La hoja de registro se posa. Con reducción solo hay fundido."
+      },
+      "salir": {
+        "valor": "200ms",
+        "reducido": "0ms",
+        "porque": "Salir es más rápido que entrar: lo que se va no pide atención."
+      },
+      "cursor": {
+        "valor": "1100ms",
+        "reducido": "0ms",
+        "porque": "Parpadeo del cursor del monto; con reducción queda fijo."
+      }
+    },
+    "curvas": {
+      "hoja": {
+        "valor": "cubic-bezier(0.25, 0.8, 0.25, 1)",
+        "porque": "Arranca decidida y se posa suave, como una hoja que cae sobre la mesa."
+      },
+      "trazo": {
+        "valor": "cubic-bezier(0.45, 0, 0.25, 1)",
+        "porque": "Cambios pequeños con inicio y final suaves, sin rebote."
+      },
+      "salida": {
+        "valor": "cubic-bezier(0.5, 0, 0.75, 0)",
+        "porque": "Acelera al irse: lo que sale no se queda frenando en pantalla."
+      }
+    }
+  }
+}

@@ -1,0 +1,709 @@
+{
+  "chromium": "156.0.8078.4",
+  "deviceScaleFactor": 2,
+  "filas": [
+    {
+      "direccion": "libreta",
+      "pantalla": "inicio",
+      "ancho": 360,
+      "texto": "100 %",
+      "anchoVista": 360,
+      "anchoDocumento": 360,
+      "desbordeHorizontal": false,
+      "fueraDeVista": [],
+      "recortes": [],
+      "tactiles": [],
+      "interactivos": 7,
+      "fuentes": [
+        {
+          "familia": "Newsreader",
+          "caras": 2,
+          "cargadas": 2
+        }
+      ],
+      "sinDesplazar": []
+    },
+    {
+      "direccion": "libreta",
+      "pantalla": "registro",
+      "ancho": 360,
+      "texto": "100 %",
+      "anchoVista": 360,
+      "anchoDocumento": 360,
+      "desbordeHorizontal": false,
+      "fueraDeVista": [],
+      "recortes": [],
+      "tactiles": [],
+      "interactivos": 22,
+      "fuentes": [
+        {
+          "familia": "Newsreader",
+          "caras": 2,
+          "cargadas": 2
+        }
+      ],
+      "sinDesplazar": []
+    },
+    {
+      "direccion": "libreta",
+      "pantalla": "inicio",
+      "ancho": 360,
+      "texto": "130 %",
+      "anchoVista": 360,
+      "anchoDocumento": 360,
+      "desbordeHorizontal": false,
+      "fueraDeVista": [],
+      "recortes": [],
+      "tactiles": [],
+      "interactivos": 7,
+      "fuentes": [
+        {
+          "familia": "Newsreader",
+          "caras": 2,
+          "cargadas": 2
+        }
+      ],
+      "sinDesplazar": []
+    },
+    {
+      "direccion": "libreta",
+      "pantalla": "registro",
+      "ancho": 360,
+      "texto": "130 %",
+      "anchoVista": 360,
+      "anchoDocumento": 360,
+      "desbordeHorizontal": false,
+      "fueraDeVista": [],
+      "recortes": [],
+      "tactiles": [],
+      "interactivos": 22,
+      "fuentes": [
+        {
+          "familia": "Newsreader",
+          "caras": 2,
+          "cargadas": 2
+        }
+      ],
+      "sinDesplazar": [
+        "button.guardar.t-boton \"Guardar gasto\""
+      ]
+    },
+    {
+      "direccion": "libreta",
+      "pantalla": "inicio",
+      "ancho": 412,
+      "texto": "100 %",
+      "anchoVista": 412,
+      "anchoDocumento": 412,
+      "desbordeHorizontal": false,
+      "fueraDeVista": [],
+      "recortes": [],
+      "tactiles": [],
+      "interactivos": 7,
+      "fuentes": [
+        {
+          "familia": "Newsreader",
+          "caras": 2,
+          "cargadas": 2
+        }
+      ],
+      "sinDesplazar": []
+    },
+    {
+      "direccion": "libreta",
+      "pantalla": "registro",
+      "ancho": 412,
+      "texto": "100 %",
+      "anchoVista": 412,
+      "anchoDocumento": 412,
+      "desbordeHorizontal": false,
+      "fueraDeVista": [],
+      "recortes": [],
+      "tactiles": [],
+      "interactivos": 22,
+      "fuentes": [
+        {
+          "familia": "Newsreader",
+          "caras": 2,
+          "cargadas": 2
+        }
+      ],
+      "sinDesplazar": []
+    },
+    {
+      "direccion": "libreta",
+      "pantalla": "inicio",
+      "ancho": 412,
+      "texto": "130 %",
+      "anchoVista": 412,
+      "anchoDocumento": 412,
+      "desbordeHorizontal": false,
+      "fueraDeVista": [],
+      "recortes": [],
+      "tactiles": [],
+      "interactivos": 7,
+      "fuentes": [
+        {
+          "familia": "Newsreader",
+          "caras": 2,
+          "cargadas": 2
+        }
+      ],
+      "sinDesplazar": []
+    },
+    {
+      "direccion": "libreta",
+      "pantalla": "registro",
+      "ancho": 412,
+      "texto": "130 %",
+      "anchoVista": 412,
+      "anchoDocumento": 412,
+      "desbordeHorizontal": false,
+      "fueraDeVista": [],
+      "recortes": [],
+      "tactiles": [],
+      "interactivos": 22,
+      "fuentes": [
+        {
+          "familia": "Newsreader",
+          "caras": 2,
+          "cargadas": 2
+        }
+      ],
+      "sinDesplazar": [
+        "button.guardar.t-boton \"Guardar gasto\""
+      ]
+    },
+    {
+      "direccion": "sereno",
+      "pantalla": "inicio",
+      "ancho": 360,
+      "texto": "100 %",
+      "anchoVista": 360,
+      "anchoDocumento": 360,
+      "desbordeHorizontal": false,
+      "fueraDeVista": [],
+      "recortes": [],
+      "tactiles": [],
+      "interactivos": 7,
+      "fuentes": [
+        {
+          "familia": "Manrope",
+          "caras": 1,
+          "cargadas": 1
+        },
+        {
+          "familia": "Instrument Serif",
+          "caras": 1,
+          "cargadas": 1
+        }
+      ],
+      "sinDesplazar": []
+    },
+    {
+      "direccion": "sereno",
+      "pantalla": "registro",
+      "ancho": 360,
+      "texto": "100 %",
+      "anchoVista": 360,
+      "anchoDocumento": 360,
+      "desbordeHorizontal": false,
+      "fueraDeVista": [],
+      "recortes": [],
+      "tactiles": [],
+      "interactivos": 22,
+      "fuentes": [
+        {
+          "familia": "Manrope",
+          "caras": 1,
+          "cargadas": 1
+        }
+      ],
+      "sinDesplazar": []
+    },
+    {
+      "direccion": "sereno",
+      "pantalla": "inicio",
+      "ancho": 360,
+      "texto": "130 %",
+      "anchoVista": 360,
+      "anchoDocumento": 360,
+      "desbordeHorizontal": false,
+      "fueraDeVista": [],
+      "recortes": [],
+      "tactiles": [],
+      "interactivos": 7,
+      "fuentes": [
+        {
+          "familia": "Manrope",
+          "caras": 1,
+          "cargadas": 1
+        },
+        {
+          "familia": "Instrument Serif",
+          "caras": 1,
+          "cargadas": 1
+        }
+      ],
+      "sinDesplazar": []
+    },
+    {
+      "direccion": "sereno",
+      "pantalla": "registro",
+      "ancho": 360,
+      "texto": "130 %",
+      "anchoVista": 360,
+      "anchoDocumento": 360,
+      "desbordeHorizontal": false,
+      "fueraDeVista": [],
+      "recortes": [],
+      "tactiles": [],
+      "interactivos": 22,
+      "fuentes": [
+        {
+          "familia": "Manrope",
+          "caras": 1,
+          "cargadas": 1
+        }
+      ],
+      "sinDesplazar": [
+        "button.guardar.t-boton \"3Guardar gasto\""
+      ]
+    },
+    {
+      "direccion": "sereno",
+      "pantalla": "inicio",
+      "ancho": 412,
+      "texto": "100 %",
+      "anchoVista": 412,
+      "anchoDocumento": 412,
+      "desbordeHorizontal": false,
+      "fueraDeVista": [],
+      "recortes": [],
+      "tactiles": [],
+      "interactivos": 7,
+      "fuentes": [
+        {
+          "familia": "Manrope",
+          "caras": 1,
+          "cargadas": 1
+        },
+        {
+          "familia": "Instrument Serif",
+          "caras": 1,
+          "cargadas": 1
+        }
+      ],
+      "sinDesplazar": []
+    },
+    {
+      "direccion": "sereno",
+      "pantalla": "registro",
+      "ancho": 412,
+      "texto": "100 %",
+      "anchoVista": 412,
+      "anchoDocumento": 412,
+      "desbordeHorizontal": false,
+      "fueraDeVista": [],
+      "recortes": [],
+      "tactiles": [],
+      "interactivos": 22,
+      "fuentes": [
+        {
+          "familia": "Manrope",
+          "caras": 1,
+          "cargadas": 1
+        }
+      ],
+      "sinDesplazar": []
+    },
+    {
+      "direccion": "sereno",
+      "pantalla": "inicio",
+      "ancho": 412,
+      "texto": "130 %",
+      "anchoVista": 412,
+      "anchoDocumento": 412,
+      "desbordeHorizontal": false,
+      "fueraDeVista": [],
+      "recortes": [],
+      "tactiles": [],
+      "interactivos": 7,
+      "fuentes": [
+        {
+          "familia": "Manrope",
+          "caras": 1,
+          "cargadas": 1
+        },
+        {
+          "familia": "Instrument Serif",
+          "caras": 1,
+          "cargadas": 1
+        }
+      ],
+      "sinDesplazar": []
+    },
+    {
+      "direccion": "sereno",
+      "pantalla": "registro",
+      "ancho": 412,
+      "texto": "130 %",
+      "anchoVista": 412,
+      "anchoDocumento": 412,
+      "desbordeHorizontal": false,
+      "fueraDeVista": [],
+      "recortes": [],
+      "tactiles": [],
+      "interactivos": 22,
+      "fuentes": [
+        {
+          "familia": "Manrope",
+          "caras": 1,
+          "cargadas": 1
+        }
+      ],
+      "sinDesplazar": []
+    },
+    {
+      "direccion": "cartel",
+      "pantalla": "inicio",
+      "ancho": 360,
+      "texto": "100 %",
+      "anchoVista": 360,
+      "anchoDocumento": 360,
+      "desbordeHorizontal": false,
+      "fueraDeVista": [],
+      "recortes": [],
+      "tactiles": [],
+      "interactivos": 7,
+      "fuentes": [
+        {
+          "familia": "Archivo",
+          "caras": 1,
+          "cargadas": 1
+        },
+        {
+          "familia": "JetBrains Mono",
+          "caras": 1,
+          "cargadas": 1
+        }
+      ],
+      "sinDesplazar": []
+    },
+    {
+      "direccion": "cartel",
+      "pantalla": "registro",
+      "ancho": 360,
+      "texto": "100 %",
+      "anchoVista": 360,
+      "anchoDocumento": 360,
+      "desbordeHorizontal": false,
+      "fueraDeVista": [],
+      "recortes": [],
+      "tactiles": [],
+      "interactivos": 22,
+      "fuentes": [
+        {
+          "familia": "Archivo",
+          "caras": 1,
+          "cargadas": 1
+        }
+      ],
+      "sinDesplazar": []
+    },
+    {
+      "direccion": "cartel",
+      "pantalla": "inicio",
+      "ancho": 360,
+      "texto": "130 %",
+      "anchoVista": 360,
+      "anchoDocumento": 360,
+      "desbordeHorizontal": false,
+      "fueraDeVista": [],
+      "recortes": [],
+      "tactiles": [],
+      "interactivos": 7,
+      "fuentes": [
+        {
+          "familia": "Archivo",
+          "caras": 1,
+          "cargadas": 1
+        },
+        {
+          "familia": "JetBrains Mono",
+          "caras": 1,
+          "cargadas": 1
+        }
+      ],
+      "sinDesplazar": []
+    },
+    {
+      "direccion": "cartel",
+      "pantalla": "registro",
+      "ancho": 360,
+      "texto": "130 %",
+      "anchoVista": 360,
+      "anchoDocumento": 360,
+      "desbordeHorizontal": false,
+      "fueraDeVista": [],
+      "recortes": [],
+      "tactiles": [],
+      "interactivos": 22,
+      "fuentes": [
+        {
+          "familia": "Archivo",
+          "caras": 1,
+          "cargadas": 1
+        }
+      ],
+      "sinDesplazar": [
+        "button.guardar.t-boton \"3Guardar gasto\""
+      ]
+    },
+    {
+      "direccion": "cartel",
+      "pantalla": "inicio",
+      "ancho": 412,
+      "texto": "100 %",
+      "anchoVista": 412,
+      "anchoDocumento": 412,
+      "desbordeHorizontal": false,
+      "fueraDeVista": [],
+      "recortes": [],
+      "tactiles": [],
+      "interactivos": 7,
+      "fuentes": [
+        {
+          "familia": "Archivo",
+          "caras": 1,
+          "cargadas": 1
+        },
+        {
+          "familia": "JetBrains Mono",
+          "caras": 1,
+          "cargadas": 1
+        }
+      ],
+      "sinDesplazar": []
+    },
+    {
+      "direccion": "cartel",
+      "pantalla": "registro",
+      "ancho": 412,
+      "texto": "100 %",
+      "anchoVista": 412,
+      "anchoDocumento": 412,
+      "desbordeHorizontal": false,
+      "fueraDeVista": [],
+      "recortes": [],
+      "tactiles": [],
+      "interactivos": 22,
+      "fuentes": [
+        {
+          "familia": "Archivo",
+          "caras": 1,
+          "cargadas": 1
+        }
+      ],
+      "sinDesplazar": []
+    },
+    {
+      "direccion": "cartel",
+      "pantalla": "inicio",
+      "ancho": 412,
+      "texto": "130 %",
+      "anchoVista": 412,
+      "anchoDocumento": 412,
+      "desbordeHorizontal": false,
+      "fueraDeVista": [],
+      "recortes": [],
+      "tactiles": [],
+      "interactivos": 7,
+      "fuentes": [
+        {
+          "familia": "Archivo",
+          "caras": 1,
+          "cargadas": 1
+        },
+        {
+          "familia": "JetBrains Mono",
+          "caras": 1,
+          "cargadas": 1
+        }
+      ],
+      "sinDesplazar": []
+    },
+    {
+      "direccion": "cartel",
+      "pantalla": "registro",
+      "ancho": 412,
+      "texto": "130 %",
+      "anchoVista": 412,
+      "anchoDocumento": 412,
+      "desbordeHorizontal": false,
+      "fueraDeVista": [],
+      "recortes": [],
+      "tactiles": [],
+      "interactivos": 22,
+      "fuentes": [
+        {
+          "familia": "Archivo",
+          "caras": 1,
+          "cargadas": 1
+        }
+      ],
+      "sinDesplazar": []
+    }
+  ],
+  "movimiento": [
+    {
+      "direccion": "libreta",
+      "modo": "no-preference",
+      "iguales": true,
+      "cursor": "parpadeo",
+      "leido": {
+        "pulsar": "90ms",
+        "cambiar": "200ms",
+        "entrar": "280ms",
+        "salir": "200ms",
+        "cursor": "1100ms"
+      },
+      "esperado": {
+        "pulsar": "90ms",
+        "cambiar": "200ms",
+        "entrar": "280ms",
+        "salir": "200ms",
+        "cursor": "1100ms"
+      }
+    },
+    {
+      "direccion": "libreta",
+      "modo": "reduce",
+      "iguales": true,
+      "cursor": "none",
+      "leido": {
+        "pulsar": "90ms",
+        "cambiar": "0ms",
+        "entrar": "120ms",
+        "salir": "0ms",
+        "cursor": "0ms"
+      },
+      "esperado": {
+        "pulsar": "90ms",
+        "cambiar": "0ms",
+        "entrar": "120ms",
+        "salir": "0ms",
+        "cursor": "0ms"
+      }
+    },
+    {
+      "direccion": "sereno",
+      "modo": "no-preference",
+      "iguales": true,
+      "cursor": "parpadeo",
+      "leido": {
+        "pulsar": "140ms",
+        "posar": "320ms",
+        "respirar": "420ms",
+        "cifra": "480ms",
+        "cursor": "1200ms"
+      },
+      "esperado": {
+        "pulsar": "140ms",
+        "posar": "320ms",
+        "respirar": "420ms",
+        "cifra": "480ms",
+        "cursor": "1200ms"
+      }
+    },
+    {
+      "direccion": "sereno",
+      "modo": "reduce",
+      "iguales": true,
+      "cursor": "none",
+      "leido": {
+        "pulsar": "0ms",
+        "posar": "0ms",
+        "respirar": "150ms",
+        "cifra": "0ms",
+        "cursor": "0ms"
+      },
+      "esperado": {
+        "pulsar": "0ms",
+        "posar": "0ms",
+        "respirar": "150ms",
+        "cifra": "0ms",
+        "cursor": "0ms"
+      }
+    },
+    {
+      "direccion": "cartel",
+      "modo": "no-preference",
+      "iguales": true,
+      "cursor": "parpadeo",
+      "leido": {
+        "golpe": "80ms",
+        "corte": "160ms",
+        "entrada": "220ms",
+        "cursor": "1000ms"
+      },
+      "esperado": {
+        "golpe": "80ms",
+        "corte": "160ms",
+        "entrada": "220ms",
+        "cursor": "1000ms"
+      }
+    },
+    {
+      "direccion": "cartel",
+      "modo": "reduce",
+      "iguales": true,
+      "cursor": "none",
+      "leido": {
+        "golpe": "0ms",
+        "corte": "0ms",
+        "entrada": "0ms",
+        "cursor": "0ms"
+      },
+      "esperado": {
+        "golpe": "0ms",
+        "corte": "0ms",
+        "entrada": "0ms",
+        "cursor": "0ms"
+      }
+    }
+  ],
+  "capturas": [
+    "capturas/libreta/inicio-360x800-claro.png",
+    "capturas/libreta/registro-360x800-claro.png",
+    "capturas/libreta/inicio-360x800-oscuro.png",
+    "capturas/libreta/registro-360x800-oscuro.png",
+    "capturas/libreta/inicio-360-texto-130-claro.png",
+    "capturas/libreta/inicio-412x915-claro.png",
+    "capturas/libreta/registro-412x915-claro.png",
+    "capturas/libreta/inicio-412x915-oscuro.png",
+    "capturas/libreta/registro-412x915-oscuro.png",
+    "capturas/sereno/inicio-360x800-claro.png",
+    "capturas/sereno/registro-360x800-claro.png",
+    "capturas/sereno/inicio-360x800-oscuro.png",
+    "capturas/sereno/registro-360x800-oscuro.png",
+    "capturas/sereno/inicio-360-texto-130-claro.png",
+    "capturas/sereno/inicio-412x915-claro.png",
+    "capturas/sereno/registro-412x915-claro.png",
+    "capturas/sereno/inicio-412x915-oscuro.png",
+    "capturas/sereno/registro-412x915-oscuro.png",
+    "capturas/cartel/inicio-360x800-claro.png",
+    "capturas/cartel/registro-360x800-claro.png",
+    "capturas/cartel/inicio-360x800-oscuro.png",
+    "capturas/cartel/registro-360x800-oscuro.png",
+    "capturas/cartel/inicio-360-texto-130-claro.png",
+    "capturas/cartel/inicio-412x915-claro.png",
+    "capturas/cartel/registro-412x915-claro.png",
+    "capturas/cartel/inicio-412x915-oscuro.png",
+    "capturas/cartel/registro-412x915-oscuro.png",
+    "capturas/libreta/lamina.png",
+    "capturas/sereno/lamina.png",
+    "capturas/cartel/lamina.png",
+    "capturas/lamina-general.png"
+  ]
+}
