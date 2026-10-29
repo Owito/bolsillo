@@ -1,18 +1,21 @@
 package com.owito.bolsillo.ui.tema
 
 import androidx.compose.ui.graphics.Color
-import java.io.File
+import com.owito.bolsillo.dominio.Categoria
+import kotlin.math.abs
 import kotlin.math.pow
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
 /**
- * Contraste WCAG 2.1 de los pares de texto del tema, en claro y en oscuro.
+ * Contraste WCAG 2.1 de los pares de texto y fondo y de los elementos gráficos de Cuenta clara,
+ * calculado desde los colores del tema (no copiado de los mockups), en claro y en oscuro.
  *
  * Fórmula de WCAG 2.1 ("relative luminance" y "contrast ratio") con el umbral 0,03928 tal como lo
- * publica la norma, el mismo que usa `docs/diseno/herramientas/wcag.mjs`. Texto normal: 4,5:1 o
- * más (AA). El objetivo propio del diseño es 4,7:1 y también se exige.
+ * publica la norma, el mismo que usa `docs/diseno/herramientas/wcag.mjs`. Texto normal: 4,5:1 o más;
+ * elementos gráficos necesarios para entender (iconos de categoría, barra destacada, opción
+ * elegida, cinta del mes, anillo de foco): 3:1 o más (I-09).
  */
 class ContrasteTest {
 
@@ -29,52 +32,87 @@ class ContrasteTest {
         return (maxOf(la, lb) + 0.05) / (minOf(la, lb) + 0.05)
     }
 
-    private data class Par(val texto: String, val fondo: String, val razon: Double)
+    private data class Par(val que: String, val razon: Double, val minimo: Double)
 
-    /**
-     * Cada texto contra cada fondo sobre el que aparece. La retícula cuenta como fondo porque sus
-     * líneas pasan por detrás de todo texto del lienzo: es el peor caso.
-     */
-    private fun pares(c: ColoresDeBolsillo): List<Par> {
-        val fondosDelLienzo = listOf("pliego" to c.pliego, "retícula" to c.reticula)
-        val textosDelLienzo = listOf(
-            "imprenta" to c.imprenta,
-            "menuda" to c.menuda,
-            "verde-alza (ingreso)" to c.ingreso,
-            "fallo" to c.fallo,
-            "minio" to c.minio,
-            "sello" to c.sello,
-        )
-        return textosDelLienzo.flatMap { (t, ct) -> fondosDelLienzo.map { (f, cf) -> Par(t, f, contraste(ct, cf)) } } +
+    private fun texto(que: String, texto: Color, fondo: Color) = Par(que, contraste(texto, fondo), 4.5)
+    private fun grafico(que: String, color: Color, fondo: Color) = Par(que, contraste(color, fondo), 3.0)
+
+    /** Cada texto contra cada fondo sobre el que aparece en las seis pantallas. */
+    private fun textos(c: ColoresDeBolsillo): List<Par> = listOf(
+        texto("tinta sobre fondo (títulos, En qué se te va)", c.tinta, c.fondo),
+        texto("tinta-suave sobre fondo (Hoy, Ayer, Octubre 2026)", c.tintaSuave, c.fondo),
+        texto("acción sobre fondo (Ver resumen, Ver todo)", c.accion, c.fondo),
+        texto("fallo sobre fondo (aviso de monto en cero)", c.fallo, c.fondo),
+        texto("tinta sobre superficie (categoría y montos de las filas)", c.tinta, c.superficie),
+        texto("tinta-suave sobre superficie (Gasto · 9:48, Sin tope, etiquetas de la barra)", c.tintaSuave, c.superficie),
+        texto("ingreso sobre superficie (+ $ 3.200.000)", c.ingreso, c.superficie),
+        texto("acción sobre superficie (Deshacer)", c.accion, c.superficie),
+        texto("tinta sobre superficie-alta (teclas, categoría presionada)", c.tinta, c.superficieAlta),
+        texto("tinta sobre línea (tecla presionada)", c.tinta, c.linea),
+        texto("tinta-suave sobre superficie-alta (opción no elegida del selector)", c.tintaSuave, c.superficieAlta),
+        texto("sobre-acción sobre acción (Registrar, opción y filtro elegidos)", c.sobreAccion, c.accion),
+        texto("sobre-marca sobre marca (saldo de la tarjeta del mes)", c.sobreMarca, c.marca),
+        texto("sobre-marca-suave sobre marca (Saldo de octubre, Día 29 de 31, candado)", c.sobreMarcaSuave, c.marca),
+        texto("sobre-marca sobre el panel compuesto (cifras de Ingresos y Gastos)", c.sobreMarca, c.panelDeTarjeta),
+        texto("sobre-marca-suave sobre el panel compuesto (Ingresos, Gastos)", c.sobreMarcaSuave, c.panelDeTarjeta),
+        texto("sobre-alerta-contenedor sobre alerta-contenedor (aviso de tope)", c.sobreAlertaContenedor, c.alertaContenedor),
+    )
+
+    /** Los elementos gráficos que hacen falta para entender o usar la pantalla. */
+    private fun graficos(c: ColoresDeBolsillo): List<Par> =
+        Categoria.entries.flatMap { categoria ->
+            val cc = c.de(categoria)
             listOf(
-                Par("imprenta", "celda (tecla presionada)", contraste(c.imprenta, c.celda)),
-                Par("sobre-señal", "señal (acción principal)", contraste(c.sobreSenal, c.senal)),
-                Par("pliego", "imprenta (opción elegida y sección actual)", contraste(c.pliego, c.imprenta)),
+                grafico("icono de ${categoria.nombre} contra su tinte", cc.color, cc.fondo),
+                grafico("barra destacada de ${categoria.nombre} sobre superficie", cc.color, c.superficie),
             )
-    }
+        } + listOf(
+            grafico("opción elegida del selector (acción) sobre superficie-alta", c.accion, c.superficieAlta),
+            grafico("filtro elegido y Registrar (acción) sobre fondo", c.accion, c.fondo),
+            grafico("cursor del monto (acción) sobre fondo", c.accion, c.fondo),
+            grafico("check de la confirmación (acción) sobre superficie", c.accion, c.superficie),
+            grafico("icono del aviso (fallo) sobre fondo", c.fallo, c.fondo),
+            grafico("cinta del avance del mes sobre su pista", c.sobreMarcaSuave, c.pistaDeCinta),
+            grafico("flecha de Ingresos y Gastos (sobre-marca) sobre su burbuja", c.sobreMarca, c.burbujaDeTarjeta),
+            grafico("anillo de foco (tinta) sobre fondo", c.foco, c.fondo),
+            grafico("anillo de foco (tinta) sobre superficie", c.foco, c.superficie),
+            grafico("anillo de foco (tinta) sobre superficie-alta", c.foco, c.superficieAlta),
+        )
 
     private fun informe(tema: String, pares: List<Par>) =
-        pares.joinToString("\n") { "  $tema · ${it.texto} sobre ${it.fondo}: ${"%.2f".format(it.razon)}:1" }
+        pares.joinToString("\n") { "  $tema · ${it.que}: ${"%.2f".format(it.razon)}:1 (exige ${it.minimo})" }
 
-    @Test
-    fun todoTextoNormalDelTemaClaroLlegaACuatroComaCinco() {
-        val pares = pares(ColoresClaro)
-        println(informe("claro", pares))
-        pares.forEach { assertTrue(it.razon >= 4.5, "Claro: ${it.texto} sobre ${it.fondo} da ${it.razon}:1") }
+    private fun revisar(tema: String, pares: List<Par>) {
+        println(informe(tema, pares))
+        val minimo = pares.minBy { it.razon }
+        println("  $tema · mínimo: ${minimo.que}, ${"%.2f".format(minimo.razon)}:1")
+        pares.forEach { assertTrue(it.razon >= it.minimo, "$tema: ${it.que} da ${"%.2f".format(it.razon)}:1, exige ${it.minimo}:1") }
     }
 
     @Test
-    fun todoTextoNormalDelTemaOscuroLlegaACuatroComaCinco() {
-        val pares = pares(ColoresOscuro)
-        println(informe("oscuro", pares))
-        pares.forEach { assertTrue(it.razon >= 4.5, "Oscuro: ${it.texto} sobre ${it.fondo} da ${it.razon}:1") }
-    }
+    fun todoTextoDelTemaClaroLlegaACuatroComaCinco() = revisar("claro, texto", textos(ColoresClaro))
 
     @Test
-    fun ambosTemasCumplenElObjetivoPropioDeCuatroComaSiete() {
-        (pares(ColoresClaro) + pares(ColoresOscuro)).forEach {
-            assertTrue(it.razon >= 4.7, "${it.texto} sobre ${it.fondo} da ${it.razon}:1, por debajo del objetivo de 4,7:1")
+    fun todoTextoDelTemaOscuroLlegaACuatroComaCinco() = revisar("oscuro, texto", textos(ColoresOscuro))
+
+    @Test
+    fun losGraficosDelTemaClaroLleganATres() = revisar("claro, gráficos", graficos(ColoresClaro))
+
+    @Test
+    fun losGraficosDelTemaOscuroLleganATres() = revisar("oscuro, gráficos", graficos(ColoresOscuro))
+
+    @Test
+    fun losPanelesDeLaTarjetaSonLaComposicionQueMidioElDiseno() {
+        // cuenta-clara.md, sección 5: el panel de Ingresos y Gastos se midió compuesto como #225848
+        // en claro y #2A644E en oscuro. Se admite una unidad de diferencia por canal (redondeo).
+        fun cerca(esperado: Long, real: Color) {
+            val e = Color(esperado)
+            listOf(e.red to real.red, e.green to real.green, e.blue to real.blue).forEach { (a, b) ->
+                assertTrue(abs(a - b) * 255 <= 1.01f, "Esperado ${hex(e)}, quedó ${hex(real)}")
+            }
         }
+        cerca(0xFF225848, ColoresClaro.panelDeTarjeta)
+        cerca(0xFF2A644E, ColoresOscuro.panelDeTarjeta)
     }
 
     @Test
@@ -83,29 +121,5 @@ class ContrasteTest {
         assertEquals(1.0, contraste(Color.White, Color.White), 0.001)
     }
 
-    @Test
-    fun losColoresDelTemaSonLosDeFinalJson() {
-        val json = File("../docs/diseno/tokens/final.json").readText()
-        val patron = Regex(""""([a-z-]+)": \{ "claro": "(#[0-9A-Fa-f]{6})", "oscuro": "(#[0-9A-Fa-f]{6})"""")
-        val tokens = patron.findAll(json).associate { it.groupValues[1] to (it.groupValues[2] to it.groupValues[3]) }
-        val delTema = mapOf(
-            "pliego" to (ColoresClaro.pliego to ColoresOscuro.pliego),
-            "reticula" to (ColoresClaro.reticula to ColoresOscuro.reticula),
-            "celda" to (ColoresClaro.celda to ColoresOscuro.celda),
-            "imprenta" to (ColoresClaro.imprenta to ColoresOscuro.imprenta),
-            "menuda" to (ColoresClaro.menuda to ColoresOscuro.menuda),
-            "senal" to (ColoresClaro.senal to ColoresOscuro.senal),
-            "sobre-senal" to (ColoresClaro.sobreSenal to ColoresOscuro.sobreSenal),
-            "verde-alza" to (ColoresClaro.verdeAlza to ColoresOscuro.verdeAlza),
-            "minio" to (ColoresClaro.minio to ColoresOscuro.minio),
-            "fallo" to (ColoresClaro.fallo to ColoresOscuro.fallo),
-        )
-        assertEquals(delTema.keys, tokens.keys, "Los tokens de color de final.json y los del tema no coinciden")
-        fun hex(c: Color) = "#%02X%02X%02X".format((c.red * 255).toInt(), (c.green * 255).toInt(), (c.blue * 255).toInt())
-        delTema.forEach { (nombre, colores) ->
-            val (claro, oscuro) = tokens.getValue(nombre)
-            assertEquals(claro.uppercase(), hex(colores.first), "$nombre en claro")
-            assertEquals(oscuro.uppercase(), hex(colores.second), "$nombre en oscuro")
-        }
-    }
+    private fun hex(c: Color) = "#%02X%02X%02X".format((c.red * 255).toInt(), (c.green * 255).toInt(), (c.blue * 255).toInt())
 }

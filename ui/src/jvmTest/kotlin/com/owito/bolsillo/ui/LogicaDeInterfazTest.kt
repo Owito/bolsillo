@@ -5,6 +5,7 @@ import com.owito.bolsillo.dominio.Dinero
 import com.owito.bolsillo.dominio.Mes
 import com.owito.bolsillo.dominio.Movimiento
 import com.owito.bolsillo.dominio.TipoDeMovimiento
+import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalDateTime
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -88,10 +89,39 @@ class LogicaDeInterfazTest {
     @Test
     fun lasFechasSeEscribenEnEspanol() {
         assertEquals("Octubre de 2026", Formato.mes(Mes(2026, 10)))
+        assertEquals("Octubre 2026", Formato.mesYAnio(Mes(2026, 10)))
         assertEquals("noviembre de 2026", Formato.mesEnFrase(Mes(2026, 11)))
         val momento = LocalDateTime(2026, 10, 28, 7, 5)
         assertEquals("miércoles", Formato.diaDeLaSemana(momento.date))
         assertEquals("7:05", Formato.hora(momento))
-        assertEquals("28.10.2026 07:05", Formato.sello(momento))
+        assertEquals("28 oct", Formato.diaYMesCorto(momento.date))
+        assertEquals("miércoles 28 de octubre", Formato.fechaLarga(momento.date))
+    }
+
+    @Test
+    fun losDiasSeTitulanComoEnLosMockups() {
+        val hoy = LocalDate(2026, 10, 29)
+        assertEquals("Hoy", Formato.tituloDeDia(hoy, hoy))
+        assertEquals("Ayer", Formato.tituloDeDia(LocalDate(2026, 10, 28), hoy))
+        assertEquals("Martes 27", Formato.tituloDeDia(LocalDate(2026, 10, 27), hoy))
+        assertEquals("Hoy · jueves 29", Formato.tituloDeDia(hoy, hoy, conDia = true))
+        assertEquals("Ayer · miércoles 28", Formato.tituloDeDia(LocalDate(2026, 10, 28), hoy, conDia = true))
+        // Ayer también cruza el cambio de mes.
+        assertEquals("Ayer", Formato.tituloDeDia(LocalDate(2026, 10, 31), LocalDate(2026, 11, 1)))
+    }
+
+    @Test
+    fun losDiasDelMesYLosTotalesSalenBien() {
+        assertEquals(31, Formato.diasDelMes(Mes(2026, 10)))
+        assertEquals(30, Formato.diasDelMes(Mes(2026, 11)))
+        assertEquals(28, Formato.diasDelMes(Mes(2026, 2)))
+        assertEquals(29, Formato.diasDelMes(Mes(2028, 2)))
+        val nbsp = Formato.NBSP
+        assertEquals("45$nbsp%", Formato.porcentajeEntero(450))
+        assertEquals("38$nbsp%", Formato.porcentajeEntero(379))
+        assertEquals("+$nbsp$$nbsp" + "3.150.000", Formato.neto(3_150_000))
+        assertEquals("${Formato.MENOS}$nbsp$$nbsp" + "72.800", Formato.neto(-72_800))
+        assertEquals("$${nbsp}0", Formato.neto(0))
+        assertEquals("menos 120.000 pesos", Formato.pesosHablados(-120_000))
     }
 }

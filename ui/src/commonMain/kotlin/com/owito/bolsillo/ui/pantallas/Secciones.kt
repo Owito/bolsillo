@@ -1,224 +1,213 @@
 package com.owito.bolsillo.ui.pantallas
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.widthIn
-import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.owito.bolsillo.dominio.Mes
 import com.owito.bolsillo.dominio.ResumenDelMes
-import com.owito.bolsillo.dominio.enBogota
 import com.owito.bolsillo.ui.Formato
 import com.owito.bolsillo.ui.Pantalla
 import com.owito.bolsillo.ui.componentes.AccionDelMuelle
-import com.owito.bolsillo.ui.componentes.BarraApilada
-import com.owito.bolsillo.ui.componentes.BotonCuadro
-import com.owito.bolsillo.ui.componentes.BotonDeAccion
-import com.owito.bolsillo.ui.componentes.Cabeza
-import com.owito.bolsillo.ui.componentes.FilaDeMovimiento
-import com.owito.bolsillo.ui.componentes.Flujo
-import com.owito.bolsillo.ui.componentes.Iconos
+import com.owito.bolsillo.ui.componentes.BarraDeCategoria
+import com.owito.bolsillo.ui.componentes.BotonRegistrar
+import com.owito.bolsillo.ui.componentes.CabeceraDeMes
+import com.owito.bolsillo.ui.componentes.CabeceraDePantalla
+import com.owito.bolsillo.ui.componentes.ChipDeCategoria
+import com.owito.bolsillo.ui.componentes.FiltroEnChips
+import com.owito.bolsillo.ui.componentes.FlechaDeMes
+import com.owito.bolsillo.ui.componentes.FranjaDeFlujo
 import com.owito.bolsillo.ui.componentes.MarcoDePantalla
-import com.owito.bolsillo.ui.componentes.TituloDeSeccion
-import com.owito.bolsillo.ui.componentes.fileteInferior
-import com.owito.bolsillo.ui.componentes.fileteSuperior
+import com.owito.bolsillo.ui.componentes.MovimientosPorDia
+import com.owito.bolsillo.ui.componentes.OpcionDeFiltro
+import com.owito.bolsillo.ui.componentes.Tarjeta
+import com.owito.bolsillo.ui.componentes.bordeSuperior
+import com.owito.bolsillo.ui.componentes.conTope
 import com.owito.bolsillo.ui.tema.Bolsillo
 import com.owito.bolsillo.ui.tema.Medidas
+import com.owito.bolsillo.ui.tema.TipografiaDeBolsillo
+import kotlinx.datetime.LocalDate
 
-/** El muelle de las secciones: acción principal y barra de navegación. */
+/** Etiquetas de prueba de las secciones. */
+object MarcasDeSecciones {
+    const val SALDO_DEL_RESUMEN = "saldo-del-resumen"
+}
+
+/** El muelle de las secciones: Registrar anclado a la derecha y la barra de navegación. */
 private fun MuelleDeSeccion(actual: Pantalla, alRegistrar: () -> Unit, alIr: (Pantalla) -> Unit): @Composable ColumnScope.() -> Unit = {
-    AccionDelMuelle { BotonDeAccion("Registrar", Iconos.mas, alRegistrar) }
+    AccionDelMuelle { BotonRegistrar(alRegistrar) }
     BarraDeLaApp(actual, alIr)
 }
 
-/** Historial (HU-004, sin pulir): los movimientos de un mes por día, del más reciente al más antiguo. */
+/** Qué movimientos muestra el Historial. */
+enum class FiltroDeHistorial(val rotulo: String) {
+    TODOS("Todos"),
+    GASTOS("Gastos"),
+    INGRESOS("Ingresos"),
+}
+
+/**
+ * Historial (HU-004, solo lo visual): cuánto entró y salió en el mes, el filtro Todos, Gastos o
+ * Ingresos y los movimientos agrupados por día con el total de cada día. Las flechas del mes ya
+ * existían y se conservan; el selector de mes definitivo es de la orden de HU-004.
+ */
 @Composable
 fun HistorialPantalla(
     resumen: ResumenDelMes,
     mesActual: Mes,
+    hoy: LocalDate,
     alCambiarMes: (Mes) -> Unit,
     alRegistrar: () -> Unit,
     alIr: (Pantalla) -> Unit,
 ) {
+    var filtro by remember { mutableStateOf(FiltroDeHistorial.TODOS) }
     MarcoDePantalla(muelle = MuelleDeSeccion(Pantalla.HISTORIAL, alRegistrar, alIr)) {
         val colores = Bolsillo.colores
-        val tipo = Bolsillo.tipografia
         val mes = resumen.mes
-        Cabeza("Historial", "Del más reciente al más antiguo")
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .fileteInferior(Medidas.bordeEstructura, colores.imprenta)
-                .padding(vertical = Medidas.e2),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(Medidas.e2),
-        ) {
-            BotonCuadro(Iconos.izquierda, "Mes anterior: ${Formato.mesEnFrase(mes.anterior())}", { alCambiarMes(mes.anterior()) })
-            Text(Formato.mes(mes), style = tipo.boton, textAlign = TextAlign.Center, modifier = Modifier.weight(1f).semantics { heading() })
+        Column {
+            CabeceraDePantalla("Historial")
             val hayDespues = mes < mesActual
-            BotonCuadro(
-                Iconos.derecha,
-                if (hayDespues) "Mes siguiente: ${Formato.mesEnFrase(mes.siguiente())}" else "Mes siguiente: ${Formato.mesEnFrase(mes.siguiente())}, todavía no empieza",
-                { alCambiarMes(mes.siguiente()) },
-                activo = hayDespues,
+            CabeceraDeMes(
+                titulo = Formato.mesYAnio(mes),
+                anterior = FlechaDeMes("Mes anterior: ${Formato.mesEnFrase(mes.anterior())}", activa = true) { alCambiarMes(mes.anterior()) },
+                siguiente = FlechaDeMes(
+                    "Mes siguiente: ${Formato.mesEnFrase(mes.siguiente())}" + if (hayDespues) "" else ", todavía no empieza",
+                    activa = hayDespues,
+                ) { alCambiarMes(mes.siguiente()) },
+                destacado = false,
             )
         }
-        Flujo("Ingresos del mes", resumen.balance.ingresos, "Gastos del mes", resumen.balance.gastos, Modifier.padding(top = Medidas.e3, bottom = Medidas.e2))
-        if (resumen.movimientos.isEmpty()) {
-            Text("No hay movimientos en ${Formato.mesEnFrase(mes)}.", style = tipo.cuerpo, color = colores.menuda, modifier = Modifier.padding(top = Medidas.e4))
+        Tarjeta {
+            FranjaDeFlujo(resumen.balance.ingresos, resumen.balance.gastos, PaddingValues(horizontal = Medidas.e4, vertical = Medidas.e3))
         }
-        resumen.movimientos.groupBy { it.instante.enBogota().date }.forEach { (fecha, delDia) ->
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .fileteInferior(Medidas.bordeEstructura, colores.imprenta)
-                    .padding(top = Medidas.e4, bottom = 6.dp + Medidas.bordeEstructura)
-                    .semantics(mergeDescendants = true) { heading() },
-                verticalAlignment = Alignment.Bottom,
-                horizontalArrangement = Arrangement.spacedBy(Medidas.e2),
-            ) {
-                Text("${fecha.day}", style = tipo.indice)
-                Text(Formato.diaDeLaSemana(fecha), style = tipo.etiqueta, color = colores.menuda)
+        FiltroEnChips(FiltroDeHistorial.entries.map { OpcionDeFiltro(it, it.rotulo) }, filtro) { filtro = it }
+        val visibles = when (filtro) {
+            FiltroDeHistorial.TODOS -> resumen.movimientos
+            FiltroDeHistorial.GASTOS -> resumen.movimientos.filter { it.esGasto }
+            FiltroDeHistorial.INGRESOS -> resumen.movimientos.filter { it.esIngreso }
+        }
+        if (visibles.isEmpty()) {
+            val que = when (filtro) {
+                FiltroDeHistorial.TODOS -> "movimientos"
+                FiltroDeHistorial.GASTOS -> "gastos"
+                FiltroDeHistorial.INGRESOS -> "ingresos"
             }
-            delDia.forEach { FilaDeMovimiento(it, conDia = false) }
+            Text("No hay $que en ${Formato.mesEnFrase(mes)}.", style = Bolsillo.tipografia.cuerpo, color = colores.tintaSuave)
+        } else {
+            MovimientosPorDia(visibles, hoy, conDiaDeLaSemana = true, conTotal = true)
         }
     }
 }
 
-/** Categorías (HU-005, sin pulir): las seis, ordenadas por lo gastado en el mes. */
+/**
+ * Categorías (HU-005, solo lo visual): una tarjeta por categoría con su icono, su nombre y lo que
+ * lleva en el mes, ordenadas de la que más lleva a la que menos. Los topes (HU-006) todavía no
+ * existen, así que cada una dice "Sin tope" y no hay botón para fijarlo.
+ */
 @Composable
 fun CategoriasPantalla(resumen: ResumenDelMes, alRegistrar: () -> Unit, alIr: (Pantalla) -> Unit) {
     MarcoDePantalla(muelle = MuelleDeSeccion(Pantalla.CATEGORIAS, alRegistrar, alIr)) {
         val colores = Bolsillo.colores
         val tipo = Bolsillo.tipografia
-        Cabeza("Categorías", Formato.mes(resumen.mes))
-        Text(
-            "Ordenadas por lo que llevas gastado este mes.",
-            style = tipo.nota,
-            color = colores.menuda,
-            modifier = Modifier.padding(top = 12.dp, bottom = Medidas.e1),
-        )
-        Column(Modifier.padding(top = Medidas.e2).fileteSuperior(Medidas.bordeEstructura, colores.imprenta)) {
-            resumen.porCategoria.forEachIndexed { i, total ->
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .heightIn(min = 64.dp)
-                        .fileteInferior(Medidas.bordeReticula, colores.imprenta)
-                        .padding(vertical = 12.dp)
-                        .semantics(mergeDescendants = true) {},
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+        CabeceraDePantalla("Categorías", Formato.mesYAnio(resumen.mes))
+        Column(verticalArrangement = Arrangement.spacedBy(Medidas.e3)) {
+            resumen.porCategoria.forEach { total ->
+                Tarjeta(
+                    modifier = Modifier.semantics(mergeDescendants = true) {},
+                    relleno = PaddingValues(Medidas.e4),
                 ) {
-                    Text("${i + 1}", style = tipo.indice, modifier = Modifier.width(28.dp))
-                    Icon(Iconos.de(total.categoria), contentDescription = null, modifier = Modifier.size(24.dp))
-                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        Text(total.categoria.nombre, style = tipo.opcion)
-                        Text(
-                            if (total.total == 0L) "Sin gastos este mes" else "${Formato.porcentaje(total.decimas)} de tus gastos",
-                            style = tipo.nota,
-                            color = colores.menuda,
-                        )
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Medidas.e3)) {
+                        ChipDeCategoria(total.categoria)
+                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                            Text(total.categoria.nombre, style = tipo.opcion, modifier = Modifier.semantics { heading() })
+                            Text(
+                                "Sin tope · ${Formato.pesos(total.total)} este mes",
+                                style = tipo.nota,
+                                color = colores.tintaSuave,
+                            )
+                        }
                     }
-                    Text(Formato.pesos(total.total), style = tipo.cifra, textAlign = TextAlign.End)
                 }
             }
-        }
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .fileteInferior(Medidas.bordeEstructura, colores.imprenta)
-                .padding(vertical = 12.dp),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.Bottom,
-        ) {
-            Text("Total de gastos", style = tipo.boton)
-            Text(Formato.pesos(resumen.balance.gastos), style = tipo.cifraMedia)
         }
     }
 }
 
-/** Resumen (HU-007, sin pulir): ingresos, gastos y el reparto de los gastos por categoría. */
+/**
+ * Resumen (HU-007, solo lo visual): cuánto te queda con lo que entró y salió y la frase del
+ * porcentaje; debajo, una tarjeta cuyo título dice la conclusión ("Mercado se lleva el 45 % de tus
+ * gastos") con las barras ordenadas, la mayor en su color y las demás en gris, cada una con su monto
+ * y su porcentaje escritos. El gasto día a día es de la orden de HU-007.
+ */
 @Composable
 fun ResumenPantalla(resumen: ResumenDelMes, alRegistrar: () -> Unit, alIr: (Pantalla) -> Unit) {
     MarcoDePantalla(muelle = MuelleDeSeccion(Pantalla.RESUMEN, alRegistrar, alIr)) {
         val colores = Bolsillo.colores
         val tipo = Bolsillo.tipografia
         val balance = resumen.balance
-        Cabeza("Resumen", Formato.mes(resumen.mes))
-        Flujo("Ingresos del mes", balance.ingresos, "Gastos del mes", balance.gastos, Modifier.padding(top = Medidas.e3, bottom = Medidas.e3))
-        val proporcion = when {
-            balance.ingresos > 0 -> {
-                val porciento = (balance.gastos * 100 + balance.ingresos / 2) / balance.ingresos
-                "Gastaste el $porciento${Formato.NBSP}% de lo que entró este mes; " +
-                    (if (balance.saldo >= 0) "te quedan ${Formato.pesos(balance.saldo)}." else "el saldo es ${Formato.pesos(balance.saldo)}.")
-            }
-            balance.gastos > 0 -> "Este mes no has registrado ingresos."
-            else -> "Todavía no hay movimientos en ${Formato.mesEnFrase(resumen.mes)}."
-        }
-        Text(proporcion, style = tipo.nota, color = colores.menuda, modifier = Modifier.padding(bottom = Medidas.e4))
-        if (balance.gastos > 0) {
-            TituloDeSeccion("Gastos por categoría")
-            Spacer(Modifier.height(Medidas.e3))
-            BarraApilada(resumen.porCategoria, alto = 44)
-            Spacer(Modifier.height(Medidas.e3))
-            Column(Modifier.fileteSuperior(Medidas.bordeReticula, colores.imprenta)) {
-                resumen.porCategoria.filter { it.total > 0 }.forEachIndexed { i, total ->
-                    Column(
-                        Modifier
-                            .fillMaxWidth()
-                            .fileteInferior(Medidas.bordeReticula, colores.imprenta)
-                            .padding(top = 10.dp, bottom = 12.dp)
-                            .semantics(mergeDescendants = true) {},
-                        verticalArrangement = Arrangement.spacedBy(6.dp),
-                    ) {
-                        Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.Bottom) {
-                            Text("${i + 1}", style = tipo.indice, modifier = Modifier.width(28.dp))
-                            Text(total.categoria.nombre, style = tipo.opcion, modifier = Modifier.weight(1f))
-                            Text(Formato.pesos(total.total), style = tipo.cifra)
-                            Text(Formato.porcentaje(total.decimas), style = tipo.cifra, textAlign = TextAlign.End, maxLines = 1, softWrap = false, modifier = Modifier.widthIn(min = 64.dp))
-                        }
-                        Row {
-                            Spacer(Modifier.width(40.dp))
-                            Box(Modifier.weight(1f)) {
-                                Box(
-                                    Modifier
-                                        .fillMaxWidth(total.decimas / 1000f)
-                                        .height(10.dp)
-                                        .background(colores.gasto),
-                                )
-                            }
-                        }
-                    }
-                }
-            }
-            Row(
+        CabeceraDePantalla("Resumen", Formato.mesYAnio(resumen.mes))
+        Tarjeta(relleno = PaddingValues(Medidas.e4)) {
+            val rotulo = if (balance.saldo < 0) "Saldo del mes" else "Te quedan"
+            Text(rotulo, style = tipo.etiqueta, color = colores.tintaSuave, modifier = Modifier.semantics { heading() })
+            Text(
+                Formato.pesos(balance.saldo),
+                style = conTope(tipo.saldo, TipografiaDeBolsillo.TOPE_SALDO),
+                color = colores.tinta,
+                maxLines = 1,
+                softWrap = false,
                 modifier = Modifier
-                    .fillMaxWidth()
-                    .fileteInferior(Medidas.bordeEstructura, colores.imprenta)
-                    .padding(vertical = 12.dp),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.Bottom,
-            ) {
-                Text("Total", style = tipo.boton)
-                Text("${Formato.pesos(balance.gastos)} · ${Formato.porcentaje(1000)}", style = tipo.cifra)
+                    .padding(top = Medidas.e1)
+                    .testTag(MarcasDeSecciones.SALDO_DEL_RESUMEN)
+                    .semantics { contentDescription = "$rotulo: ${Formato.pesosHablados(balance.saldo)}" },
+            )
+            Column(Modifier.padding(top = Medidas.e3).fillMaxWidth().bordeSuperior(colores.linea)) {
+                FranjaDeFlujo(balance.ingresos, balance.gastos, PaddingValues(top = Medidas.e3, bottom = Medidas.e2))
+            }
+            val proporcion = when {
+                balance.ingresos > 0 -> {
+                    val porciento = (balance.gastos * 100 + balance.ingresos / 2) / balance.ingresos
+                    "Gastaste el $porciento${Formato.NBSP}% de lo que entró."
+                }
+                balance.gastos > 0 -> "Este mes no has registrado ingresos."
+                else -> "Todavía no hay movimientos en ${Formato.mesEnFrase(resumen.mes)}."
+            }
+            Text(proporcion, style = tipo.nota, color = colores.tintaSuave, modifier = Modifier.padding(top = Medidas.e2))
+        }
+        val conGastos = resumen.porCategoria.filter { it.total > 0 }
+        if (conGastos.isNotEmpty()) {
+            val mayor = conGastos.first()
+            Tarjeta(relleno = PaddingValues(Medidas.e4)) {
+                Text(
+                    "${mayor.categoria.nombre} se lleva el ${Formato.porcentajeEntero(mayor.decimas)} de tus gastos",
+                    style = tipo.conclusion,
+                    modifier = Modifier.padding(bottom = Medidas.e3).semantics { heading() },
+                )
+                conGastos.forEachIndexed { i, total ->
+                    // Las barras se miden contra la mayor, que llena el ancho.
+                    BarraDeCategoria(
+                        total,
+                        proporcion = total.total.toFloat() / mayor.total,
+                        destacada = i == 0,
+                        conPorcentaje = true,
+                        chipChico = true,
+                    )
+                }
             }
         }
     }

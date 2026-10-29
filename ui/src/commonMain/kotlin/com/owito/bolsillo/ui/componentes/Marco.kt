@@ -1,5 +1,8 @@
 package com.owito.bolsillo.ui.componentes
 
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -8,155 +11,251 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBars
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.selected
-import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.owito.bolsillo.ui.tema.Bolsillo
+import com.owito.bolsillo.ui.tema.Formas
 import com.owito.bolsillo.ui.tema.Medidas
-import com.owito.bolsillo.ui.tema.reticula
+import com.owito.bolsillo.ui.tema.Movimiento
+import com.owito.bolsillo.ui.tema.Sombra
+import kotlin.math.max
+import kotlin.math.min
 
 /** Etiquetas de prueba de la estructura. */
 object Marcas {
     const val MUELLE = "muelle"
     const val LIENZO = "lienzo"
+    const val REGISTRAR = "registrar"
 }
 
 /**
- * La estructura de cada pantalla: un `Scaffold` cuya barra inferior es el muelle (acción principal
- * y navegación, o el teclado en Registro) y cuyo contenido se desplaza solo en el espacio de
- * arriba. Así nada queda debajo de la acción principal ni de la barra (invariante de `ui`).
+ * La estructura de cada pantalla: un `Scaffold` cuya barra inferior es el muelle (Registrar y la
+ * barra de navegación, o las categorías y el teclado en Registro) y cuyo contenido se desplaza solo
+ * en el espacio de arriba. Así nada queda debajo de Registrar ni de la barra (invariante de `ui`).
+ *
+ * El lienzo mide al menos el alto disponible, para que [disposicion] pueda repartir el sobrante
+ * (Registro centra el monto); si el contenido no cabe, se desplaza.
  */
 @Composable
 fun MarcoDePantalla(
     muelle: @Composable ColumnScope.() -> Unit,
     desplazamiento: ScrollState = rememberScrollState(),
-    muelleConFilete: Boolean = true,
+    disposicion: Arrangement.Vertical = Arrangement.spacedBy(Medidas.e5),
+    rellenoInferior: Dp = Medidas.e5,
     contenido: @Composable ColumnScope.() -> Unit,
 ) {
     val colores = Bolsillo.colores
     Scaffold(
-        modifier = Modifier.fillMaxSize().background(colores.pliego).reticula(colores.reticula),
-        containerColor = Color.Transparent,
-        contentColor = colores.imprenta,
-        bottomBar = { Muelle(conFilete = muelleConFilete, contenido = muelle) },
+        modifier = Modifier.fillMaxSize(),
+        containerColor = colores.fondo,
+        contentColor = colores.tinta,
+        bottomBar = {
+            Column(
+                modifier = Modifier.fillMaxWidth().testTag(Marcas.MUELLE).background(colores.fondo),
+                content = muelle,
+            )
+        },
     ) { relleno ->
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(relleno)
-                .testTag(Marcas.LIENZO)
-                .verticalScroll(desplazamiento)
-                .padding(start = Medidas.margen, end = Medidas.margen, bottom = Medidas.e4),
-            content = contenido,
-        )
+        BoxWithConstraints(Modifier.fillMaxSize().padding(relleno)) {
+            val alto = maxHeight
+            CompositionLocalProvider(LocalAnchoDelLienzo provides maxWidth - Medidas.margen * 2) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag(Marcas.LIENZO)
+                        .verticalScroll(desplazamiento)
+                        .heightIn(min = alto)
+                        .padding(start = Medidas.margen, end = Medidas.margen, bottom = rellenoInferior),
+                    verticalArrangement = disposicion,
+                    content = contenido,
+                )
+            }
+        }
     }
 }
 
-/** La zona fija inferior. Pinta su propio fondo y respeta la barra de navegación del sistema. */
+/**
+ * El ancho útil del lienzo (la pantalla menos los márgenes). Es lo que miden las consultas de
+ * contenedor del mockup (`@container` sobre `.lienzo`) para acomodar paneles y franjas, y de ahí sale
+ * el tope por ancho del saldo. Fuera de un marco vale lo de un Pixel 6 (412 dp menos márgenes).
+ */
+val LocalAnchoDelLienzo = staticCompositionLocalOf { 380.dp }
+
+/**
+ * Los primeros [arriba] hijos van arriba, uno tras otro; el resto se centra en el alto que sobra.
+ * Es lo que hace Registro con el monto y la fecha (`margin: auto` en el mockup).
+ */
+class ArribaYCentro(private val arriba: Int, private val espacio: Dp) : Arrangement.Vertical {
+    override val spacing: Dp get() = espacio
+
+    override fun Density.arrange(totalSize: Int, sizes: IntArray, outPositions: IntArray) {
+        val hueco = espacio.roundToPx()
+        var y = 0
+        val primeros = min(arriba, sizes.size)
+        for (i in 0 until primeros) {
+            outPositions[i] = y
+            y += sizes[i] + hueco
+        }
+        val resto = primeros until sizes.size
+        if (resto.isEmpty()) return
+        val altoDelResto = resto.sumOf { sizes[it] } + hueco * (resto.count() - 1)
+        var inicio = y + max(0, (totalSize - y - altoDelResto) / 2)
+        for (i in resto) {
+            outPositions[i] = inicio
+            inicio += sizes[i] + hueco
+        }
+    }
+}
+
+/** Un filete de 1 dp en el borde de arriba. */
+fun Modifier.bordeSuperior(color: Color, grosor: Dp = Medidas.borde): Modifier = drawBehind {
+    drawRect(color, size = Size(size.width, grosor.toPx()))
+}
+
+/**
+ * Anillo de foco de 3 dp en tinta, a [separacion] del control (2 dp por fuera, como en el mockup;
+ * negativo lo mete por dentro, para los controles pegados al borde de la pantalla).
+ */
+fun Modifier.anilloDeFoco(radio: Dp, separacion: Dp = Medidas.focoSeparacion): Modifier = composed {
+    var enfocado by remember { mutableStateOf(false) }
+    val color = Bolsillo.colores.foco
+    onFocusChanged { enfocado = it.isFocused }
+        .drawWithContent {
+            drawContent()
+            if (enfocado) {
+                val grosor = Medidas.focoAnillo.toPx()
+                val afuera = separacion.toPx() + grosor / 2
+                val ancho = size.width + 2 * afuera
+                val alto = size.height + 2 * afuera
+                val esquina = min(radio.toPx() + afuera, min(ancho, alto) / 2).coerceAtLeast(0f)
+                drawRoundRect(
+                    color = color,
+                    topLeft = Offset(-afuera, -afuera),
+                    size = Size(ancho, alto),
+                    cornerRadius = CornerRadius(esquina),
+                    style = Stroke(grosor),
+                )
+            }
+        }
+}
+
+/**
+ * Una tarjeta: superficie con radio de 20 dp, sin sombra (estilo plano). En oscuro lleva un borde
+ * de `linea`; en claro se separa del fondo solo por color.
+ */
 @Composable
-private fun Muelle(conFilete: Boolean, contenido: @Composable ColumnScope.() -> Unit) {
+fun Tarjeta(
+    modifier: Modifier = Modifier,
+    relleno: PaddingValues = PaddingValues(0.dp),
+    contenido: @Composable ColumnScope.() -> Unit,
+) {
     val colores = Bolsillo.colores
     Column(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
-            .testTag(Marcas.MUELLE)
-            .then(if (conFilete) Modifier.background(colores.pliego).fileteSuperior(Medidas.bordeEstructura, colores.imprenta) else Modifier)
-            .windowInsetsPadding(WindowInsets.navigationBars),
+            .background(colores.superficie, Formas.tarjeta)
+            .border(Medidas.borde, colores.bordeDeTarjeta, Formas.tarjeta)
+            .padding(relleno),
         content = contenido,
     )
 }
 
-/** Un filete en el borde de arriba, del grosor y el color dados. */
-fun Modifier.fileteSuperior(grosor: Dp, color: Color): Modifier = drawBehind {
-    drawRect(color, size = Size(size.width, grosor.toPx()))
-}
-
-/** Un filete en el borde de abajo. */
-fun Modifier.fileteInferior(grosor: Dp, color: Color): Modifier = drawBehind {
-    val g = grosor.toPx()
-    drawRect(color, topLeft = Offset(0f, size.height - g), size = Size(size.width, g))
-}
-
-/** Anillo de foco de imprenta de 3 dp: visible para quien navega con teclado. */
-fun Modifier.anilloDeFoco(): Modifier = composed {
-    var enfocado by remember { mutableStateOf(false) }
-    val color = Bolsillo.colores.foco
-    onFocusChanged { enfocado = it.isFocused }
-        .then(if (enfocado) Modifier.border(Medidas.focoAnillo, color) else Modifier)
+/** La fila del muelle donde se ancla Registrar: abajo a la derecha, sobre la barra. */
+@Composable
+fun AccionDelMuelle(contenido: @Composable RowScope.() -> Unit) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(start = Medidas.margen, end = Medidas.margen, top = Medidas.e2, bottom = Medidas.e3),
+        horizontalArrangement = Arrangement.End,
+        content = contenido,
+    )
 }
 
 /**
- * La acción principal: bloque amarillo de señal con borde de imprenta y sombra dura. Al pulsar,
- * el bloque baja 4 dp y la sombra se cierra (el "golpe" de final.json).
+ * Registrar con la forma del botón flotante extendido de Material 3: 56 dp de alto, radio 16,
+ * icono y texto, la única sombra de la app. Va anclado en el muelle, así que la lista termina
+ * encima y nada queda tapado. Al presionar se encoge un poco y pierde la sombra.
  */
 @Composable
-fun BotonDeAccion(texto: String, icono: ImageVector?, alTocar: () -> Unit, modifier: Modifier = Modifier) {
+fun BotonRegistrar(alTocar: () -> Unit, modifier: Modifier = Modifier, texto: String = "Registrar") {
     val colores = Bolsillo.colores
     val interaccion = remember { MutableInteractionSource() }
     val presionado by interaccion.collectIsPressedAsState()
-    val sombra = Medidas.sombraBloque
-    Box(
+    val escala by animateFloatAsState(
+        targetValue = if (presionado) 0.97f else 1f,
+        animationSpec = tween(Movimiento.TOQUE, easing = Movimiento.estandar),
+    )
+    Row(
         modifier = modifier
-            .fillMaxWidth()
-            .padding(end = sombra, bottom = sombra)
-            .drawBehind {
-                if (!presionado) {
-                    val d = sombra.toPx()
-                    drawRect(colores.imprenta, topLeft = Offset(d, d), size = size)
-                }
+            .testTag(Marcas.REGISTRAR)
+            .graphicsLayer {
+                scaleX = escala
+                scaleY = escala
             }
-            .offset(x = if (presionado) sombra else 0.dp, y = if (presionado) sombra else 0.dp)
-            .anilloDeFoco()
+            .shadow(
+                elevation = if (presionado) 0.dp else Sombra.elevacion,
+                shape = Formas.control,
+                ambientColor = Sombra.color,
+                spotColor = Sombra.color,
+            )
+            .anilloDeFoco(Medidas.radioControl)
+            .clip(Formas.control)
+            .background(colores.accion)
             .clickable(interactionSource = interaccion, indication = null, role = Role.Button, onClick = alTocar)
-            .background(colores.senal)
-            .border(Medidas.bordeEstructura, colores.imprenta)
             .heightIn(min = Medidas.accion)
-            .padding(horizontal = Medidas.e3, vertical = Medidas.e2),
-        contentAlignment = Alignment.Center,
+            .padding(start = Medidas.e4, end = Medidas.e5),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(Medidas.e3),
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Medidas.e3)) {
-            if (icono != null) Icon(icono, contentDescription = null, tint = colores.sobreSenal, modifier = Modifier.size(24.dp))
-            Text(texto, style = Bolsillo.tipografia.boton, color = colores.sobreSenal)
-        }
+        Icon(Iconos.mas, contentDescription = null, tint = colores.sobreAccion, modifier = Modifier.size(Medidas.icono))
+        Text(texto, style = Bolsillo.tipografia.boton, color = colores.sobreAccion)
     }
 }
 
@@ -164,8 +263,9 @@ fun BotonDeAccion(texto: String, icono: ImageVector?, alTocar: () -> Unit, modif
 class DestinoDeBarra(val etiqueta: String, val icono: ImageVector, val elegido: Boolean, val alTocar: () -> Unit)
 
 /**
- * La barra de navegación: cuatro secciones con icono y etiqueta siempre visibles. La sección
- * actual se invierte (relleno de imprenta, texto de pliego), como la opción elegida.
+ * La barra de navegación de Material 3: 80 dp, cuatro destinos con icono y etiqueta siempre
+ * visibles. El activo lleva el indicador en píldora (`superficie-alta`) y va en tinta; los demás en
+ * tinta suave. El color no va solo: el activo también se anuncia como seleccionado.
  */
 @Composable
 fun BarraDeNavegacion(destinos: List<DestinoDeBarra>) {
@@ -173,38 +273,37 @@ fun BarraDeNavegacion(destinos: List<DestinoDeBarra>) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .height(IntrinsicSize.Min)
-            .fileteSuperior(Medidas.bordeReticula, colores.imprenta),
+            .background(colores.superficie)
+            .bordeSuperior(colores.linea)
+            .windowInsetsPadding(WindowInsets.navigationBars)
+            .heightIn(min = Medidas.barra)
+            .selectableGroup(),
     ) {
-        destinos.forEachIndexed { i, destino ->
-            if (i > 0) Spacer(Modifier.width(Medidas.bordeReticula).fillMaxHeight().background(colores.imprenta))
-            val fondo = if (destino.elegido) colores.imprenta else Color.Transparent
-            val tinta = if (destino.elegido) colores.pliego else colores.menuda
+        destinos.forEach { destino ->
+            val tinta = if (destino.elegido) colores.tinta else colores.tintaSuave
+            val indicador by animateColorAsState(
+                targetValue = if (destino.elegido) colores.superficieAlta else colores.superficie,
+                animationSpec = tween(Movimiento.CORTE, easing = Movimiento.estandar),
+            )
             Column(
                 modifier = Modifier
                     .weight(1f)
                     .heightIn(min = Medidas.barra)
                     .testTag("barra-${destino.etiqueta}")
-                    .background(fondo)
-                    .anilloDeFoco()
-                    .clickable(role = Role.Tab, onClick = destino.alTocar)
-                    .semantics { selected = destino.elegido }
-                    .padding(vertical = 6.dp, horizontal = 2.dp),
+                    .anilloDeFoco(Medidas.radioControl, separacion = (-4).dp)
+                    .selectable(selected = destino.elegido, role = Role.Tab, onClick = destino.alTocar)
+                    .padding(top = Medidas.e3, bottom = 14.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(3.dp, Alignment.CenterVertically),
+                verticalArrangement = Arrangement.spacedBy(Medidas.e1),
             ) {
-                Icon(destino.icono, contentDescription = null, tint = tinta, modifier = Modifier.size(22.dp))
-                Text(destino.etiqueta, style = Bolsillo.tipografia.navegacion, color = tinta, maxLines = 1)
+                Box(
+                    modifier = Modifier.size(width = 64.dp, height = 32.dp).background(indicador, Formas.pildora),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(destino.icono, contentDescription = null, tint = tinta, modifier = Modifier.size(Medidas.icono))
+                }
+                Text(destino.etiqueta, style = Bolsillo.tipografia.navegacion, color = tinta, maxLines = 1, softWrap = false)
             }
         }
     }
-}
-
-/** El contenedor de la acción principal dentro del muelle, con el aire del mockup. */
-@Composable
-fun ColumnScope.AccionDelMuelle(contenido: @Composable ColumnScope.() -> Unit) {
-    Column(
-        modifier = Modifier.fillMaxWidth().padding(start = Medidas.margen, end = Medidas.margen, top = 12.dp, bottom = Medidas.e3),
-        content = contenido,
-    )
 }

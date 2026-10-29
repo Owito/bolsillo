@@ -7,7 +7,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import com.owito.bolsillo.dominio.enBogota
 import com.owito.bolsillo.ui.pantallas.CategoriasPantalla
 import com.owito.bolsillo.ui.pantallas.HistorialPantalla
 import com.owito.bolsillo.ui.pantallas.InicioPantalla
@@ -29,6 +28,7 @@ fun AppBolsillo(
     val actual = navegacion.actual
     val version = estado.version
     val mesActual = remember(version, actual) { estado.mesActual() }
+    val hoy = remember(version, actual) { estado.ahora().date }
     var mesDelHistorial by remember { mutableStateOf(mesActual) }
     val irA: (Pantalla) -> Unit = { destino ->
         if (destino == Pantalla.HISTORIAL) mesDelHistorial = mesActual
@@ -43,20 +43,16 @@ fun AppBolsillo(
 
     TemaDeBolsillo(oscuro = oscuro) {
         when (actual) {
-            Pantalla.INICIO -> {
-                val resumen = remember(version, mesActual) { estado.resumen(mesActual) }
-                val ultimo = remember(version) { estado.ultimoGuardado()?.enBogota() }
-                InicioPantalla(
-                    resumen = resumen,
-                    ahora = remember(version, actual) { estado.ahora() },
-                    ultimoGuardado = ultimo,
-                    confirmacion = estado.confirmacion,
-                    alRegistrar = registrar,
-                    alDeshacer = estado::deshacer,
-                    alIr = irA,
-                )
-            }
+            Pantalla.INICIO -> InicioPantalla(
+                resumen = remember(version, mesActual) { estado.resumen(mesActual) },
+                hoy = hoy,
+                confirmacion = estado.confirmacion,
+                alRegistrar = registrar,
+                alDeshacer = estado::deshacer,
+                alIr = irA,
+            )
             Pantalla.REGISTRO -> RegistroPantalla(
+                hoy = hoy,
                 alGuardar = { tipo, monto, categoria ->
                     estado.registrar(tipo, monto, categoria)
                     navegacion.ir(Pantalla.INICIO)
@@ -66,6 +62,7 @@ fun AppBolsillo(
             Pantalla.HISTORIAL -> HistorialPantalla(
                 resumen = remember(version, mesDelHistorial) { estado.resumen(mesDelHistorial) },
                 mesActual = mesActual,
+                hoy = hoy,
                 alCambiarMes = { mesDelHistorial = it },
                 alRegistrar = registrar,
                 alIr = irA,
