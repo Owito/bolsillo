@@ -18,7 +18,6 @@ import com.owito.bolsillo.dominio.ResumenDelMes
 import com.owito.bolsillo.dominio.TipoDeMovimiento
 import com.owito.bolsillo.dominio.enBogota
 import kotlinx.datetime.LocalDateTime
-import kotlin.time.Instant
 
 /** Lo que la interfaz necesita de afuera. Las apps lo arman (inyección manual). */
 class DependenciasDeBolsillo(
@@ -50,9 +49,6 @@ class EstadoDeBolsillo(private val dependencias: DependenciasDeBolsillo) {
     fun mesActual(): Mes = Mes.de(dependencias.reloj.ahora())
 
     fun resumen(mes: Mes): ResumenDelMes = consultarMes.de(mes)
-
-    /** El instante del último movimiento guardado: lo que dice el sello de Inicio. */
-    fun ultimoGuardado(): Instant? = dependencias.repositorio.masReciente()?.instante
 
     fun registrar(tipo: TipoDeMovimiento, monto: Dinero, categoria: Categoria): Movimiento {
         val movimiento = registrarMovimiento.registrar(tipo, monto, categoria)

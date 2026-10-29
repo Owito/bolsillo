@@ -67,15 +67,32 @@ Fuente de la intención: el aporte del Grupo 7 en el foro de Ideación de Énfas
   después de medir en el teléfono de pruebas; no se inventa antes.
 - Razón: la vista del mes como pantalla principal viene de la app de referencia Registro Contable.
 
+**I-09. La app se reconoce y se usa como una app de finanzas personales.**
+- Alcance: todas las pantallas, en tema claro y oscuro.
+- Invariante: la estructura sigue las convenciones de la categoría (saldo del mes en una tarjeta
+  arriba, movimientos agrupados por día con el icono de su categoría, barra inferior con las cuatro
+  secciones, registrar siempre a la vista); cada categoría se muestra con icono, nombre y color, nunca
+  solo con color; todo texto normal mide al menos 4,5:1 y todo elemento gráfico necesario 3:1 contra
+  su fondo, medido con las herramientas de `docs/diseno/herramientas`.
+- Razón: pedido del 29-oct-2026 (HU-009, "que se sienta como una aplicacion de finanzas personales").
+  La gente espera que una app funcione como las que ya usa (Yablonski, *Laws of UX*, 2.ª ed., cap. 1).
+  Dirección: `docs/diseno/cuenta-clara.md`.
+
 ## Restricciones duras ya conocidas
 
-- Kotlin Multiplatform y Compose Multiplatform, propuesto a la tutora el 28-oct-2026 en lugar de Ionic
-  (❓ pendiente su respuesta). Si exige Ionic, cambia la cáscara; I-01 a I-06 no dependen del framework.
+- Kotlin Multiplatform y Compose Multiplatform en lugar de Ionic: ✅ aprobado por la tutora el
+  28-oct-2026 (Canvas, conversación 52897203, verificado por API el 29-oct). El plan B en Ionic se descarta.
 - Sin servidor, sin cuentas y sin conexión con bancos (enunciado y aporte).
 - Entregas del curso: 10-nov (diseño), 24-nov (navegación completa y al menos 70 % de los requisitos,
   con APK) y 8-dic (todo, con video y sustentación).
 
-## Dudas de intención (❓)
+## Dudas de intención
+
+Estado al 29-oct-2026: las dudas 1, 3 y 5 quedan como **decisión tomada, revisable** para no
+frenar la construcción (pedido de Carlos: "delegar el terminar la aplicacion"); la 2 la decidió
+D-08; la 4 sigue abierta para el grupo. Detalle en `descubrimiento.md`, D-28.
+
+Texto original:
 
 1. ¿Se pueden editar y borrar movimientos? ¿Con confirmación o con "deshacer"?
 2. ¿Los ingresos llevan categoría, o solo los gastos?

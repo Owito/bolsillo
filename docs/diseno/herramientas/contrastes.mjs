@@ -8,19 +8,29 @@
 //     estados elegidos) se miden contra el fondo adyacente con el mínimo de 3:1 (WCAG 1.4.11).
 //   - El anillo de foco se mide recorriendo la pantalla con la tecla Tab (activa :focus-visible).
 // Salida: para las tres direcciones de exploración, resultados/contrastes.json y el bloque
-// generado:contrastes de direcciones.md; para la dirección final, resultados/contrastes-final.json y
-// el bloque generado:contrastes:final. Cada salida se escribe solo si se midió su grupo completo.
-// Uso: npm run contrastes          (las cuatro)
-//      node contrastes.mjs final   (solo la final)
+// generado:contrastes de direcciones.md; para cada dirección estricta (`final`, `cuenta-clara`),
+// resultados/contrastes-<direccion>.json y el bloque generado:contrastes:<direccion> de su documento
+// (direcciones.md o cuenta-clara.md). Cada salida se escribe solo si se midió su grupo completo.
+// Uso: npm run contrastes                 (las cinco)
+//      node contrastes.mjs cuenta-clara   (solo una)
 // Termina con código 1 si algún par no cumple.
 import { chromium } from 'playwright';
-import { mkdir, writeFile, readFile } from 'node:fs/promises';
+import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { servir, RAIZ } from './servidor.mjs';
-import { EXPLORACION, pantallasDe, direccionesPedidas, cargarTokens, reemplazarEntre } from './construir.mjs';
+import { EXPLORACION, ESTRICTAS, pantallasDe, direccionesPedidas, cargarTokens, documentos, documentoDe } from './construir.mjs';
 import { parseColor, componer, contraste, aHex, esTextoGrande, formatoRazon } from './wcag.mjs';
 
 const TEMAS = { claro: 'light', oscuro: 'dark' };
+const NOMBRE_PANTALLA = { inicio: 'Inicio', 'inicio-vacio': 'Inicio sin movimientos', registro: 'Registro', historial: 'Historial', categorias: 'Categorías', resumen: 'Resumen' };
+const CUANTAS = ['', 'la', 'las dos', 'las tres', 'las cuatro', 'las cinco', 'las seis', 'las siete', 'las ocho'];
+
+/** "las seis pantallas (Inicio, ..., Categorías y Resumen)", para el encabezado del informe. */
+function describirPantallas(pantallas) {
+  const n = pantallas.map((p) => NOMBRE_PANTALLA[p] ?? p);
+  const lista = n.length > 1 ? `${n.slice(0, -1).join(', ')} y ${n.at(-1)}` : n[0];
+  return `${CUANTAS[n.length] ?? `las ${n.length}`} pantalla${n.length > 1 ? 's' : ''} (${lista})`;
+}
 
 /** Dentro de la página: devuelve los textos, los gráficos y una función para leer el foco. */
 function recolectar() {
@@ -280,18 +290,19 @@ async function principal() {
   }
 
   await mkdir(join(RAIZ, 'herramientas', 'resultados'), { recursive: true });
-  let doc = await readFile(join(RAIZ, 'direcciones.md'), 'utf8');
+  const docs = documentos();
   if (EXPLORACION.every((s) => lista.includes(s))) {
     const parcial = { ...resultado, direcciones: Object.fromEntries(EXPLORACION.map((s) => [s, resultado.direcciones[s]])) };
     await writeFile(join(RAIZ, 'herramientas', 'resultados', 'contrastes.json'), JSON.stringify(parcial, null, 2) + '\n');
-    doc = reemplazarEntre(doc, '<!-- generado:contrastes -->', '<!-- /generado:contrastes -->', informe(EXPLORACION, 'Inicio y Registro', 'contrastes.json'));
+    await docs.reemplazar('direcciones.md', '<!-- generado:contrastes -->', '<!-- /generado:contrastes -->', informe(EXPLORACION, 'Inicio y Registro', 'contrastes.json'));
   }
-  if (lista.includes('final')) {
-    const parcial = { ...resultado, direcciones: { final: resultado.direcciones.final } };
-    await writeFile(join(RAIZ, 'herramientas', 'resultados', 'contrastes-final.json'), JSON.stringify(parcial, null, 2) + '\n');
-    doc = reemplazarEntre(doc, '<!-- generado:contrastes:final -->', '<!-- /generado:contrastes:final -->', informe(['final'], 'las seis pantallas (Inicio, Inicio sin movimientos, Registro, Historial, Categorías y Resumen)', 'contrastes-final.json'));
+  for (const slug of ESTRICTAS.filter((s) => lista.includes(s))) {
+    const archivo = `contrastes-${slug}.json`;
+    const parcial = { ...resultado, direcciones: { [slug]: resultado.direcciones[slug] } };
+    await writeFile(join(RAIZ, 'herramientas', 'resultados', archivo), JSON.stringify(parcial, null, 2) + '\n');
+    await docs.reemplazar(documentoDe(slug), `<!-- generado:contrastes:${slug} -->`, `<!-- /generado:contrastes:${slug} -->`, informe([slug], describirPantallas(resultado.direcciones[slug].pantallas), archivo));
   }
-  await writeFile(join(RAIZ, 'direcciones.md'), doc);
+  await docs.guardar();
 
   for (const [, d] of Object.entries(resultado.direcciones)) {
     for (const [tema, r] of Object.entries(d.temas)) {

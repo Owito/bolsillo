@@ -51,6 +51,8 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   for (const d of ['libreta', 'sereno', 'cartel']) {
     console.log(`  ${url}/mockups/${d}/inicio.html   ${url}/mockups/${d}/registro.html`);
   }
-  console.log('  Dirección final:');
-  for (const p of ['inicio', 'inicio-vacio', 'registro', 'historial', 'categorias', 'resumen']) console.log(`  ${url}/mockups/final/${p}.html`);
+  for (const [nombre, slug] of [['Dirección final (registro)', 'final'], ['Cuenta clara (vigente)', 'cuenta-clara']]) {
+    console.log(`  ${nombre}:`);
+    for (const p of ['inicio', 'inicio-vacio', 'registro', 'historial', 'categorias', 'resumen']) console.log(`  ${url}/mockups/${slug}/${p}.html`);
+  }
 }

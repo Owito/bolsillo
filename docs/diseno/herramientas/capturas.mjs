@@ -1,26 +1,28 @@
 // Genera las capturas PNG de los mockups con Playwright (Chromium, deviceScaleFactor 2):
 //   - capturas/<direccion>/<pantalla>-<ancho>x<alto>-<tema>.png  (cada pantalla x 2 tamaños x 2 temas)
 //   - exploración: capturas/<direccion>/inicio-360-texto-130-claro.png (Inicio al 130 %, alto completo)
-//   - final:       capturas/final/<pantalla>-360-texto-130-claro.png  (cada pantalla al 130 %, alto completo)
+//   - estrictas (final, cuenta-clara): capturas/<direccion>/<pantalla>-360-texto-130-claro.png
+//                  (cada pantalla al 130 %, alto completo)
 //   - capturas/<direccion>/lamina.png ; capturas/lamina-general.png (las tres de exploración)
 // Comprueba en cada pantalla, al 100 % y al 130 % de texto: desborde horizontal, texto recortado,
 // objetivos táctiles de menos de 48x48 dp, fuentes cargadas, que la acción principal se vea sin
 // desplazar, que ningún texto de menos de 14 sp vaya en mayúsculas sostenidas y que ningún contenido
 // quede tapado por la acción principal, la barra de navegación u otro elemento fijo, en reposo y al
-// desplazar hasta el final (intersección de cajas).
+// desplazar hasta el final (intersección de cajas). Si la pantalla marca elementos decorativos con
+// data-sin-texto-encima, comprueba además que ninguna línea de texto se cruce con ellos.
 // Las tres direcciones de exploración son registro histórico: en ellas el contenido tapado y las
 // mayúsculas pequeñas se reportan como defecto conocido y no detienen la ejecución (salvo con
-// --estricto). En la dirección final cualquier problema termina con código 1.
-// Uso: npm run capturas                          (las cuatro direcciones)
-//      node capturas.mjs final                   (solo la final)
+// --estricto). En las direcciones estrictas cualquier problema termina con código 1.
+// Uso: npm run capturas                          (las cinco direcciones)
+//      node capturas.mjs cuenta-clara            (solo una)
 //      node capturas.mjs cartel --sin-capturas --estricto
 //                                                (solo comprobar, sin escribir nada, y fallar también
 //                                                 por los defectos conocidos de la exploración)
 import { chromium } from 'playwright';
-import { mkdir, writeFile, readFile } from 'node:fs/promises';
+import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { servir, RAIZ } from './servidor.mjs';
-import { EXPLORACION, pantallasDe, direccionesPedidas, cargarTokens, reemplazarEntre } from './construir.mjs';
+import { EXPLORACION, ESTRICTAS, pantallasDe, direccionesPedidas, cargarTokens, documentos, documentoDe } from './construir.mjs';
 
 const TAMANOS = [
   [360, 800],
@@ -95,6 +97,29 @@ function revisarPagina() {
   for (const f of familias) {
     const caras = [...document.fonts].filter((c) => c.family.replace(/^["']|["']$/g, '') === f);
     res.fuentes.push({ familia: f, caras: caras.length, cargadas: caras.filter((c) => c.status === 'loaded').length });
+  }
+  // Decoración sin texto encima (solo si la pantalla la marca, para no cambiar el resultado de las
+  // direcciones que no la usan): ninguna caja de línea de texto se cruza con la caja del elemento.
+  const decorados = [...document.querySelectorAll('[data-sin-texto-encima]')].filter(visible);
+  if (decorados.length) {
+    res.textoSobreDecoracion = [];
+    for (const d of decorados) {
+      const k = d.getBoundingClientRect();
+      for (const el of conTexto) {
+        if (d.contains(el)) continue;
+        for (const n of el.childNodes) {
+          if (n.nodeType !== 3 || !n.textContent.trim()) continue;
+          const rango = document.createRange();
+          rango.selectNodeContents(n);
+          for (const r of rango.getClientRects()) {
+            const ancho = Math.min(r.right, k.right) - Math.max(r.left, k.left);
+            const alto = Math.min(r.bottom, k.bottom) - Math.max(r.top, k.top);
+            if (ancho > 0.5 && alto > 0.5) res.textoSobreDecoracion.push({ decoracion: d.dataset.sinTextoEncima, texto: n.textContent.trim().slice(0, 40), ancho: Math.round(ancho * 10) / 10, alto: Math.round(alto * 10) / 10 });
+          }
+        }
+      }
+    }
+    res.decoradosRevisados = decorados.length;
   }
   return res;
 }
@@ -237,6 +262,7 @@ h1, h2, p { margin: 0; }
 .nombre-sereno { font-family: 'Manrope', sans-serif; font-weight: 700; letter-spacing: -0.01em; }
 .nombre-cartel { font-family: 'Archivo', sans-serif; font-weight: 800; font-stretch: 112%; text-transform: uppercase; }
 .nombre-final { font-family: 'Newsreader', serif; font-weight: 600; letter-spacing: -0.01em; }
+.nombre-cuenta-clara { font-family: 'Manrope', sans-serif; font-weight: 800; letter-spacing: -0.02em; }
 figure { margin: 0; }
 figure img { display: block; border-radius: 26px; box-shadow: 0 0 0 1px #9C9A93; }
 figcaption { font-size: 13px; margin-top: 10px; color: #3A3935; }
@@ -265,13 +291,15 @@ async function lamina(navegador, base, slug, t) {
   return `capturas/${slug}/lamina.png`;
 }
 
-/** Lámina de la dirección final: las seis pantallas en claro arriba y en oscuro abajo, a 412 dp. */
-async function laminaFinal(navegador, base, t) {
+/** Lámina de una dirección estricta: sus pantallas en claro arriba y en oscuro abajo, a 412 dp. */
+async function laminaEstricta(navegador, base, t) {
+  const slug = t.slug;
   const pantallas = pantallasDe(t);
   const fila = (tema) =>
-    pantallas.map((p) => `<figure><img src="capturas/final/${p}-412x915-${tema}.png" width="236"><figcaption>${NOMBRE_PANTALLA[p]} · ${tema}</figcaption></figure>`).join('');
+    pantallas.map((p) => `<figure><img src="capturas/${slug}/${p}-412x915-${tema}.png" width="236"><figcaption>${NOMBRE_PANTALLA[p]} · ${tema}</figcaption></figure>`).join('');
   const ancho = 236 * pantallas.length + 20 * (pantallas.length - 1);
-  const cuerpo = `<header style="max-width:${ancho}px;margin-bottom:28px"><h1 class="nombre-final" style="font-size:44px">Bolsillo · dirección final</h1>
+  const titulo = slug === 'final' ? 'Bolsillo · dirección final' : `Bolsillo · ${t.nombre}`;
+  const cuerpo = `<header style="max-width:${ancho}px;margin-bottom:28px"><h1 class="nombre-${slug}" style="font-size:44px">${titulo}</h1>
 <p style="font-size:14px;line-height:1.5;margin-top:8px;max-width:1100px">${t.concepto}</p>
 <p style="font-size:13px;margin-top:8px;color:#3A3935">Tensión: ${t.tension.elemento.charAt(0).toLowerCase()}${t.tension.elemento.slice(1)}. Arriba tema claro, abajo tema oscuro; 412 x 915 dp.</p></header>
 <div style="display:grid;grid-template-columns:repeat(${pantallas.length},236px);gap:28px 20px">${fila('claro')}${fila('oscuro')}</div>`;
@@ -279,9 +307,9 @@ async function laminaFinal(navegador, base, t) {
   const pag = await ctx.newPage();
   await pag.setContent(htmlLamina(base, cuerpo), { waitUntil: 'load' });
   await pag.evaluate(() => document.fonts.ready);
-  await pag.screenshot({ path: join(RAIZ, 'capturas', 'final', 'lamina.png'), fullPage: true });
+  await pag.screenshot({ path: join(RAIZ, 'capturas', slug, 'lamina.png'), fullPage: true });
   await ctx.close();
-  return 'capturas/final/lamina.png';
+  return `capturas/${slug}/lamina.png`;
 }
 
 async function laminaGeneral(navegador, base, tokens) {
@@ -412,7 +440,7 @@ async function principal() {
     if (!sinCapturas) {
       const tokens = [];
       for (const slug of lista) tokens.push(await cargarTokens(slug));
-      for (const t of tokens) generadas.push(t.slug === 'final' ? await laminaFinal(navegador, url, t) : await lamina(navegador, url, t.slug, t));
+      for (const t of tokens) generadas.push(esExploracion(t.slug) ? await lamina(navegador, url, t.slug, t) : await laminaEstricta(navegador, url, t));
       if (EXPLORACION.every((x) => lista.includes(x))) generadas.push(await laminaGeneral(navegador, url, tokens.filter((t) => esExploracion(t.slug))));
     }
   } finally {
@@ -425,7 +453,7 @@ async function principal() {
   for (const m of malMovimiento) console.log(`[revisar] movimiento ${m.direccion} ${m.modo}: ${JSON.stringify(m.leido)} cursor ${m.cursor}`);
 
   // Qué cuenta como problema. Las comprobaciones nuevas (tapados, mayúsculas pequeñas, acción
-  // principal sin desplazar al 130 %) se exigen en la final; en la exploración se reportan.
+  // principal sin desplazar al 130 %) se exigen en las estrictas; en la exploración se reportan.
   const exige = (f) => !esExploracion(f.direccion) || estricto;
   const tapadosDe = (f) => [...f.tapados.reposo.tapados.map((x) => ({ ...x, momento: 'en reposo' })), ...f.tapados.alFinal.tapados.map((x) => ({ ...x, momento: 'al desplazar hasta el final' }))];
   const problemasDe = (f) => {
@@ -435,6 +463,7 @@ async function principal() {
     for (const x of f.recortes) p.push(`recortado: ${x}`);
     for (const x of f.tactiles) p.push(`objetivo pequeño: ${x.elemento} ${x.ancho}x${x.alto}`);
     for (const x of f.fuentes.filter((y) => y.cargadas === 0)) p.push(`fuente sin cargar: ${x.familia}`);
+    for (const x of f.textoSobreDecoracion ?? []) p.push(`texto sobre ${x.decoracion}: "${x.texto}" (${x.ancho} x ${x.alto} px)`);
     if (f.texto === '100 %' || exige(f)) for (const x of f.sinDesplazar) p.push(`acción principal fuera de la primera pantalla: ${x}`);
     return p;
   };
@@ -456,31 +485,33 @@ async function principal() {
 
   if (!sinCapturas) {
     await mkdir(join(RAIZ, 'herramientas', 'resultados'), { recursive: true });
-    let doc = await readFile(join(RAIZ, 'direcciones.md'), 'utf8');
+    const docs = documentos();
     const intro = `_Generado por \`herramientas/capturas.mjs\` con Playwright y Chromium ${version}. Texto al 130 %: \`html { font-size: 130% }\`, que escala todo lo que está en rem (el texto) y deja en dp el espaciado, como hace Android con sp y dp.`;
+    const deEstricta = (g) => ESTRICTAS.some((s) => g.includes(`/${s}/`));
     if (EXPLORACION.every((x) => lista.includes(x))) {
       const filasE = filas.filter((f) => esExploracion(f.direccion));
       const movE = movimiento.filter((m) => esExploracion(m.direccion));
-      await writeFile(join(RAIZ, 'herramientas', 'resultados', 'verificacion.json'), JSON.stringify({ chromium: version, deviceScaleFactor: ESCALA_DISPOSITIVO, filas: filasE, movimiento: movE, capturas: generadas.filter((g) => !g.includes('/final/')) }, null, 2) + '\n');
+      await writeFile(join(RAIZ, 'herramientas', 'resultados', 'verificacion.json'), JSON.stringify({ chromium: version, deviceScaleFactor: ESCALA_DISPOSITIVO, filas: filasE, movimiento: movE, capturas: generadas.filter((g) => !deEstricta(g)) }, null, 2) + '\n');
       const md = [`${intro} Detalle por elemento en \`herramientas/resultados/verificacion.json\`._`, '', tablaVerificacion(filasE), '', '**Movimiento.** Duraciones efectivas leídas de las variables CSS en Chromium, con `prefers-reduced-motion` emulado en `no-preference` y en `reduce`, comparadas con los valores del token.', '', tablaMovimiento(movE)].join('\n');
-      doc = reemplazarEntre(doc, '<!-- generado:verificacion -->', '<!-- /generado:verificacion -->', md);
+      await docs.reemplazar('direcciones.md', '<!-- generado:verificacion -->', '<!-- /generado:verificacion -->', md);
     }
-    if (lista.includes('final')) {
-      const filasF = filas.filter((f) => f.direccion === 'final');
-      const movF = movimiento.filter((m) => m.direccion === 'final');
-      await writeFile(join(RAIZ, 'herramientas', 'resultados', 'verificacion-final.json'), JSON.stringify({ chromium: version, deviceScaleFactor: ESCALA_DISPOSITIVO, filas: filasF, movimiento: movF, capturas: generadas.filter((g) => g.includes('/final/')) }, null, 2) + '\n');
+    for (const slug of ESTRICTAS.filter((x) => lista.includes(x))) {
+      const archivo = `verificacion-${slug}.json`;
+      const filasS = filas.filter((f) => f.direccion === slug);
+      const movS = movimiento.filter((m) => m.direccion === slug);
+      await writeFile(join(RAIZ, 'herramientas', 'resultados', archivo), JSON.stringify({ chromium: version, deviceScaleFactor: ESCALA_DISPOSITIVO, filas: filasS, movimiento: movS, capturas: generadas.filter((g) => g.includes(`/${slug}/`)) }, null, 2) + '\n');
       const md = [
-        `${intro} "Tapados" cuenta los textos, iconos y gráficos cuya caja visible se cruza con la acción principal, la barra de navegación o el muelle inferior (o con cualquier elemento \`fixed\` o \`sticky\`), en reposo y después de llevar al final cada contenedor que se desplaza; "Elementos revisados" dice cuántos tenían caja visible en cada momento. "Mayúsculas < 14 sp" cuenta textos de menos de 14 sp en mayúsculas sostenidas. Detalle por elemento en \`herramientas/resultados/verificacion-final.json\`._`,
+        `${intro} "Tapados" cuenta los textos, iconos y gráficos cuya caja visible se cruza con la acción principal, la barra de navegación o el muelle inferior (o con cualquier elemento \`fixed\` o \`sticky\`), en reposo y después de llevar al final cada contenedor que se desplaza; "Elementos revisados" dice cuántos tenían caja visible en cada momento. "Mayúsculas < 14 sp" cuenta textos de menos de 14 sp en mayúsculas sostenidas. Detalle por elemento en \`herramientas/resultados/${archivo}\`._`,
         '',
-        tablaVerificacionFinal(filasF),
+        tablaVerificacionFinal(filasS),
         '',
         '**Movimiento.** Duraciones efectivas leídas de las variables CSS en Chromium, con `prefers-reduced-motion` emulado en `no-preference` y en `reduce`, comparadas con los valores del token.',
         '',
-        tablaMovimiento(movF),
+        tablaMovimiento(movS),
       ].join('\n');
-      doc = reemplazarEntre(doc, '<!-- generado:verificacion:final -->', '<!-- /generado:verificacion:final -->', md);
+      await docs.reemplazar(documentoDe(slug), `<!-- generado:verificacion:${slug} -->`, `<!-- /generado:verificacion:${slug} -->`, md);
     }
-    await writeFile(join(RAIZ, 'direcciones.md'), doc);
+    await docs.guardar();
   }
   if (nProblemas || malMovimiento.length) process.exitCode = 1;
 }

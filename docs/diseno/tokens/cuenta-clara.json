@@ -1,0 +1,161 @@
+{
+  "nombre": "Cuenta clara",
+  "slug": "cuenta-clara",
+  "version": "1.0.0",
+  "origen": "Rediseño pedido por el dueño el 29-oct-2026 (HU-009, ADS #586): que Bolsillo se sienta como una app de finanzas personales y sea más visual. Reemplaza a la dirección `final` (Cartel con Newsreader), que queda como registro.",
+  "concepto": "Una app de plata que se entiende sin aprenderla: la estructura de las apps de bancos y billeteras que la gente ya usa (saldo en una tarjeta destacada, movimientos agrupados por día con el icono de su categoría, barra de navegación inferior y un botón flotante para registrar), con un solo verde de marca, una sans de cifras claras y color por categoría siempre acompañado de icono y nombre. El carácter sale de la tarjeta del mes, no de romper convenciones.",
+  "fuentes": [
+    "Yablonski, Laws of UX, 2.ª ed. (O'Reilly, 2024): cap. 1 Jakob (convenciones primero), cap. 2 Fitts (objetivos de 48 dp y 8 dp de separación), cap. 7 estética-usabilidad, cap. 8 Von Restorff (un solo énfasis por pantalla), cap. 10 Doherty (respuesta en menos de 400 ms)",
+    "Tidwell, Brewer y Valencia, Designing Interfaces, 3.ª ed. (O'Reilly, 2019): cap. 5 (una familia sans, base apagada y uno o dos acentos, nunca el color solo), cap. 6 (lo útil arriba, registro con mínima escritura, tarjetas), cap. 9 (ordenar por valor, etiquetas directas, sin depender del toque), cap. 11 (sistema antes que pantallas)",
+    "Wendel, Designing for Behavior Change, 2.ª ed. (O'Reilly, 2020): cap. 2 CREATE (registro mínimo y siempre igual), cap. 4 ética (voluntario, transparente, no adictivo), cap. 9 (no castigar: topes puestos por la persona que avisan y no bloquean), cap. 10 (valores por defecto y menos preguntas)",
+    "Knaflic, Storytelling with Data (Wiley, 2015): caps. 2 a 5 (barras horizontales ordenadas en vez de dona, un acento y el resto gris, etiqueta directa sin leyenda, título que concluye, azul o naranja en lugar de rojo y verde)"
+  ],
+  "pantallas": ["inicio", "inicio-vacio", "registro", "historial", "categorias", "resumen"],
+  "contraste": {
+    "textoNormal": 4.5,
+    "porque": "WCAG 2.1 AA para texto normal. Manrope tiene trazos firmes desde el peso 500, que es el mínimo que usa esta dirección en texto; no hace falta el objetivo extra de 4,7:1 que pedía la serif fina de `final`."
+  },
+  "tension": {
+    "elemento": "La tarjeta del mes",
+    "donde": "Inicio, arriba",
+    "descripcion": "El único bloque de color fuerte de la app: verde de marca profundo con el saldo en blanco, ingresos y gastos dentro de la misma tarjeta, una cinta fina con el avance del mes (día 29 de 31) y la promesa de privacidad con un candado (\"Guardado solo en este teléfono\"). Dos arcos concéntricos de 1 dp en la esquina superior derecha, sin texto encima, le dan un rasgo propio sin ser textura. Es el elemento de Von Restorff de la pantalla: todo lo demás va sobre superficies neutras."
+  },
+  "color": {
+    "fondo": { "claro": "#F2F5F3", "oscuro": "#0D1311", "rol": "fondo de pantalla", "porque": "Gris verdoso muy claro, ni blanco puro ni crema: deja que las tarjetas blancas se separen sin sombra (Tidwell cap. 5, estilo plano). En oscuro, casi negro con un tinte verde para que la marca no se vea pegada." },
+    "superficie": { "claro": "#FFFFFF", "oscuro": "#161E1B", "rol": "tarjetas, filas y hojas", "porque": "La convención de las apps financieras: contenido en tarjetas sobre un fondo apenas más oscuro. En oscuro la superficie sube de tono en lugar de llevar sombra." },
+    "superficie-alta": { "claro": "#E6ECE9", "oscuro": "#212B27", "rol": "tecla en reposo, pista de las barras, chip neutro y selector", "porque": "Un paso más que la superficie para que el teclado y las pistas se lean como controles sin necesitar borde." },
+    "linea": { "claro": "#D5DDD9", "oscuro": "#2C3833", "rol": "divisores entre filas y bordes de tarjeta en oscuro", "porque": "Divisores tenues: la separación la hacen el aire y las tarjetas, no los filetes (lo contrario de Cartel)." },
+    "tinta": { "claro": "#13201A", "oscuro": "#E7EEEA", "rol": "texto principal, gasto y foco", "porque": "Casi negro con tinte verde: lee como negro y combina con la marca." },
+    "tinta-suave": { "claro": "#4D5C55", "oscuro": "#A7B6AF", "rol": "texto secundario: rótulos, horas, notas", "porque": "Secundario con contraste holgado sobre fondo, superficie y superficie alta." },
+    "barra-neutra": { "claro": "#BCC8C2", "oscuro": "#4A5852", "rol": "barras de las categorías que no se destacan", "porque": "Knaflic cap. 4: todo en gris salvo el dato del mensaje. Cada barra lleva su valor escrito al lado, así que la barra no es la única forma de leer el dato." },
+    "marca": { "claro": "#0F4A38", "oscuro": "#17563F", "rol": "fondo de la tarjeta del mes", "porque": "Verde billete profundo: el color de la plata y de crecer, y se separa del morado, el rojo y el amarillo de las billeteras más usadas en Colombia. Es el único bloque de color fuerte (Von Restorff)." },
+    "sobre-marca": { "claro": "#FFFFFF", "oscuro": "#FFFFFF", "rol": "saldo y textos fuertes sobre la tarjeta del mes", "porque": "Blanco sobre verde profundo: contraste muy alto para la cifra que manda." },
+    "sobre-marca-suave": { "claro": "#BFDCCF", "oscuro": "#C6E3D6", "rol": "rótulos sobre la tarjeta del mes", "porque": "Verde pálido para los rótulos de la tarjeta, por encima de 4,5:1 contra la marca." },
+    "accion": { "claro": "#0D7A55", "oscuro": "#4CC994", "rol": "acción principal: Registrar, Guardar, opción elegida", "porque": "El acento saturado, reservado a la acción (Tidwell cap. 5). En oscuro se aclara y su texto pasa a tinta oscura." },
+    "sobre-accion": { "claro": "#FFFFFF", "oscuro": "#062619", "rol": "texto e icono sobre la acción", "porque": "Blanco sobre el verde de acción en claro; verde casi negro sobre el verde claro en oscuro." },
+    "ingreso": { "claro": "#0A7347", "oscuro": "#5ED3A1", "rol": "montos de ingreso", "porque": "Verde de texto, siempre con el signo + y la flecha que entra: el color nunca va solo (Tidwell cap. 5, Knaflic cap. 4). El gasto va en tinta, sin rojo: gastar no es un error." },
+    "alerta": { "claro": "#B34A0B", "oscuro": "#FF9B5E", "rol": "tope superado: barra, icono y monto excedido", "porque": "Naranja y no rojo (Knaflic cap. 4: azul o naranja antes que rojo y verde): avisa sin culpa. Siempre con texto informativo y el monto (\"Llevas $642.300 de $600.000\"), nunca reproche (Wendel cap. 9: castigar hace abandonar)." },
+    "alerta-contenedor": { "claro": "#FCE9DC", "oscuro": "#3A2214", "rol": "fondo del aviso de tope", "porque": "Tinte suave del naranja para el aviso dentro de la tarjeta de la categoría." },
+    "sobre-alerta-contenedor": { "claro": "#5C2504", "oscuro": "#FFD9C2", "rol": "texto del aviso de tope", "porque": "Texto oscuro del mismo tono sobre el tinte, con contraste alto." },
+    "fallo": { "claro": "#B42318", "oscuro": "#FF8A80", "rol": "error de validación", "porque": "Rojo reservado a errores reales (por ejemplo, guardar en cero), separado del naranja del tope." },
+    "cat-mercado": { "claro": "#8A5A00", "oscuro": "#F2C25B", "rol": "icono y barra destacada de Mercado", "porque": "Mostaza: canasta y mercado. Cada categoría tiene un tono distinto de la marca, del ingreso y de la alerta." },
+    "cat-mercado-fondo": { "claro": "#FFF0CC", "oscuro": "#3A2C0C", "rol": "fondo del icono de Mercado", "porque": "Tinte del mismo tono: el icono se lee contra él por encima de 3:1." },
+    "cat-transporte": { "claro": "#1F5BB8", "oscuro": "#8EB8FF", "rol": "icono y barra destacada de Transporte", "porque": "Azul." },
+    "cat-transporte-fondo": { "claro": "#DDE8FC", "oscuro": "#142540", "rol": "fondo del icono de Transporte", "porque": "Tinte del azul." },
+    "cat-servicios": { "claro": "#6A42BF", "oscuro": "#C3A8FF", "rol": "icono y barra destacada de Servicios", "porque": "Violeta." },
+    "cat-servicios-fondo": { "claro": "#ECE4FC", "oscuro": "#281C42", "rol": "fondo del icono de Servicios", "porque": "Tinte del violeta." },
+    "cat-salud": { "claro": "#B0224F", "oscuro": "#FF94B3", "rol": "icono y barra destacada de Salud", "porque": "Frambuesa: cálido sin ser el rojo del error." },
+    "cat-salud-fondo": { "claro": "#FCE2EA", "oscuro": "#3E1522", "rol": "fondo del icono de Salud", "porque": "Tinte de la frambuesa." },
+    "cat-ocio": { "claro": "#0B6E7F", "oscuro": "#6FD6E6", "rol": "icono y barra destacada de Ocio", "porque": "Turquesa." },
+    "cat-ocio-fondo": { "claro": "#D6F1F5", "oscuro": "#0F3238", "rol": "fondo del icono de Ocio", "porque": "Tinte del turquesa." },
+    "cat-otros": { "claro": "#4B5660", "oscuro": "#B6C0C9", "rol": "icono y barra destacada de Otros", "porque": "Gris pizarra: lo que no es de ninguna categoría no compite por atención." },
+    "cat-otros-fondo": { "claro": "#E6E9EC", "oscuro": "#262C31", "rol": "fondo del icono de Otros", "porque": "Tinte del gris." }
+  },
+  "notaMaterial3": "`primary` es la acción (verde saturado) y `primaryContainer` la marca (la tarjeta del mes). `background` y `surface` son el fondo; las tarjetas usan `surfaceContainerLowest` (blanco en claro) y los controles `surfaceContainerHigh`. `tertiary` y sus contenedores son el naranja del tope. Los roles propios (ingreso, gasto, alerta de tope, barra neutra y los doce colores de categoría) van en un `CompositionLocal`; en CSS son variables `--rol-*` y `--c-cat-*`.",
+  "material3": {
+    "primary": "accion",
+    "onPrimary": "sobre-accion",
+    "primaryContainer": "marca",
+    "onPrimaryContainer": "sobre-marca",
+    "background": "fondo",
+    "onBackground": "tinta",
+    "surface": "fondo",
+    "onSurface": "tinta",
+    "onSurfaceVariant": "tinta-suave",
+    "surfaceContainerLowest": "superficie",
+    "surfaceContainerHigh": "superficie-alta",
+    "outline": "tinta-suave",
+    "outlineVariant": "linea",
+    "tertiary": "alerta",
+    "tertiaryContainer": "alerta-contenedor",
+    "onTertiaryContainer": "sobre-alerta-contenedor",
+    "error": "fallo",
+    "onError": "superficie"
+  },
+  "propios": {
+    "ingreso": "ingreso",
+    "gasto": "tinta",
+    "alertaTope": "alerta",
+    "foco": "tinta",
+    "barraNeutra": "barra-neutra",
+    "tarjetaMes": "marca",
+    "sobreTarjetaMes": "sobre-marca",
+    "sobreTarjetaMesSuave": "sobre-marca-suave"
+  },
+  "tipografia": {
+    "familias": {
+      "manrope": {
+        "nombre": "Manrope",
+        "pila": "'Manrope', system-ui, sans-serif",
+        "autoria": "Mikhail Sharanda",
+        "archivos": [
+          { "ruta": "manrope/manrope-latin-wght-normal.woff2", "estilo": "normal", "peso": "200 800" }
+        ],
+        "ejes": "variable: wght 200 a 800; cifras tabulares (tnum)",
+        "licencia": "SIL Open Font License 1.1",
+        "licenciaArchivo": "fuentes/manrope/OFL.txt",
+        "porque": "Una sola familia sans para toda la interfaz (Tidwell cap. 5): la jerarquía la hacen el peso y el tamaño. Manrope tiene cifras abiertas y tabulares, que alinean los montos por la unidad en las listas, y un dibujo geométrico con personalidad que no es la Inter de plantilla. Ya estaba en el repositorio (dirección Sereno) con su OFL."
+      }
+    },
+    "roles": {
+      "saldo": { "familia": "manrope", "peso": 800, "tamano": 2.5, "tope": "11.5vw", "interlinea": 1.05, "espaciado": "-0.02em", "rasgos": "\"tnum\" 1", "uso": "Saldo del mes en la tarjeta del mes", "porque": "La cifra que manda (Von Restorff), 40 sp, con tope por ancho para que un saldo de doce dígitos quepa en 360 dp." },
+      "cifra-grande": { "familia": "manrope", "peso": 800, "tamano": 2.75, "tope": "13vw", "interlinea": 1.05, "espaciado": "-0.02em", "rasgos": "\"tnum\" 1", "uso": "Monto que se escribe en Registro", "porque": "El dominante de la pantalla de registro (Tidwell cap. 5, una sola jerarquía)." },
+      "titular": { "familia": "manrope", "peso": 700, "tamano": 1.375, "interlinea": 1.2, "espaciado": "-0.01em", "uso": "Título de pantalla y mes", "porque": "22 sp: título claro sin competir con el saldo." },
+      "seccion": { "familia": "manrope", "peso": 700, "tamano": 1.0625, "interlinea": 1.3, "uso": "Título de bloque: En qué se te va, Movimientos", "porque": "17 sp: separa bloques sin filetes." },
+      "conclusion": { "familia": "manrope", "peso": 700, "tamano": 1.125, "interlinea": 1.3, "uso": "Título que concluye en los gráficos", "porque": "Knaflic cap. 5: el título dice la conclusión (\"Mercado se lleva el 42 %\"), no solo el tema." },
+      "cifra-media": { "familia": "manrope", "peso": 700, "tamano": 1.125, "interlinea": 1.2, "rasgos": "\"tnum\" 1", "uso": "Ingresos y gastos del mes", "porque": "Segundo nivel de cifra dentro de la tarjeta y del resumen." },
+      "tecla": { "familia": "manrope", "peso": 600, "tamano": 1.5, "interlinea": 1, "rasgos": "\"tnum\" 1", "uso": "Dígitos del teclado propio", "porque": "Dígitos grandes en teclas grandes (Tidwell cap. 5, calculadora)." },
+      "cifra": { "familia": "manrope", "peso": 700, "tamano": 1, "interlinea": 1.3, "rasgos": "\"tnum\" 1", "uso": "Montos de listas, barras y porcentajes", "porque": "Tabulares para alinear por la unidad (Tidwell cap. 5, números)." },
+      "cuerpo": { "familia": "manrope", "peso": 500, "tamano": 1, "interlinea": 1.45, "uso": "Descripciones, avisos y estado vacío", "porque": "16 sp en peso 500: legible con brillo alto." },
+      "boton": { "familia": "manrope", "peso": 700, "tamano": 1, "interlinea": 1.2, "uso": "Botones y opciones del selector", "porque": "Acción en negrita, sin mayúsculas sostenidas." },
+      "opcion": { "familia": "manrope", "peso": 600, "tamano": 0.9375, "interlinea": 1.25, "uso": "Nombre de la categoría en filas, chips y barras", "porque": "15 sp: el nombre siempre acompaña al color y al icono." },
+      "etiqueta": { "familia": "manrope", "peso": 500, "tamano": 0.875, "interlinea": 1.3, "uso": "Rótulos: saldo de octubre, gasto y hora de un movimiento", "porque": "14 sp: el mínimo de texto de la app." },
+      "nota": { "familia": "manrope", "peso": 500, "tamano": 0.875, "interlinea": 1.35, "rasgos": "\"tnum\" 1", "uso": "Texto de apoyo: estado del tope, total del día, avance del mes", "porque": "Mismo tamaño que la etiqueta, con cifras tabulares." },
+      "navegacion": { "familia": "manrope", "peso": 600, "tamano": 0.8125, "interlinea": 1.2, "uso": "Etiquetas de la barra inferior", "porque": "13 sp bajo el icono, como la barra de navegación de Material 3 (12 sp), un punto más para la sans." }
+    }
+  },
+  "forma": {
+    "radio-tarjeta": { "valor": "20px", "porque": "Tarjetas redondeadas: la convención de las apps de finanzas y la señal de que un bloque es una unidad." },
+    "radio-control": { "valor": "16px", "porque": "Teclas, botón flotante y campos: un paso menos que la tarjeta." },
+    "radio-pildora": { "valor": "999px", "porque": "Chips de categoría, selector Gasto o Ingreso e indicador activo de la barra inferior." },
+    "borde": { "valor": "1px", "porque": "Solo divisores y el borde de tarjetas en oscuro." },
+    "foco-anillo": { "valor": "3px", "porque": "Anillo de foco de 3 dp en tinta, a 2 dp del control." }
+  },
+  "luz": {
+    "decision": "Estilo plano (Tidwell cap. 5): las tarjetas se separan del fondo por color, sin sombra. La única sombra es la del botón flotante de registrar, porque flota sobre el contenido que se desplaza. En Compose: `shadowElevation` solo en ese botón.",
+    "sombras": {
+      "flotante": { "valor": "0 6px 16px -4px rgba(15, 74, 56, 0.35)", "porque": "Sombra suave y teñida de verde bajo el botón flotante: dice que está por encima de la lista." }
+    }
+  },
+  "textura": {
+    "decision": "Sin textura: el carácter lo pone la tarjeta del mes. Nada de patrones bajo el texto (Tidwell cap. 5).",
+    "colores": [],
+    "plantilla": null
+  },
+  "espaciado": {
+    "pasos": [4, 8, 12, 16, 24, 32],
+    "porque": "Base de 4 dp. Entre objetivos táctiles hay al menos 8 dp (Fitts, Yablonski cap. 2). La lista reserva abajo el alto del botón flotante más 16 dp para que nada quede tapado.",
+    "nombrados": {
+      "margen": { "valor": "16px", "porque": "Margen lateral de la pantalla." },
+      "fila": { "valor": "64px", "porque": "Alto de un movimiento: icono de 40 dp, dos líneas de texto y aire." },
+      "chip": { "valor": "40px", "porque": "Círculo del icono de categoría en filas y barras." },
+      "accion": { "valor": "56px", "porque": "Alto del botón flotante y del botón Guardar." },
+      "barra": { "valor": "80px", "porque": "Alto de la barra de navegación inferior (Material 3)." },
+      "tecla": { "valor": "56px", "porque": "Alto mínimo de una tecla, por encima de 48 dp, con 8 dp entre teclas. Con espacio de sobra crece hasta 64 dp." }
+    }
+  },
+  "movimiento": {
+    "decision": "Movimiento con propósito y corto, curvas estándar de Material 3. El toque responde al instante (Doherty, menos de 400 ms), las barras del resumen crecen una vez al entrar y el saldo cambia sin animación de conteo. Con reducción de movimiento todo cambia de estado al instante.",
+    "duraciones": {
+      "toque": { "valor": "100ms", "reducido": "0ms", "porque": "Respuesta del botón y de la tecla al presionar." },
+      "corte": { "valor": "200ms", "reducido": "0ms", "porque": "Cambio de mes, de pestaña y de Gasto a Ingreso." },
+      "entrada": { "valor": "300ms", "reducido": "0ms", "porque": "La hoja de registro sube; el aviso de guardado entra." },
+      "grafico": { "valor": "450ms", "reducido": "0ms", "porque": "Las barras crecen desde cero una sola vez al abrir el resumen." }
+    },
+    "curvas": {
+      "estandar": { "valor": "cubic-bezier(0.2, 0, 0, 1)", "porque": "Curva estándar de Material 3." },
+      "entrada": { "valor": "cubic-bezier(0.05, 0.7, 0.1, 1)", "porque": "Desaceleración enfática de Material 3 para lo que entra." },
+      "salida": { "valor": "cubic-bezier(0.3, 0, 0.8, 0.15)", "porque": "Aceleración enfática de Material 3 para lo que sale." }
+    }
+  }
+}

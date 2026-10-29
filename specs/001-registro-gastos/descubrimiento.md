@@ -254,3 +254,177 @@ con los textos del mismo volcado.
 
 - 63 pruebas, 0 fallos: dominio 33, datos 7, ui 23. `verificarSinInternetDebug` pasa y `aapt2 dump
   permissions` no muestra `INTERNET`. `RegistroEnTresPasosTest` pasa (2 casos).
+
+## 2026-10-29 · Rediseño y decisiones para terminar la app
+
+### D-27 · Kotlin aprobado: el plan B en Ionic se descarta
+
+- La tutora respondió el 28-oct-2026 a las 4:24 p. m. que no hay inconveniente en hacer el proyecto con
+  Kotlin (Canvas, conversación 52897203; verificado por API el 29-oct). El documento de diseño explica
+  por qué es multiplataforma con compilación nativa y no híbrida.
+
+### D-28 · Dudas de intención 1, 3 y 5: decisión tomada, revisable
+
+- **Editar y borrar (duda 1):** sí. Se edita monto, tipo y categoría; borrar no pide confirmación y
+  ofrece Deshacer, igual que el registro (D-06, D-23). Fricción solo donde previene errores y mejor
+  deshacer que confirmar (Yablonski, cap. 10; lo segundo es inferencia, el libro no lo dice).
+- **Categorías (duda 3):** las seis fijas de D-09 en esta versión; crear categorías propias queda fuera
+  del alcance de las entregas.
+- **Moneda (duda 5):** solo pesos colombianos (COP), enteros (I-03).
+- **Respaldo (duda 4):** sigue ❓ para el grupo, con D-04.
+- Descartado: esperar la respuesta del grupo antes de seguir; las tres se pueden revertir sin tocar
+  datos guardados.
+
+### D-29 · Dirección visual "Cuenta clara" en lugar de `final`
+
+- Pedido del 29-oct-2026 (HU-009, ADS #586): que la app se sienta como una app de finanzas personales.
+  `final` pasaba contraste y verificaciones pero se leía como un periódico. Nueva intención I-09.
+- Dirección, fuentes (Yablonski, Tidwell, Knaflic y Wendel en O'Reilly Learning) y lo descartado:
+  `docs/diseno/cuenta-clara.md`; tokens `docs/diseno/tokens/cuenta-clara.json`.
+- Mockups medidos (cifras como las publica `contrastes.mjs`, truncadas a dos decimales): texto normal
+  mínimo 4,86:1 en claro y 5,09:1 en oscuro; gráficos 4,19:1 y 3,92:1;
+  0 fallas en 24 combinaciones (`herramientas/resultados/*-cuenta-clara.json`).
+
+## 2026-10-29 · S8, Cuenta clara en la app (HU-009, I-09)
+
+### D-30 · Fuentes: Manrope estática de google/fonts, no derivada del woff2
+
+```yaml
+decision: tema/fuentes
+valor: Manrope 4.501 en .ttf estáticos Medium, SemiBold, Bold y ExtraBold (500, 600, 700 y 800), de google/fonts en el commit 10a708073179c32928eb894e53465fca8106772f, con su OFL.txt
+detonante: la orden pedía derivar los estáticos del woff2 del repo con fontTools y, si no estaba, bajarlos de google/fonts o del repo del autor
+alternativas:
+  - derivar de docs/diseno/fuentes/manrope/manrope-latin-wght-normal.woff2 con fontTools   # no se pudo: "import fontTools" y "import brotli" dan ModuleNotFoundError en el Python 3.14.5 de la máquina; no se instaló nada en el entorno
+  - sharanda/manrope (repo del autor)   # la API de GitHub responde 404; según upstream_info.md de google/fonts, el desarrollo siguió en aaronbell/manrope
+  - la variable Manrope[wght].ttf con FontVariation   # mismo motivo que D-15: no se comprobó que el escritorio aplique los ejes
+evidencia: blobs de git iguales a los que lista la API para ofl/manrope/static en 10a70807; un script propio (lee cmap y GSUB sin fontTools) confirmó usWeightClass 500/600/700/800, el rasgo tnum y los glifos de la app (tildes, ñ, ¿, ¡, ·, U+2212 y U+00A0)
+invariante: I-09 (una sola familia, cifras tabulares) sin depender del navegador
+condiciones: si se necesita el peso 400 o cursiva, sale del mismo commit
+fecha: 2026-10-29
+```
+
+- Igual que con Newsreader (D-15), la rama principal de google/fonts solo tiene la variable: los estáticos
+  se quitaron en `70b0fc8a` y se bajaron de su padre.
+- SHA-256 de lo empaquetado: Manrope-Medium `ce723a0caf038ff3d485977393089708e0a355bf6b7bc57250df0cc88088d3ae`,
+  Manrope-SemiBold `590a24ea5ab38be6ac9e1e97077c759d9f30e3e0413d0ac63d70f3226077353a`, Manrope-Bold
+  `30b8080a7e723b37fac3a0f15fb61148b6dacd904aeac9ce85c4913f349ec4c1`, Manrope-ExtraBold
+  `82bf5a0a29936bff5e538b0c288ce2511e89661676d350b60e24ef1db87c90c3`, OFL-Manrope.txt
+  `538144f4fe6c0271ebd9fe895ccddd4ce52b838f7ad288b0366590a1bb22940d`.
+- Salen del APK los siete cortes de Newsreader, JetBrains Mono Medium y sus dos licencias.
+
+### D-31 · El tema es `cuenta-clara.json`, y una prueba lo sostiene
+
+- `ColoresDeBolsillo` tiene un campo por token (29, con los doce de categoría), el esquema de Material 3
+  sigue el bloque `material3` (18 roles) y los roles propios el bloque `propios` (8). `TokensTest` lee el
+  JSON y compara colores, roles, los 14 roles tipográficos (peso, tamaño, interlínea, espaciado y `tnum`),
+  los topes por ancho del saldo (11,5 %) y del monto (13 %), las medidas nombradas, los pasos de
+  espaciado y las cuatro duraciones. Reemplaza a la comparación con `final.json`.
+- Los paneles de Ingresos y Gastos (blanco al 8 %), su burbuja (14 %) y la pista de la cinta (18 %) no
+  son tokens: se componen en el tema igual que en el mockup. La prueba comprueba que el panel da
+  `#225848` en claro y `#2A644E` en oscuro, como lo midió el diseño.
+- Sin retícula ni sombra dura. La única sombra es la de Registrar: elevación de 6 dp teñida con la marca
+  al 35 %. 🟡 Compose no tiene desplazamiento ni dispersión negativa como el `box-shadow` del token; es una
+  aproximación que se vio parecida en el emulador, no medida.
+- Movimiento: presión de Registrar, teclas y categorías con `toque` (100 ms); selector, filtro e indicador
+  de la barra con `corte` (200 ms). ✅ Compose ui-android 1.11.2 lee la escala de animación del sistema
+  (clases `WindowRecomposer_androidKt.getAnimationScaleFlowFor` y `MotionDurationScaleImpl` en el `.aar`).
+  ❓ No se probó en el emulador con "Quitar animaciones"; se averigua con
+  `adb shell settings put global animator_duration_scale 0`.
+- Descartado por ahora: que las barras del Resumen crezcan al abrir (token `grafico`): queda definido y sin
+  uso, para que las capturas y las pruebas no dependan del momento.
+
+### D-32 · Piezas por rol, una sola implementación
+
+- En `componentes/`: `TarjetaDelMes`, `ChipDeCategoria`, `FilaDeMovimiento`, `MovimientosPorDia` con
+  `CabeceraDeDia`, `BarraDeCategoria`, `FranjaDeFlujo`, `SelectorDeTipo`, `FiltroEnChips`,
+  `TecladoNumerico`, `EstadoVacio`, `ConfirmacionDeRegistro`, `BotonRegistrar`, `BarraDeNavegacion`,
+  `Tarjeta`, cabeceras y botones. Las variantes van por parámetro (chip de 40 o 32 dp, barra con o sin
+  porcentaje), no por copia.
+- Los iconos son los 22 símbolos de `mockups/cuenta-clara/iconos.svg` como `ImageVector` (trazo 1,9,
+  remates redondos). `IconosTest` compara cada `path` con el SVG y cada `rect` o `circle` por su caja.
+- Las consultas de contenedor del mockup (`@container` sobre el lienzo, en rem) se traducen con el ancho
+  del lienzo que publica `MarcoDePantalla` en un `CompositionLocal`, medido en sp por el tamaño de letra del
+  sistema: paneles lado a lado desde 21 rem, en filas desde 19 rem y apilados por debajo; franja Entró y
+  Salió lado a lado desde 20 rem; categorías de Registro en tres columnas desde 20 rem y en dos con el icono
+  al lado por debajo.
+- Registrar tiene la forma del botón flotante extendido pero va anclado en el muelle, como decidió el
+  mockup (`cuenta-clara.md`, sección 5): la lista termina encima. La confirmación con Deshacer va en el
+  muelle sobre Registrar, como un aviso de Material, y sigue sin temporizador (D-23).
+- Contraste calculado desde el tema (`ContrasteTest`): 17 pares de texto (4,5:1) y 22 elementos gráficos
+  (3:1) por tema, incluidos los seis iconos contra su tinte, las seis barras destacadas sobre la
+  superficie, la opción elegida, la cinta del mes y el anillo de foco. Mínimos: texto 4,87:1 en claro
+  (acción sobre fondo) y 5,14:1 en oscuro (sobre-marca-suave sobre el panel); gráficos 4,18:1 y 3,94:1 (la
+  cinta). Los mockups midieron 4,86, 5,09, 4,19 y 3,92: la prueba redondea a dos decimales y la
+  herramienta trunca; el panel compuesto puede diferir en una unidad por canal.
+- I-09, nunca solo color: `CategoriaEnLaFilaTest` dibuja una fila por categoría en claro y en oscuro y
+  comprueba el nombre, el tinte del círculo y que el icono tenga píxeles del color de su categoría.
+
+### D-33 · Lo que se apartó de los mockups en las pantallas, y por qué
+
+- Inicio: el mes va sin flechas, porque cambiar de mes desde Inicio es de HU-004. Muestra los cinco
+  movimientos más recientes agrupados por día ("Hoy", "Ayer", "Martes 27") y las tres categorías mayores.
+- La fila dice "Gasto · 9:48" y no solo la hora (D-21): la palabra acompaña al signo y al color.
+- El sello "guardado en este teléfono · fecha" de `final` se reemplaza por el candado con "Guardado solo
+  en este teléfono" de la tarjeta; se quitaron `ultimoGuardado` y `Formato.sello`, que quedaban sin uso.
+- Historial: se conservan las flechas de mes que ya existían (no se quita una función), en una fila bajo
+  el título; el mockup no las trae y el selector definitivo es de HU-004. El filtro Todos, Gastos o
+  Ingresos entró porque era trivial: un estado local sobre la lista que ya había. El total del día es el
+  neto (lo que entró menos lo que salió) con su signo; 🟡 en un día con ingreso y gastos el neto puede
+  leerse como "lo que gasté hoy": queda revisable con el grupo. No hay "Mostrar del 1 al 24": se ve el mes
+  completo.
+- Categorías: sin topes (HU-006), cada tarjeta dice "Sin tope · $ X este mes" y no hay botón; el rótulo
+  es el mes ("Octubre 2026") y no "Topes de octubre".
+- Resumen: "Te quedan" (o "Saldo del mes" si es negativo), la frase "Gastaste el N % de lo que entró." y
+  el título que concluye con el porcentaje redondeado a entero (37,9 da 38). Las barras se miden contra la
+  mayor y solo van las categorías con gastos. Sin "Gasto día a día" (HU-007).
+- Registro: las categorías y el teclado van fijos en el muelle; el monto y la fecha se centran en lo que
+  sobra. Sin monto válido, el aviso (icono y texto en `fallo`) reemplaza la indicación encima de las
+  categorías, donde siempre está a la vista. La fecha ("Hoy, 29 oct") se muestra como dato, sin forma de
+  botón: cambiarla no existe y un control que no hace nada promete de más. Teclas de 64 dp si la pantalla
+  mide 860 dp de alto o más, como el mockup.
+- La ventana de arranque de Android usa el `fondo` de Cuenta clara en claro y en oscuro.
+
+### D-34 · Lo que queda para órdenes posteriores
+
+- HU-004: cambiar de mes desde Inicio y el selector de mes definitivo del Historial.
+- HU-006: topes (tarjeta con barra hacia el tope, naranja de alerta, "Fijar tope" y "Ajustar tope").
+- HU-007: el gasto día a día y el crecer de las barras con el token `grafico`.
+- Editar y borrar movimientos (D-28) y cambiar la fecha de un registro.
+- ❓ TalkBack: no se corrió un lector de pantalla; las descripciones están en las pruebas de semántica.
+
+### S8 · Verificación (29-oct)
+
+- Pruebas: `./gradlew :dominio:jvmTest :datos:jvmTest :ui:jvmTest --rerun-tasks --no-daemon --console=plain`
+  da `BUILD SUCCESSFUL`: 80 pruebas, 0 fallos (dominio 33, datos 7, ui 40; en ui eran 23 al cerrar el
+  paso 2). `RegistroEnTresPasosTest` pasa (2 casos) sin cambios.
+- `./gradlew :app:android:assembleDebug :app:android:verificarSinInternetDebug :app:escritorio:compileKotlinJvm --no-daemon --console=plain`:
+  `BUILD SUCCESSFUL`. `aapt2 dump permissions` (build-tools 36.0.0) sobre `android-debug.apk` no muestra
+  `INTERNET` (I-02).
+- Emulador `Pixel_6_API_35` (Android 15, 1080 x 2400, densidad 420), con la app instalada encima de la de
+  S5 (`adb install -r`, sin borrar sus datos: el ingreso de 3.200.000 y el gasto de 18.500 del 28-oct). Se
+  registraron con el teclado propio, tocando los nodos encontrados con `uiautomator dump`, siete gastos
+  (Mercado 54.300 y 23.700, Servicios 98.000, Ocio 32.000, Salud 45.000, Transporte 12.000 y Otros 41.200)
+  y un ingreso de 250.000 en Otros. La app mostró ingresos 3.450.000, gastos 324.700 y saldo 3.125.300,
+  que cuadran con la suma a mano.
+- Capturas en `capturas/cuenta-clara/` (17, de 1080 x 2400), revisadas una por una:
+
+| Captura | Qué se revisó |
+|---|---|
+| `inicio-oscuro.png`, `inicio-claro.png` | tarjeta del mes con paneles lado a lado, cinta "Día 29 de 31", candado, arcos sin texto encima, tres categorías mayores (la mayor en su color, las demás en gris) |
+| `inicio-con-deshacer-oscuro.png` | la confirmación con Deshacer sobre Registrar; la lista termina encima |
+| `inicio-final-de-la-lista-oscuro.png`, `-claro.png` | la última fila termina en y = 1821 px y Registrar empieza en y = 1993 px (volcado de uiautomator): nada tapado |
+| `registro-oscuro.png`, `registro-claro.png` | selector en píldora, monto con cursor fijo, fecha como dato, seis categorías en tres columnas, teclas de 64 dp con 8 dp entre ellas |
+| `historial-oscuro.png`, `historial-claro.png` | franja Entró y Salió, filtro con Todos elegido y su check, "Hoy · jueves 29" con el total del día, ingreso en verde con + y gastos en tinta con − |
+| `categorias-oscuro.png`, `categorias-claro.png` | una tarjeta por categoría con icono, nombre y "Sin tope · $ X este mes", sin botón |
+| `resumen-oscuro.png`, `resumen-claro.png` | "Te quedan", "Gastaste el 9 % de lo que entró.", "Servicios se lleva el 30 % de tus gastos" con la barra mayor en violeta y el resto en gris |
+| `inicio-texto-130-claro.png`, `inicio-texto-130-final-de-la-lista-claro.png` | con `font_scale` 1.3: paneles apilados, el saldo en su tope sin recortarse, la barra con "Categorías" entera y la última fila sobre Registrar |
+| `registro-texto-130-claro.png`, `historial-texto-130-claro.png` | categorías en dos columnas con el icono al lado y la franja en filas, sin recortes |
+
+- Supuesto que se cayó al capturar: el primer toque después de `cmd uimode night no` se perdió mientras la
+  app cambiaba de tema, y la primera captura "de Inicio en claro" salió con el Resumen. Se repitieron todas
+  las de claro comprobando en el volcado de la interfaz el texto de la pantalla antes de cada captura.
+- Al terminar: `font_scale` vuelve a 1.0 y el modo del sistema a oscuro (como estaba al arrancar), y el
+  emulador se apagó con `adb emu kill`.
+- ❓ No se probó a 360 dp en el emulador (el Pixel 6 mide 411 dp); a 360 x 640 lo cubren `MarcoTest` y
+  `PantallasTest` en escritorio.
+

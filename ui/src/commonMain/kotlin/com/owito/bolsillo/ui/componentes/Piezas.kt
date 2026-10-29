@@ -1,12 +1,19 @@
 package com.owito.bolsillo.ui.componentes
 
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -17,12 +24,22 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.graphics.vector.addPathNodes
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -30,214 +47,698 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
+import com.owito.bolsillo.dominio.Categoria
 import com.owito.bolsillo.dominio.Movimiento
+import com.owito.bolsillo.dominio.TipoDeMovimiento
 import com.owito.bolsillo.dominio.TotalPorCategoria
 import com.owito.bolsillo.dominio.enBogota
 import com.owito.bolsillo.ui.Formato
 import com.owito.bolsillo.ui.tema.Bolsillo
+import com.owito.bolsillo.ui.tema.Formas
 import com.owito.bolsillo.ui.tema.Medidas
+import com.owito.bolsillo.ui.tema.Movimiento as Mov
+import com.owito.bolsillo.ui.tema.TipografiaDeBolsillo
+import kotlinx.datetime.LocalDate
 
-/** Cabeza de pantalla: titular a la izquierda, rótulo a la derecha, filete de 2 dp debajo. */
+/** Etiquetas de prueba de las piezas. */
+object MarcasDePiezas {
+    const val SALDO = "saldo"
+    const val TARJETA_DEL_MES = "tarjeta-del-mes"
+    fun chip(categoria: Categoria) = "chip-${categoria.slug}"
+    fun fila(movimiento: Movimiento) = "fila-${movimiento.id}"
+}
+
+/** Un divisor de 1 dp entre filas de una tarjeta. */
 @Composable
-fun Cabeza(titular: String, rotulo: String?) {
-    val colores = Bolsillo.colores
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .fileteInferior(Medidas.bordeEstructura, colores.imprenta)
-            .padding(top = Medidas.e3, bottom = Medidas.e2 + Medidas.bordeEstructura),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.Bottom,
+fun Divisor(modifier: Modifier = Modifier) {
+    Box(modifier.fillMaxWidth().height(Medidas.borde).background(Bolsillo.colores.linea))
+}
+
+/** Cabecera de una sección de la barra: título de pantalla y, debajo, el rótulo (el mes). */
+@Composable
+fun CabeceraDePantalla(titulo: String, subtitulo: String? = null) {
+    Column(
+        modifier = Modifier.fillMaxWidth().heightIn(min = 72.dp).padding(top = Medidas.e2),
+        verticalArrangement = Arrangement.spacedBy(2.dp, Alignment.CenterVertically),
     ) {
-        Text(titular, style = Bolsillo.tipografia.titular, modifier = Modifier.semantics { heading() })
-        if (rotulo != null) Text(rotulo, style = Bolsillo.tipografia.etiqueta, color = colores.menuda)
+        Text(titulo, style = Bolsillo.tipografia.titular, modifier = Modifier.semantics { heading() })
+        if (subtitulo != null) Text(subtitulo, style = Bolsillo.tipografia.etiqueta, color = Bolsillo.colores.tintaSuave)
     }
 }
 
-/** Ingresos y gastos lado a lado, entre filetes. */
-@Composable
-fun Flujo(
-    rotuloIngresos: String,
-    ingresos: Long,
-    rotuloGastos: String,
-    gastos: Long,
-    modifier: Modifier = Modifier,
-) {
-    val colores = Bolsillo.colores
-    val tipo = Bolsillo.tipografia
-    Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .height(IntrinsicSize.Min)
-            .fileteSuperior(Medidas.bordeEstructura, colores.imprenta)
-            .fileteInferior(Medidas.bordeEstructura, colores.imprenta),
-    ) {
-        Column(Modifier.weight(1f).padding(top = Medidas.e2, bottom = 12.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(rotuloIngresos, style = tipo.etiqueta, color = colores.menuda)
-            Text(
-                Formato.ingresos(ingresos),
-                style = tipo.cifraMedia,
-                color = if (ingresos > 0) colores.ingreso else colores.imprenta,
-                maxLines = 1,
-                modifier = Modifier.semantics { contentDescription = "${Formato.miles(ingresos)} pesos" },
-            )
-        }
-        Spacer(Modifier.width(Medidas.bordeEstructura).fillMaxHeight().background(colores.imprenta))
-        Column(
-            Modifier.weight(1f).padding(start = Medidas.e3, top = Medidas.e2, bottom = 12.dp),
-            verticalArrangement = Arrangement.spacedBy(2.dp),
-        ) {
-            Text(rotuloGastos, style = tipo.etiqueta, color = colores.menuda)
-            Text(
-                Formato.gastos(gastos),
-                style = tipo.cifraMedia,
-                maxLines = 1,
-                modifier = Modifier.semantics { contentDescription = "${Formato.miles(gastos)} pesos" },
-            )
-        }
-    }
-}
+/** Una flecha del selector de mes: lo que dice al lector de pantalla y si se puede tocar. */
+class FlechaDeMes(val descripcion: String, val activa: Boolean, val alTocar: () -> Unit)
 
-/** Título de sección con filete y, si hay, un enlace a la derecha ("Resumen ›"). */
+/**
+ * El mes como cabecera: "Octubre 2026" centrado, con flechas a los lados si se puede cambiar de
+ * mes. Sin flechas, el título queda solo (Inicio, mientras la navegación entre meses no exista).
+ */
 @Composable
-fun TituloDeSeccion(titulo: String, enlace: String? = null, alTocarEnlace: () -> Unit = {}) {
-    val colores = Bolsillo.colores
+fun CabeceraDeMes(titulo: String, anterior: FlechaDeMes? = null, siguiente: FlechaDeMes? = null, destacado: Boolean = true) {
+    val estilo = if (destacado) Bolsillo.tipografia.titular else Bolsillo.tipografia.seccion
     Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .heightIn(min = Medidas.objetivoTactil)
-            .fileteInferior(Medidas.bordeEstructura, colores.imprenta),
-        horizontalArrangement = Arrangement.SpaceBetween,
+        modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp),
         verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(Medidas.e2),
     ) {
-        Text(titulo, style = Bolsillo.tipografia.boton, modifier = Modifier.weight(1f).semantics { heading() })
+        if (anterior != null) BotonIcono(Iconos.izquierda, anterior.descripcion, anterior.alTocar, anterior.activa)
+        Text(
+            titulo,
+            style = estilo,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.weight(1f).semantics { heading() },
+        )
+        if (siguiente != null) BotonIcono(Iconos.derecha, siguiente.descripcion, siguiente.alTocar, siguiente.activa)
+    }
+}
+
+/** Botón redondo de 48 dp con un icono: cerrar, mes anterior y siguiente. */
+@Composable
+fun BotonIcono(icono: ImageVector, descripcion: String, alTocar: () -> Unit, activo: Boolean = true) {
+    val colores = Bolsillo.colores
+    Box(
+        modifier = Modifier
+            .size(Medidas.objetivoTactil)
+            .anilloDeFoco(Medidas.objetivoTactil)
+            .clip(Formas.pildora)
+            .clickable(enabled = activo, role = Role.Button, onClick = alTocar)
+            .semantics { contentDescription = descripcion },
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(icono, contentDescription = null, tint = if (activo) colores.tinta else colores.tintaSuave, modifier = Modifier.size(Medidas.icono))
+    }
+}
+
+/** Botón de texto en el color de la acción ("Deshacer"), de 48 dp de alto como mínimo. */
+@Composable
+fun BotonDeTexto(texto: String, alTocar: () -> Unit, modifier: Modifier = Modifier) {
+    Box(
+        modifier = modifier
+            .heightIn(min = Medidas.objetivoTactil)
+            .widthIn(min = Medidas.objetivoTactil)
+            .anilloDeFoco(Medidas.objetivoTactil)
+            .clip(Formas.pildora)
+            .clickable(role = Role.Button, onClick = alTocar)
+            .padding(horizontal = Medidas.e3),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(texto, style = Bolsillo.tipografia.boton, color = Bolsillo.colores.accion)
+    }
+}
+
+/** Título de bloque ("En qué se te va") con un enlace a la derecha ("Ver resumen ›"). */
+@Composable
+fun CabeceraDeBloque(titulo: String, enlace: String? = null, alTocarEnlace: () -> Unit = {}) {
+    val colores = Bolsillo.colores
+    FlowRow(
+        modifier = Modifier.fillMaxWidth().padding(bottom = Medidas.e2),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalArrangement = Arrangement.Center,
+    ) {
+        Text(
+            titulo,
+            style = Bolsillo.tipografia.seccion,
+            modifier = Modifier.heightIn(min = Medidas.objetivoTactil).padding(vertical = 12.dp).semantics { heading() },
+        )
         if (enlace != null) {
             Row(
                 modifier = Modifier
                     .heightIn(min = Medidas.objetivoTactil)
-                    .widthIn(min = Medidas.objetivoTactil)
-                    .anilloDeFoco()
-                    .clickable(role = Role.Button, onClick = alTocarEnlace),
+                    .anilloDeFoco(Medidas.objetivoTactil)
+                    .clip(Formas.pildora)
+                    .clickable(role = Role.Button, onClick = alTocarEnlace)
+                    .padding(start = Medidas.e3, end = Medidas.e1),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.End,
+                horizontalArrangement = Arrangement.spacedBy(2.dp),
             ) {
-                Text(enlace, style = Bolsillo.tipografia.nota)
-                Icon(Iconos.derecha, contentDescription = null, modifier = Modifier.size(20.dp))
+                Text(enlace, style = Bolsillo.tipografia.boton, color = colores.accion)
+                Icon(Iconos.derecha, contentDescription = null, tint = colores.accion, modifier = Modifier.size(Medidas.iconoChico))
             }
         }
     }
 }
 
 /**
- * La barra apilada numerada de Cartel: un tramo por categoría con gastos, de ancho proporcional
- * y con su puesto escrito dentro. Es decorativa: la misma información va en la lista de al lado.
+ * El icono de una categoría: un círculo con el tinte de su color y el icono en su color. Siempre
+ * va con el nombre de la categoría al lado; el color nunca es la única pista.
  */
 @Composable
-fun BarraApilada(totales: List<TotalPorCategoria>, alto: Int = 32) {
-    val colores = Bolsillo.colores
-    val conGastos = totales.filter { it.total > 0 }
-    Row(
-        modifier = Modifier.fillMaxWidth().height(alto.dp).clearAndSetSemantics {},
-        horizontalArrangement = Arrangement.spacedBy(2.dp),
+fun ChipDeCategoria(categoria: Categoria, tamano: Dp = Medidas.chip, tamanoIcono: Dp = Medidas.icono) {
+    val color = Bolsillo.colores.de(categoria)
+    Box(
+        modifier = Modifier.size(tamano).background(color.fondo, Formas.pildora).testTag(MarcasDePiezas.chip(categoria)),
+        contentAlignment = Alignment.Center,
     ) {
-        conGastos.forEachIndexed { i, total ->
+        Icon(Iconos.de(categoria), contentDescription = null, tint = color.color, modifier = Modifier.size(tamanoIcono))
+    }
+}
+
+/**
+ * El tamaño de un texto con tope por ancho de pantalla, como `min(2.5rem, 11.5vw)` del mockup: con
+ * la letra del sistema grande, el saldo deja de crecer cuando llega al tope y no se recorta.
+ */
+@Composable
+fun conTope(estilo: TextStyle, proporcion: Float): TextStyle {
+    val anchoDePantalla = LocalAnchoDelLienzo.current + Medidas.margen * 2
+    val tope: TextUnit = with(LocalDensity.current) { (anchoDePantalla * proporcion).toSp() }
+    return if (tope.value < estilo.fontSize.value) estilo.copy(fontSize = tope) else estilo
+}
+
+/**
+ * Cómo se acomodan Ingresos y Gastos dentro de la tarjeta y Entró y Salió en las franjas, según
+ * el ancho del lienzo medido en "rem" (16 sp, que crecen con el tamaño de letra del sistema): lado
+ * a lado si caben, una fila por concepto si no, y el rótulo sobre la cifra con letra muy grande.
+ */
+private enum class Acomodo { LADO_A_LADO, FILAS, APILADO }
+
+@Composable
+private fun acomodo(ladoALadoDesde: Float, filasDesde: Float): Acomodo {
+    val rem = 16f * LocalDensity.current.fontScale
+    val enRem = LocalAnchoDelLienzo.current.value / rem
+    return when {
+        enRem >= ladoALadoDesde -> Acomodo.LADO_A_LADO
+        enRem >= filasDesde -> Acomodo.FILAS
+        else -> Acomodo.APILADO
+    }
+}
+
+/** Los arcos de la tarjeta del mes: dos arcos concéntricos de 1 dp, decorativos, sin texto encima. */
+private val ARCOS: ImageVector = ImageVector.Builder(
+    name = "arcos",
+    defaultWidth = 64.dp,
+    defaultHeight = 52.dp,
+    viewportWidth = 64f,
+    viewportHeight = 52f,
+).apply {
+    listOf("M31.55 0A80 80 0 0 0 64 24.16", "M1.67 0A105 105 0 0 0 64 50.62").forEach {
+        addPath(pathData = addPathNodes(it), fill = null, stroke = SolidColor(Color.Black), strokeLineWidth = 1f)
+    }
+}.build()
+
+/**
+ * La tarjeta del mes, el único bloque de color fuerte de la app: el saldo, Ingresos y Gastos en
+ * paneles, la cinta del avance del mes ("Día 29 de 31") y la promesa de privacidad con el candado.
+ * Los dos arcos de la esquina son decorativos y quedan en una caja donde no hay texto.
+ */
+@Composable
+fun TarjetaDelMes(
+    rotulo: String,
+    saldo: Long,
+    ingresos: Long,
+    gastos: Long,
+    dia: Int,
+    diasDelMes: Int,
+    frase: String? = null,
+) {
+    val colores = Bolsillo.colores
+    val tipo = Bolsillo.tipografia
+    Box(
+        Modifier
+            .fillMaxWidth()
+            .clip(Formas.tarjeta)
+            .background(colores.tarjetaMes)
+            .testTag(MarcasDePiezas.TARJETA_DEL_MES),
+    ) {
+        Icon(
+            ARCOS,
+            contentDescription = null,
+            tint = colores.sobreTarjetaMesSuave.copy(alpha = 0.55f),
+            modifier = Modifier.align(Alignment.TopEnd).size(64.dp, 52.dp),
+        )
+        Column(Modifier.fillMaxWidth().padding(20.dp)) {
+            Text(rotulo, style = tipo.etiqueta, color = colores.sobreTarjetaMesSuave, modifier = Modifier.semantics { heading() })
+            Text(
+                Formato.pesos(saldo),
+                style = conTope(tipo.saldo, TipografiaDeBolsillo.TOPE_SALDO),
+                color = colores.sobreTarjetaMes,
+                maxLines = 1,
+                softWrap = false,
+                modifier = Modifier
+                    .padding(top = Medidas.e2)
+                    .testTag(MarcasDePiezas.SALDO)
+                    .semantics { contentDescription = "$rotulo: ${Formato.pesosHablados(saldo)}" },
+            )
+            if (frase != null) {
+                Text(frase, style = tipo.cuerpo, color = colores.sobreTarjetaMesSuave, modifier = Modifier.padding(top = Medidas.e1))
+            }
+            PanelesDelMes(ingresos, gastos, acomodo(ladoALadoDesde = 21f, filasDesde = 19f))
+            Text(
+                "Día $dia de $diasDelMes",
+                style = tipo.nota,
+                color = colores.sobreTarjetaMesSuave,
+                modifier = Modifier.padding(top = Medidas.e4),
+            )
+            // La cinta del avance del mes: el mismo dato que el texto de arriba, en gráfico.
             Box(
-                modifier = Modifier.weight(maxOf(total.decimas, 1).toFloat()).fillMaxHeight().background(colores.imprenta),
-                contentAlignment = Alignment.Center,
+                Modifier
+                    .padding(top = Medidas.e2)
+                    .fillMaxWidth()
+                    .height(6.dp)
+                    .clip(Formas.pildora)
+                    .background(colores.pistaDeCinta)
+                    .clearAndSetSemantics {},
             ) {
-                Text("${i + 1}", style = Bolsillo.tipografia.navegacion.copy(fontStyle = Bolsillo.tipografia.indice.fontStyle), color = colores.pliego, maxLines = 1)
+                Box(
+                    Modifier
+                        .fillMaxWidth((dia.toFloat() / diasDelMes).coerceIn(0f, 1f))
+                        .fillMaxHeight()
+                        .clip(Formas.pildora)
+                        .background(colores.sobreTarjetaMesSuave),
+                )
+            }
+            Row(
+                modifier = Modifier.padding(top = Medidas.e3),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(Medidas.e2),
+            ) {
+                Icon(Iconos.candado, contentDescription = null, tint = colores.sobreTarjetaMesSuave, modifier = Modifier.size(Medidas.iconoChico))
+                Text("Guardado solo en este teléfono", style = tipo.nota, color = colores.sobreTarjetaMesSuave)
             }
         }
     }
 }
 
-/** Una fila de movimiento: día (opcional), icono que entra o sale, categoría, rótulo y monto con signo. */
+private class Panel(val rotulo: String, val cifra: String, val hablado: String, val icono: ImageVector)
+
 @Composable
-fun FilaDeMovimiento(movimiento: Movimiento, conDia: Boolean) {
+private fun PanelesDelMes(ingresos: Long, gastos: Long, acomodo: Acomodo) {
+    val paneles = listOf(
+        Panel("Ingresos", Formato.ingresos(ingresos), Formato.pesosHablados(ingresos), Iconos.entra),
+        Panel("Gastos", Formato.gastos(gastos), Formato.pesosHablados(gastos), Iconos.sale),
+    )
+    if (acomodo == Acomodo.LADO_A_LADO) {
+        Row(Modifier.padding(top = Medidas.e4).height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(Medidas.e2)) {
+            paneles.forEach { PanelDelMes(it, acomodo, Modifier.weight(1f).fillMaxHeight()) }
+        }
+    } else {
+        Column(Modifier.padding(top = Medidas.e4), verticalArrangement = Arrangement.spacedBy(Medidas.e2)) {
+            paneles.forEach { PanelDelMes(it, acomodo, Modifier.fillMaxWidth()) }
+        }
+    }
+}
+
+@Composable
+private fun PanelDelMes(panel: Panel, acomodo: Acomodo, modifier: Modifier) {
+    val rotulo = panel.rotulo
+    val cifra = panel.cifra
+    val hablado = panel.hablado
+    val icono = panel.icono
     val colores = Bolsillo.colores
     val tipo = Bolsillo.tipografia
-    val momento = movimiento.instante.enBogota()
-    val tinta = if (movimiento.esIngreso) colores.ingreso else colores.gasto
-    val rotulo = (if (movimiento.esIngreso) "Ingreso" else "Gasto") + " · " + Formato.hora(momento)
+    val burbuja = @Composable {
+        Box(Modifier.size(Medidas.chipChico).background(colores.burbujaDeTarjeta, Formas.pildora), contentAlignment = Alignment.Center) {
+            Icon(icono, contentDescription = null, tint = colores.sobreTarjetaMes, modifier = Modifier.size(Medidas.iconoChico))
+        }
+    }
+    val textoDelRotulo = @Composable { m: Modifier -> Text(rotulo, style = tipo.etiqueta, color = colores.sobreTarjetaMesSuave, modifier = m) }
+    val textoDeLaCifra = @Composable {
+        Text(
+            cifra,
+            style = tipo.cifraMedia,
+            color = colores.sobreTarjetaMes,
+            maxLines = 1,
+            softWrap = false,
+            modifier = Modifier.semantics { contentDescription = "$rotulo: $hablado" },
+        )
+    }
+    val base = modifier.background(colores.panelDeTarjeta, Formas.control).padding(Medidas.e3)
+    when (acomodo) {
+        Acomodo.LADO_A_LADO -> Column(base, verticalArrangement = Arrangement.spacedBy(Medidas.e2)) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Medidas.e3)) {
+                burbuja()
+                textoDelRotulo(Modifier)
+            }
+            textoDeLaCifra()
+        }
+        Acomodo.FILAS -> Row(base, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Medidas.e3)) {
+            burbuja()
+            textoDelRotulo(Modifier.weight(1f))
+            textoDeLaCifra()
+        }
+        Acomodo.APILADO -> Row(base, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Medidas.e3)) {
+            burbuja()
+            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                textoDelRotulo(Modifier)
+                textoDeLaCifra()
+            }
+        }
+    }
+}
+
+/**
+ * Un movimiento: el icono de su categoría, el nombre, "Gasto · 9:48" debajo y el monto a la
+ * derecha con su signo. El ingreso va en verde con +; el gasto en tinta con −. El color nunca va
+ * solo: el signo y la palabra dicen lo mismo.
+ */
+@Composable
+fun FilaDeMovimiento(movimiento: Movimiento) {
+    val colores = Bolsillo.colores
+    val tipo = Bolsillo.tipografia
+    val rotulo = (if (movimiento.esIngreso) "Ingreso" else "Gasto") + " · " + Formato.hora(movimiento.instante.enBogota())
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .heightIn(min = Medidas.fila)
-            .fileteInferior(Medidas.bordeReticula, colores.imprenta)
             .padding(vertical = Medidas.e2)
+            .testTag(MarcasDePiezas.fila(movimiento))
             .semantics(mergeDescendants = true) {},
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        horizontalArrangement = Arrangement.spacedBy(Medidas.e3),
     ) {
-        if (conDia) Text("${momento.date.day}", style = tipo.indice, modifier = Modifier.width(32.dp))
-        Icon(if (movimiento.esIngreso) Iconos.ingreso else Iconos.gasto, contentDescription = null, tint = tinta, modifier = Modifier.size(24.dp))
+        ChipDeCategoria(movimiento.categoria)
         Column(Modifier.weight(1f)) {
-            Text(movimiento.categoria.nombre, style = tipo.cuerpo, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            Text(rotulo, style = tipo.etiqueta, color = colores.menuda)
+            Text(movimiento.categoria.nombre, style = tipo.opcion)
+            Text(rotulo, style = tipo.etiqueta, color = colores.tintaSuave)
         }
         Text(
             Formato.conSigno(movimiento),
             style = tipo.cifra,
-            color = tinta,
+            color = if (movimiento.esIngreso) colores.ingreso else colores.gasto,
             textAlign = TextAlign.End,
             maxLines = 1,
+            softWrap = false,
             modifier = Modifier.semantics { contentDescription = Formato.hablado(movimiento) },
         )
     }
 }
 
-/** Botón cuadrado de 48 dp con borde de 2 dp (cerrar, mes anterior y siguiente). */
+/**
+ * Los movimientos agrupados por día, del más reciente al más antiguo: la cabecera del día ("Hoy",
+ * "Ayer", "Martes 27") y una tarjeta con sus filas. Con [conTotal] la cabecera lleva el total del día.
+ */
 @Composable
-fun BotonCuadro(icono: ImageVector, descripcion: String, alTocar: () -> Unit, activo: Boolean = true) {
+fun MovimientosPorDia(movimientos: List<Movimiento>, hoy: LocalDate, conDiaDeLaSemana: Boolean = false, conTotal: Boolean = false) {
+    Column(verticalArrangement = Arrangement.spacedBy(Medidas.e4)) {
+        movimientos.groupBy { it.instante.enBogota().date }.forEach { (fecha, delDia) ->
+            Column {
+                val total = delDia.sumOf { if (it.esIngreso) it.monto.pesos else -it.monto.pesos }
+                CabeceraDeDia(
+                    titulo = Formato.tituloDeDia(fecha, hoy, conDiaDeLaSemana),
+                    descripcion = Formato.tituloDeDia(fecha, hoy) + ", " + Formato.fechaLarga(fecha),
+                    total = if (conTotal) total else null,
+                )
+                Tarjeta(relleno = PaddingValues(horizontal = Medidas.e4, vertical = Medidas.e1)) {
+                    delDia.forEachIndexed { i, movimiento ->
+                        if (i > 0) Divisor()
+                        FilaDeMovimiento(movimiento)
+                    }
+                }
+            }
+        }
+    }
+}
+
+/** La cabecera de un día: el título a la izquierda y, si hay, el total del día a la derecha. */
+@Composable
+fun CabeceraDeDia(titulo: String, descripcion: String, total: Long? = null) {
     val colores = Bolsillo.colores
-    val tinta = if (activo) colores.imprenta else colores.menuda
-    Box(
+    Row(
+        modifier = Modifier.fillMaxWidth().padding(start = Medidas.e1, end = Medidas.e1, bottom = Medidas.e2),
+        horizontalArrangement = Arrangement.spacedBy(Medidas.e2),
+        verticalAlignment = Alignment.Bottom,
+    ) {
+        Text(
+            titulo,
+            style = Bolsillo.tipografia.etiqueta,
+            color = colores.tintaSuave,
+            modifier = Modifier.weight(1f).semantics {
+                heading()
+                contentDescription = descripcion
+            },
+        )
+        if (total != null) {
+            val texto = Formato.neto(total)
+            Text(
+                texto,
+                style = Bolsillo.tipografia.nota,
+                color = colores.tintaSuave,
+                textAlign = TextAlign.End,
+                modifier = Modifier.semantics { contentDescription = "Total del día: ${Formato.pesosHablados(total)}" },
+            )
+        }
+    }
+}
+
+/**
+ * Una categoría en barra horizontal: icono, nombre, monto (y porcentaje) escritos y la barra. La
+ * mayor va en el color de su categoría y las demás en `barra-neutra`: el dato se lee en el texto,
+ * la barra solo lo acompaña.
+ */
+@Composable
+fun BarraDeCategoria(
+    total: TotalPorCategoria,
+    proporcion: Float,
+    destacada: Boolean,
+    conPorcentaje: Boolean,
+    chipChico: Boolean = false,
+) {
+    val colores = Bolsillo.colores
+    val tipo = Bolsillo.tipografia
+    val porcentaje = Formato.porcentaje(total.decimas)
+    Row(
         modifier = Modifier
-            .size(Medidas.objetivoTactil)
-            .border(Medidas.bordeEstructura, tinta)
-            .anilloDeFoco()
-            .clickable(enabled = activo, role = Role.Button, onClick = alTocar)
-            .semantics { contentDescription = descripcion },
+            .fillMaxWidth()
+            .padding(vertical = if (chipChico) 10.dp else 14.dp)
+            .semantics(mergeDescendants = true) {
+                contentDescription = "${total.categoria.nombre}: ${Formato.pesosHablados(total.total)}, ${porcentaje.replace(Formato.NBSP, ' ')} de tus gastos"
+            },
+        verticalAlignment = if (chipChico) Alignment.Top else Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(Medidas.e3),
+    ) {
+        if (chipChico) ChipDeCategoria(total.categoria, Medidas.chipChico, Medidas.iconoChico) else ChipDeCategoria(total.categoria)
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(if (chipChico) 6.dp else Medidas.e2)) {
+            FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                Text(total.categoria.nombre, style = tipo.opcion, modifier = Modifier.padding(end = Medidas.e2))
+                Row(horizontalArrangement = Arrangement.spacedBy(Medidas.e1), verticalAlignment = Alignment.Bottom) {
+                    Text(Formato.pesos(total.total), style = tipo.cifra, maxLines = 1, softWrap = false)
+                    if (conPorcentaje) Text(porcentaje, style = tipo.nota, color = colores.tintaSuave, maxLines = 1, softWrap = false)
+                }
+            }
+            val alto = if (chipChico) 10.dp else 8.dp
+            Box(Modifier.fillMaxWidth().height(alto)) {
+                Box(
+                    Modifier
+                        .fillMaxWidth(proporcion.coerceIn(0f, 1f))
+                        .fillMaxHeight()
+                        .background(if (destacada) colores.de(total.categoria).color else colores.barraNeutra, Formas.pildora),
+                )
+            }
+        }
+    }
+}
+
+/**
+ * Entró y Salió del mes: lado a lado con un divisor si caben (20 rem), o una fila por concepto.
+ * Lo que entra va en verde con +; lo que sale en tinta con −.
+ */
+@Composable
+fun FranjaDeFlujo(ingresos: Long, gastos: Long, relleno: PaddingValues) {
+    val colores = Bolsillo.colores
+    val tipo = Bolsillo.tipografia
+    Box(Modifier.fillMaxWidth()) {
+        val lado = acomodo(ladoALadoDesde = 20f, filasDesde = 0f) == Acomodo.LADO_A_LADO
+        val conceptos = listOf(
+            Triple("Entró", Formato.ingresos(ingresos), if (ingresos > 0) colores.ingreso else colores.tinta),
+            Triple("Salió", Formato.gastos(gastos), colores.gasto),
+        )
+        if (lado) {
+            Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min).padding(relleno)) {
+                conceptos.forEachIndexed { i, (rotulo, cifra, color) ->
+                    if (i > 0) Spacer(Modifier.width(Medidas.borde).fillMaxHeight().background(colores.linea))
+                    Column(
+                        modifier = Modifier.weight(1f).padding(start = if (i > 0) Medidas.e4 else 0.dp).semantics(mergeDescendants = true) {},
+                        verticalArrangement = Arrangement.spacedBy(2.dp),
+                    ) {
+                        Text(rotulo, style = tipo.etiqueta, color = colores.tintaSuave)
+                        Text(cifra, style = tipo.cifraMedia, color = color, maxLines = 1, softWrap = false)
+                    }
+                }
+            }
+        } else {
+            Column(Modifier.fillMaxWidth().padding(relleno)) {
+                conceptos.forEachIndexed { i, (rotulo, cifra, color) ->
+                    if (i > 0) Divisor()
+                    FlowRow(
+                        modifier = Modifier.fillMaxWidth().padding(vertical = Medidas.e2).semantics(mergeDescendants = true) {},
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalArrangement = Arrangement.Center,
+                    ) {
+                        Text(rotulo, style = tipo.etiqueta, color = colores.tintaSuave, modifier = Modifier.padding(end = Medidas.e2))
+                        Text(cifra, style = tipo.cifraMedia, color = color, maxLines = 1, softWrap = false)
+                    }
+                }
+            }
+        }
+    }
+}
+
+/** El selector Gasto o Ingreso en píldora: la opción elegida en el verde de la acción. */
+@Composable
+fun SelectorDeTipo(elegido: TipoDeMovimiento, alElegir: (TipoDeMovimiento) -> Unit) {
+    val colores = Bolsillo.colores
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(colores.superficieAlta, Formas.pildora)
+            .padding(Medidas.e1)
+            .selectableGroup(),
+        horizontalArrangement = Arrangement.spacedBy(Medidas.e2),
+    ) {
+        listOf(
+            Triple(TipoDeMovimiento.GASTO, "Gasto", Iconos.sale),
+            Triple(TipoDeMovimiento.INGRESO, "Ingreso", Iconos.entra),
+        ).forEach { (opcion, rotulo, icono) ->
+            val activo = opcion == elegido
+            val fondo by animateColorAsState(if (activo) colores.accion else colores.superficieAlta, tween(Mov.CORTE, easing = Mov.estandar))
+            val tinta by animateColorAsState(if (activo) colores.sobreAccion else colores.tintaSuave, tween(Mov.CORTE, easing = Mov.estandar))
+            Row(
+                modifier = Modifier
+                    .weight(1f)
+                    .heightIn(min = Medidas.objetivoTactil)
+                    .anilloDeFoco(Medidas.objetivoTactil)
+                    .clip(Formas.pildora)
+                    .background(fondo)
+                    .selectable(selected = activo, role = Role.RadioButton, onClick = { alElegir(opcion) }),
+                horizontalArrangement = Arrangement.spacedBy(Medidas.e2, Alignment.CenterHorizontally),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Icon(icono, contentDescription = null, tint = tinta, modifier = Modifier.size(Medidas.iconoChico))
+                Text(rotulo, style = Bolsillo.tipografia.boton, color = tinta)
+            }
+        }
+    }
+}
+
+/** Una opción de un filtro en chips. */
+class OpcionDeFiltro<T>(val valor: T, val rotulo: String)
+
+/**
+ * Filtro en chips (Todos, Gastos, Ingresos): el elegido en el verde de la acción y con una marca
+ * de check, así que no depende solo del color. Cada chip mide 48 dp de alto para tocarlo.
+ */
+@Composable
+fun <T> FiltroEnChips(opciones: List<OpcionDeFiltro<T>>, elegido: T, alElegir: (T) -> Unit) {
+    val colores = Bolsillo.colores
+    FlowRow(Modifier.selectableGroup(), horizontalArrangement = Arrangement.spacedBy(Medidas.e2)) {
+        opciones.forEach { opcion ->
+            val activo = opcion.valor == elegido
+            Box(
+                modifier = Modifier
+                    .heightIn(min = Medidas.objetivoTactil)
+                    .anilloDeFoco(Medidas.objetivoTactil)
+                    .clip(Formas.pildora)
+                    .selectable(selected = activo, role = Role.RadioButton, onClick = { alElegir(opcion.valor) })
+                    .padding(vertical = Medidas.e1),
+                contentAlignment = Alignment.Center,
+            ) {
+                Row(
+                    modifier = Modifier
+                        .heightIn(min = 40.dp)
+                        .background(if (activo) colores.accion else colores.superficie, Formas.pildora)
+                        .border(Medidas.borde, if (activo) Color.Transparent else colores.linea, Formas.pildora)
+                        .padding(start = if (activo) Medidas.e3 else Medidas.e4, end = Medidas.e4),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                ) {
+                    if (activo) Icon(Iconos.check, contentDescription = null, tint = colores.sobreAccion, modifier = Modifier.size(18.dp))
+                    Text(opcion.rotulo, style = Bolsillo.tipografia.boton, color = if (activo) colores.sobreAccion else colores.tinta)
+                }
+            }
+        }
+    }
+}
+
+/** La tecla de borrar del teclado propio. */
+const val TECLA_BORRAR = "borrar"
+
+/**
+ * El teclado numérico propio: pesos enteros, sin coma decimal, con 000 y borrar. Teclas de
+ * [altoDeTecla] (56 dp, o 64 con espacio de sobra) con 8 dp entre ellas.
+ */
+@Composable
+fun TecladoNumerico(alTocar: (String) -> Unit, alBorrar: () -> Unit, altoDeTecla: Dp = Medidas.tecla) {
+    val filas = listOf(listOf("1", "2", "3"), listOf("4", "5", "6"), listOf("7", "8", "9"), listOf("000", "0", TECLA_BORRAR))
+    Column(verticalArrangement = Arrangement.spacedBy(Medidas.e2)) {
+        filas.forEach { fila ->
+            Row(horizontalArrangement = Arrangement.spacedBy(Medidas.e2)) {
+                fila.forEach { tecla ->
+                    Tecla(tecla, altoDeTecla, Modifier.weight(1f)) { if (tecla == TECLA_BORRAR) alBorrar() else alTocar(tecla) }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun Tecla(tecla: String, alto: Dp, modifier: Modifier, alTocar: () -> Unit) {
+    val colores = Bolsillo.colores
+    val interaccion = remember { MutableInteractionSource() }
+    val presionada by interaccion.collectIsPressedAsState()
+    val fondo by animateColorAsState(if (presionada) colores.linea else colores.superficieAlta, tween(Mov.TOQUE, easing = Mov.estandar))
+    val descripcion = when (tecla) {
+        TECLA_BORRAR -> "Borrar el último dígito"
+        "000" -> "Tres ceros"
+        else -> null
+    }
+    Box(
+        modifier = modifier
+            .heightIn(min = alto)
+            .testTag("tecla-$tecla")
+            .anilloDeFoco(Medidas.radioControl)
+            .clip(Formas.control)
+            .background(fondo)
+            .clickable(interactionSource = interaccion, indication = null, role = Role.Button, onClick = alTocar)
+            .then(if (descripcion != null) Modifier.semantics { contentDescription = descripcion } else Modifier),
         contentAlignment = Alignment.Center,
     ) {
-        Icon(icono, contentDescription = null, tint = tinta, modifier = Modifier.size(24.dp))
+        if (tecla == TECLA_BORRAR) {
+            Icon(Iconos.borrar, contentDescription = null, tint = colores.tinta, modifier = Modifier.size(Medidas.icono))
+        } else {
+            Text(tecla, style = Bolsillo.tipografia.tecla, color = colores.tinta)
+        }
+    }
+}
+
+/** Estado vacío: un título, el texto que dice qué hacer y la flecha que señala Registrar. */
+@Composable
+fun EstadoVacio(titulo: String, texto: String, senalaRegistrar: Boolean = true) {
+    val colores = Bolsillo.colores
+    Tarjeta(relleno = PaddingValues(start = Medidas.e4, end = Medidas.e4, top = Medidas.e5, bottom = Medidas.e4)) {
+        Text(titulo, style = Bolsillo.tipografia.seccion, modifier = Modifier.semantics { heading() })
+        Row(horizontalArrangement = Arrangement.spacedBy(Medidas.e3), verticalAlignment = Alignment.Bottom) {
+            Text(texto, style = Bolsillo.tipografia.cuerpo, color = colores.tintaSuave, modifier = Modifier.weight(1f).padding(top = Medidas.e2))
+            if (senalaRegistrar) Icon(Iconos.senala, contentDescription = null, tint = colores.accion, modifier = Modifier.size(Medidas.e6))
+        }
     }
 }
 
 /**
  * La confirmación de un registro con "Deshacer" (D-06). No se va sola: queda hasta la siguiente
- * acción, para que nadie se quede sin tiempo de leerla.
+ * acción (D-23), para que nadie se quede sin tiempo de leerla.
  */
 @Composable
 fun ConfirmacionDeRegistro(movimiento: Movimiento, alDeshacer: () -> Unit) {
     val colores = Bolsillo.colores
-    val tipo = Bolsillo.tipografia
     val texto = (if (movimiento.esIngreso) "Ingreso" else "Gasto") +
         " de ${Formato.pesos(movimiento.monto.pesos)} en ${movimiento.categoria.nombre} guardado."
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .fileteInferior(Medidas.bordeReticula, colores.imprenta)
-            .padding(start = Medidas.margen, end = Medidas.margen, top = Medidas.e2, bottom = Medidas.e2)
+            .padding(start = Medidas.margen, end = Medidas.margen, top = Medidas.e2)
+            .background(colores.superficie, Formas.control)
+            .border(Medidas.borde, colores.linea, Formas.control)
+            .padding(start = Medidas.e4, end = Medidas.e1, top = Medidas.e1, bottom = Medidas.e1)
             .semantics { liveRegion = LiveRegionMode.Polite },
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Medidas.e3),
     ) {
-        Icon(Iconos.check, contentDescription = null, modifier = Modifier.size(20.dp))
-        Text(texto, style = tipo.cuerpo, modifier = Modifier.weight(1f))
-        Box(
-            modifier = Modifier
-                .heightIn(min = Medidas.objetivoTactil)
-                .border(Medidas.bordeEstructura, colores.imprenta)
-                .anilloDeFoco()
-                .clickable(role = Role.Button, onClick = alDeshacer)
-                .padding(horizontal = Medidas.e3),
-            contentAlignment = Alignment.Center,
-        ) {
-            Text("Deshacer", style = tipo.boton)
-        }
+        Icon(Iconos.check, contentDescription = null, tint = colores.accion, modifier = Modifier.size(Medidas.iconoChico))
+        Text(texto, style = Bolsillo.tipografia.cuerpo, color = colores.tinta, modifier = Modifier.weight(1f).padding(vertical = Medidas.e2))
+        BotonDeTexto("Deshacer", alDeshacer)
     }
 }

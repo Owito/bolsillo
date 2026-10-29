@@ -1,0 +1,406 @@
+/* Cuenta clara: estilo de componentes. Los valores salen de las variables generadas desde
+   tokens/cuenta-clara.json (--c-*, --rol-*, --forma-*, --e-*, --sombra-*, --m-*, --curva-*).
+   Estructura de cada pantalla (como Scaffold en Compose):
+     .estado  barra de estado simulada
+     .lienzo  el único lugar que se desplaza
+     .muelle  botón Registrar y barra de navegación (en Registro: categorías y teclado), fijos abajo
+   Registrar tiene la forma y el lugar del botón flotante extendido de Material 3 (abajo a la derecha,
+   sobre la barra, con la única sombra de la app), pero el lienzo termina encima de él: ninguna fila
+   pasa por debajo, ni en reposo ni al desplazar hasta el final. */
+*, *::before, *::after { box-sizing: border-box; }
+
+/* Borde de tarjeta: invisible en claro (la tarjeta se separa por color) y `linea` en oscuro. */
+:root { --borde-tarjeta: transparent; }
+@media (prefers-color-scheme: dark) { :root:not([data-tema="claro"]) { --borde-tarjeta: var(--c-linea); } }
+:root[data-tema="oscuro"] { --borde-tarjeta: var(--c-linea); }
+
+html { font-size: 100%; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; font-synthesis: none; }
+body {
+  margin: 0;
+  height: 100vh; height: 100dvh;
+  display: flex; flex-direction: column; overflow: hidden;
+  background-color: var(--c-fondo);
+  color: var(--c-tinta);
+  font-family: 'Manrope', system-ui, sans-serif;
+}
+h1, h2, h3, p, ul, ol { margin: 0; padding: 0; font-weight: inherit; font-size: inherit; }
+ul, ol { list-style: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.icono { width: 24px; height: 24px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.icono-sm { width: 20px; height: 20px; }
+/* Foco: anillo de 3 dp en tinta, a 2 dp del control. */
+:focus-visible { outline: var(--forma-foco-anillo) solid var(--rol-foco); outline-offset: 2px; }
+
+/* ---------- Estructura ---------- */
+.estado {
+  flex: none; height: 28px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 var(--e-margen) 0 calc(var(--e-margen) + 4px);
+  font: 600 0.875rem/1 'Manrope', system-ui, sans-serif;
+  font-feature-settings: "tnum" 1;
+}
+.estado .iconos { display: flex; gap: 6px; align-items: center; }
+.estado svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.lienzo {
+  /* position: relative para que los textos ocultos (.sr) queden dentro del contenedor que se
+     desplaza y no estiren el documento. */
+  position: relative;
+  flex: 1 1 auto; min-height: 0;
+  overflow-y: auto; overscroll-behavior: contain;
+  padding: 0 var(--e-margen) var(--e-5);
+  container-type: inline-size;
+}
+.lienzo > * + * { margin-top: var(--e-5); }
+/* Si el lienzo no tiene controles, Chromium lo vuelve enfocable para desplazarlo con el teclado;
+   su anillo va por dentro para que no lo corten los bordes. */
+.lienzo:focus-visible { outline-offset: -3px; }
+
+.muelle { flex: none; position: relative; }
+.muelle-accion { display: flex; justify-content: flex-end; padding: var(--e-2) var(--e-margen) var(--e-3); }
+
+/* Botón Registrar: botón flotante extendido de Material 3 (56 dp, radio 16, icono y texto). */
+.registrar {
+  display: inline-flex; align-items: center; gap: var(--e-3);
+  min-height: var(--e-accion);
+  padding: 0 var(--e-5) 0 var(--e-4);
+  border-radius: var(--forma-radio-control);
+  background: var(--rol-primary); color: var(--rol-on-primary);
+  box-shadow: var(--sombra-flotante);
+  transition: transform var(--m-toque) var(--curva-estandar), box-shadow var(--m-toque) var(--curva-estandar);
+}
+.registrar:active { transform: scale(0.97); box-shadow: none; }
+
+/* Barra de navegación de Material 3: 80 dp, indicador en píldora detrás del icono activo. */
+.barra-nav {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  min-height: var(--e-barra);
+  background: var(--c-superficie);
+  border-top: var(--forma-borde) solid var(--c-linea);
+}
+.barra-nav a {
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: var(--e-1);
+  min-width: 48px; min-height: var(--e-barra);
+  padding: 12px 0 14px;
+  color: var(--c-tinta-suave);
+  border-radius: var(--forma-radio-control);
+}
+.barra-nav .indicador {
+  display: grid; place-items: center;
+  width: 64px; height: 32px;
+  border-radius: var(--forma-radio-pildora);
+  transition: background-color var(--m-corte) var(--curva-estandar);
+}
+.barra-nav a[aria-current="page"] { color: var(--c-tinta); }
+.barra-nav a[aria-current="page"] .indicador { background: var(--c-superficie-alta); }
+.barra-nav .t-navegacion { white-space: nowrap; }
+/* El anillo de foco va por dentro: en el borde de la pantalla uno exterior quedaría cortado. */
+.barra-nav a:focus-visible { outline-offset: -4px; }
+
+/* ---------- Piezas comunes ---------- */
+.tarjeta {
+  background: var(--c-superficie);
+  border: var(--forma-borde) solid var(--borde-tarjeta);
+  border-radius: var(--forma-radio-tarjeta);
+}
+
+.cabecera { display: flex; flex-direction: column; justify-content: center; gap: 2px; min-height: 72px; padding-top: var(--e-2); }
+.cabecera .t-etiqueta { color: var(--c-tinta-suave); }
+
+/* Mes con flechas: ‹ Octubre 2026 › */
+.cabecera-mes { display: grid; grid-template-columns: 48px 1fr 48px; align-items: center; column-gap: var(--e-2); min-height: 64px; margin: 0 -8px; }
+.cabecera-mes h1 { text-align: center; }
+.boton-icono {
+  width: 48px; height: 48px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: var(--forma-radio-pildora);
+  transition: background-color var(--m-toque) var(--curva-estandar);
+}
+.boton-icono:active { background: var(--c-superficie-alta); }
+.boton-icono[aria-disabled="true"] { color: var(--c-tinta-suave); cursor: default; }
+.boton-icono[aria-disabled="true"]:active { background: none; }
+
+.bloque-cabeza { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; column-gap: var(--e-2); min-height: 48px; margin-bottom: var(--e-2); }
+.enlace, .boton-texto {
+  display: inline-flex; align-items: center; justify-content: center; gap: 2px;
+  min-height: 48px; min-width: 48px;
+  padding: 0 var(--e-3);
+  border-radius: var(--forma-radio-pildora);
+  color: var(--c-accion);
+  transition: background-color var(--m-toque) var(--curva-estandar);
+}
+.enlace { padding-right: var(--e-1); margin-right: calc(-1 * var(--e-1)); }
+.enlace:active, .boton-texto:active { background: var(--c-superficie-alta); }
+
+/* Icono de categoría: círculo con el tinte de su color. La categoría se declara en el ancestro. */
+.chip {
+  width: var(--e-chip); height: var(--e-chip); flex: none;
+  display: inline-grid; place-items: center;
+  border-radius: var(--forma-radio-pildora);
+  background: var(--cat-fondo); color: var(--cat);
+}
+.chip-sm { width: 32px; height: 32px; }
+.chip-sm .icono { width: 20px; height: 20px; }
+.cat-mercado { --cat: var(--c-cat-mercado); --cat-fondo: var(--c-cat-mercado-fondo); }
+.cat-transporte { --cat: var(--c-cat-transporte); --cat-fondo: var(--c-cat-transporte-fondo); }
+.cat-servicios { --cat: var(--c-cat-servicios); --cat-fondo: var(--c-cat-servicios-fondo); }
+.cat-salud { --cat: var(--c-cat-salud); --cat-fondo: var(--c-cat-salud-fondo); }
+.cat-ocio { --cat: var(--c-cat-ocio); --cat-fondo: var(--c-cat-ocio-fondo); }
+.cat-otros { --cat: var(--c-cat-otros); --cat-fondo: var(--c-cat-otros-fondo); }
+
+/* Barras horizontales en SVG: la destacada en el color de su categoría, el resto en barra-neutra. */
+.barra { display: block; width: 100%; height: 10px; overflow: visible; }
+.barra rect { fill: var(--rol-barra-neutra); }
+.barra .destacada { fill: var(--cat); }
+.barra-corta { height: 8px; }
+
+/* ---------- Tarjeta del mes (el único bloque de color fuerte) ---------- */
+.tarjeta-mes {
+  position: relative; overflow: hidden;
+  background: var(--rol-tarjeta-mes); color: var(--rol-sobre-tarjeta-mes);
+  border-radius: var(--forma-radio-tarjeta);
+  padding: 20px;
+}
+.tarjeta-mes .rotulo { color: var(--rol-sobre-tarjeta-mes-suave); }
+.tarjeta-mes .saldo { display: block; margin-top: var(--e-2); white-space: nowrap; }
+.tarjeta-mes .frase { margin-top: var(--e-1); color: var(--rol-sobre-tarjeta-mes-suave); }
+/* Rasgo propio: dos arcos concéntricos de 1 dp en la esquina, en una caja donde no hay texto. */
+.arcos {
+  position: absolute; top: 0; right: 0;
+  width: 64px; height: 52px;
+  fill: none; stroke: var(--rol-sobre-tarjeta-mes-suave); stroke-width: 1;
+  opacity: 0.55; pointer-events: none;
+}
+/* Ingresos y gastos dentro de la tarjeta. Con texto grande, rótulo sobre la cifra; si caben en una
+   línea, una fila por concepto; si caben lado a lado (412 dp), dos columnas. Los umbrales van en rem
+   porque lo que manda es el ancho de la cifra, que crece con el texto. */
+.flujo { display: grid; grid-template-columns: 1fr; gap: var(--e-2); margin-top: var(--e-4); }
+.flujo li {
+  display: grid; grid-template-columns: 32px 1fr; column-gap: var(--e-3); row-gap: 2px; align-items: center;
+  padding: var(--e-3);
+  border-radius: var(--forma-radio-control);
+  background: rgb(255 255 255 / 0.08);
+  min-width: 0;
+}
+.flujo .burbuja { grid-row: 1 / span 2; width: 32px; height: 32px; border-radius: var(--forma-radio-pildora); display: grid; place-items: center; background: rgb(255 255 255 / 0.14); }
+@container (min-width: 19rem) {
+  .flujo li { grid-template-columns: 32px 1fr auto; }
+  .flujo .burbuja { grid-row: auto; }
+}
+@container (min-width: 21rem) {
+  .flujo { grid-template-columns: 1fr 1fr; }
+  .flujo li { grid-template-columns: 32px 1fr; row-gap: var(--e-2); }
+  .flujo .t-cifra-media { grid-column: 1 / -1; }
+}
+.flujo .burbuja .icono { width: 20px; height: 20px; }
+.flujo .t-etiqueta { color: var(--rol-sobre-tarjeta-mes-suave); }
+.flujo .t-cifra-media { white-space: nowrap; }
+.cinta { margin-top: var(--e-4); }
+.cinta .t-nota { color: var(--rol-sobre-tarjeta-mes-suave); }
+.cinta-pista { display: block; margin-top: var(--e-2); height: 6px; border-radius: var(--forma-radio-pildora); background: rgb(255 255 255 / 0.18); overflow: hidden; }
+.cinta-lleno { display: block; height: 100%; width: calc(var(--p) * 1%); border-radius: inherit; background: var(--rol-sobre-tarjeta-mes-suave); }
+.candado { display: flex; align-items: center; gap: var(--e-2); margin-top: var(--e-3); color: var(--rol-sobre-tarjeta-mes-suave); }
+
+/* ---------- Inicio: en qué se te va y movimientos ---------- */
+.lista-cat { padding: var(--e-1) var(--e-4); }
+.cat-fila { display: grid; grid-template-columns: var(--e-chip) 1fr; column-gap: var(--e-3); align-items: center; padding: 14px 0; }
+.cat-fila + .cat-fila { border-top: var(--forma-borde) solid var(--c-linea); }
+.cat-texto { display: grid; grid-template-columns: 1fr auto; column-gap: var(--e-2); row-gap: var(--e-2); align-items: baseline; min-width: 0; }
+.cat-texto .t-cifra { white-space: nowrap; text-align: right; }
+.cat-texto .barra { grid-column: 1 / -1; }
+
+.dia + .dia { margin-top: var(--e-4); }
+.dia-titulo { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; column-gap: var(--e-2); padding: 0 var(--e-1) var(--e-2); color: var(--c-tinta-suave); }
+.movimientos { padding: var(--e-1) var(--e-4); }
+.mov { display: grid; grid-template-columns: var(--e-chip) 1fr auto; column-gap: var(--e-3); align-items: center; min-height: var(--e-fila); padding: var(--e-2) 0; }
+.mov + .mov { border-top: var(--forma-borde) solid var(--c-linea); }
+.mov-texto { display: flex; flex-direction: column; min-width: 0; }
+.mov-texto .t-etiqueta { color: var(--c-tinta-suave); }
+.mov-monto { white-space: nowrap; text-align: right; color: var(--rol-gasto); }
+.mov.es-ingreso .mov-monto { color: var(--rol-ingreso); }
+
+/* ---------- Inicio sin movimientos ---------- */
+.vacio { display: grid; grid-template-columns: 1fr auto; column-gap: var(--e-3); padding: var(--e-5) var(--e-4) var(--e-4); }
+.vacio .t-seccion { grid-column: 1 / -1; }
+.vacio .t-cuerpo { margin-top: var(--e-2); color: var(--c-tinta-suave); max-width: 32rem; }
+.vacio .senala { align-self: end; width: 32px; height: 32px; color: var(--c-accion); }
+
+/* ---------- Registro ---------- */
+/* El muelle (categorías y teclado) mide lo que su contenido; el lienzo toma el resto, centra el monto
+   y la fecha en el espacio que sobra y se desplaza si no cabe. En pantallas altas las teclas pasan de
+   56 a 64 dp. */
+.registro .lienzo { flex: 1 1 auto; display: flex; flex-direction: column; padding-bottom: var(--e-3); }
+.registro .lienzo > * + * { margin-top: var(--e-3); }
+.registro .lienzo > .monto { margin-top: auto; padding-top: var(--e-2); }
+.registro .lienzo > .fecha { margin-bottom: auto; }
+.registro-cabeza { display: flex; align-items: center; gap: var(--e-1); min-height: 64px; margin-left: -12px; }
+.selector { display: grid; grid-template-columns: 1fr 1fr; gap: var(--e-2); padding: var(--e-1); background: var(--c-superficie-alta); border-radius: var(--forma-radio-pildora); }
+.selector button {
+  display: flex; align-items: center; justify-content: center; gap: var(--e-2);
+  min-height: 48px;
+  border-radius: var(--forma-radio-pildora);
+  color: var(--c-tinta-suave);
+  transition: background-color var(--m-corte) var(--curva-estandar), color var(--m-corte) var(--curva-estandar);
+}
+.selector button[aria-checked="true"] { background: var(--rol-primary); color: var(--rol-on-primary); }
+.monto { display: flex; align-items: center; justify-content: center; gap: 4px; min-height: 64px; white-space: nowrap; }
+.cursor {
+  display: inline-block; width: 3px; height: 1em;
+  font-size: 2.75rem; font-size: min(2.75rem, 13vw);
+  border-radius: 2px;
+  background: var(--c-accion);
+  animation: parpadeo 1s steps(1) infinite;
+}
+@keyframes parpadeo { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .cursor { animation: none; } }
+.fecha { display: flex; justify-content: center; }
+.fecha button {
+  display: inline-flex; align-items: center; gap: var(--e-2);
+  min-height: 48px; padding: 0 var(--e-4);
+  border-radius: var(--forma-radio-pildora);
+  background: var(--c-superficie);
+  border: var(--forma-borde) solid var(--c-linea);
+}
+.fecha .icono { color: var(--c-tinta-suave); }
+
+.muelle-registro {
+  flex: none;
+  display: flex; flex-direction: column;
+  padding: var(--e-2) var(--e-margen) var(--e-4);
+  container-type: inline-size;
+}
+.ayuda { display: flex; align-items: center; justify-content: center; gap: var(--e-2); margin-bottom: var(--e-3); color: var(--c-tinta-suave); text-align: center; }
+/* Seis categorías: tres columnas con el icono arriba; si el texto crece y no caben, dos columnas
+   con el icono al lado. Tocar una guarda el movimiento. */
+.categorias-registro { display: grid; grid-template-columns: 1fr 1fr; gap: var(--e-2); margin-bottom: var(--e-4); }
+.cat-boton {
+  display: flex; align-items: center; gap: var(--e-2);
+  min-height: 56px; padding: var(--e-2);
+  border-radius: var(--forma-radio-control);
+  background: var(--c-superficie);
+  border: var(--forma-borde) solid var(--borde-tarjeta);
+  text-align: left;
+  transition: background-color var(--m-toque) var(--curva-estandar);
+}
+.cat-boton:active { background: var(--c-superficie-alta); }
+.cat-boton .chip { width: 32px; height: 32px; }
+.cat-boton .chip .icono { width: 20px; height: 20px; }
+@container (min-width: 20rem) {
+  .categorias-registro { grid-template-columns: repeat(3, 1fr); }
+  .cat-boton { flex-direction: column; justify-content: center; gap: 6px; padding: 10px 4px; text-align: center; }
+  .cat-boton .chip { width: var(--e-chip); height: var(--e-chip); }
+  .cat-boton .chip .icono { width: 24px; height: 24px; }
+}
+.teclado {
+  flex: none;
+  height: calc(4 * var(--e-tecla) + 3 * var(--e-2));
+  display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(4, 1fr); gap: var(--e-2);
+}
+@media (min-height: 860px) { .teclado { height: calc(4 * 64px + 3 * var(--e-2)); } }
+.tecla {
+  display: flex; align-items: center; justify-content: center;
+  border-radius: var(--forma-radio-control);
+  background: var(--c-superficie-alta);
+  transition: background-color var(--m-toque) var(--curva-estandar);
+}
+.tecla:active { background: var(--c-linea); }
+
+/* ---------- Historial ---------- */
+.franja { display: grid; grid-template-columns: 1fr; padding: var(--e-2) var(--e-4); }
+.franja > div { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; column-gap: var(--e-2); padding: var(--e-2) 0; min-width: 0; }
+.franja > div + div { border-top: var(--forma-borde) solid var(--c-linea); }
+.franja .t-etiqueta { color: var(--c-tinta-suave); }
+.franja .t-cifra-media { white-space: nowrap; }
+.franja .ingreso { color: var(--rol-ingreso); }
+@container (min-width: 20rem) {
+  .franja { grid-template-columns: 1fr 1fr; column-gap: var(--e-4); padding: var(--e-3) var(--e-4); }
+  .franja > div { flex-direction: column; justify-content: flex-start; gap: 2px; }
+  .franja > div + div { border-top: 0; border-left: var(--forma-borde) solid var(--c-linea); padding-left: var(--e-4); }
+}
+.filtros { display: flex; flex-wrap: wrap; gap: var(--e-2); }
+.filtro { display: inline-flex; min-height: 48px; padding: 4px 0; border-radius: var(--forma-radio-pildora); }
+.filtro > span {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 40px; padding: 0 var(--e-4);
+  border-radius: var(--forma-radio-pildora);
+  background: var(--c-superficie);
+  border: var(--forma-borde) solid var(--c-linea);
+  transition: background-color var(--m-corte) var(--curva-estandar);
+}
+.filtro .icono { display: none; width: 18px; height: 18px; }
+.filtro[aria-checked="true"] > span { background: var(--rol-primary); color: var(--rol-on-primary); border-color: transparent; padding-left: var(--e-3); }
+.filtro[aria-checked="true"] .icono { display: block; }
+.resto { display: flex; flex-direction: column; align-items: flex-start; gap: var(--e-2); }
+.resto .t-nota { color: var(--c-tinta-suave); }
+.resto .boton-texto { margin-left: calc(-1 * var(--e-3)); }
+
+/* ---------- Categorías: topes ---------- */
+.topes { display: flex; flex-direction: column; gap: var(--e-3); }
+.tope { display: grid; grid-template-columns: var(--e-chip) 1fr; column-gap: var(--e-3); padding: var(--e-4) var(--e-4) var(--e-3); }
+.tope-cuerpo { display: flex; flex-direction: column; gap: var(--e-2); min-width: 0; }
+.tope-linea { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; column-gap: var(--e-2); min-height: 40px; }
+.tope-linea .t-cifra { color: var(--c-tinta-suave); white-space: nowrap; }
+.tope-barra { position: relative; height: 20px; display: flex; align-items: center; }
+.tope-barra .pista { position: relative; display: block; width: 100%; height: 8px; border-radius: var(--forma-radio-pildora); background: var(--c-superficie-alta); }
+.tope-barra .lleno { display: block; height: 100%; width: calc(var(--p) * 1%); border-radius: inherit; background: var(--cat); }
+.tope.paso .tope-barra .lleno { background: var(--rol-alerta-tope); }
+/* Marca del tope: una raya de tinta más alta que la barra, con un halo del color de la tarjeta que
+   la separa del naranja. Se mide contra la tarjeta. */
+.tope-barra .marca {
+  position: absolute; top: 0; bottom: 0; left: calc(var(--tope) * 1%);
+  width: 3px; margin-left: -1.5px;
+  border-radius: 2px;
+  background: var(--c-tinta);
+  box-shadow: 0 0 0 2px var(--c-superficie);
+}
+.aviso {
+  display: flex; align-items: flex-start; gap: var(--e-2);
+  padding: var(--e-2) var(--e-3);
+  border-radius: 12px;
+  background: var(--rol-tertiary-container); color: var(--rol-on-tertiary-container);
+}
+.aviso .icono { color: var(--rol-alerta-tope); margin-top: 0; }
+.tope-pie { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; column-gap: var(--e-2); }
+.tope-pie .t-nota { color: var(--c-tinta-suave); }
+.tope-acciones { display: flex; justify-content: flex-end; margin-right: calc(-1 * var(--e-2)); }
+.tope-pie .boton-texto { margin-left: auto; margin-right: calc(-1 * var(--e-2)); }
+
+/* ---------- Resumen ---------- */
+.balance { padding: var(--e-4); }
+.balance .t-etiqueta { color: var(--c-tinta-suave); }
+.balance .t-saldo { display: block; margin-top: var(--e-1); white-space: nowrap; }
+.balance .franja { padding: 0; margin-top: var(--e-3); border-top: var(--forma-borde) solid var(--c-linea); }
+.balance .franja > div { padding-top: var(--e-3); padding-bottom: var(--e-2); }
+.balance .proporcion { margin-top: var(--e-2); color: var(--c-tinta-suave); }
+.grafico { padding: var(--e-4); }
+.grafico .t-conclusion { margin-bottom: var(--e-3); }
+.barras li { display: grid; grid-template-columns: 32px 1fr; column-gap: var(--e-3); row-gap: 6px; align-items: center; padding: 10px 0; }
+.barras .chip { grid-row: 1 / span 2; align-self: start; }
+.barra-texto { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; column-gap: var(--e-2); min-width: 0; }
+.barra-texto .valor { white-space: nowrap; margin-left: auto; }
+.barra-texto .pct { color: var(--c-tinta-suave); }
+.barras .barra { grid-column: 2; }
+/* Las barras crecen una sola vez al abrir (token `grafico`); con movimiento reducido, al instante.
+   Se anima el recorte y no la escala, para que la caja medida sea siempre la final. */
+@keyframes crecer { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+.barras .barra { animation: crecer var(--m-grafico) var(--curva-entrada) both; }
+
+.linea-area { position: relative; }
+.linea-etiqueta { display: flex; justify-content: flex-end; align-items: baseline; gap: 6px; margin-bottom: var(--e-2); }
+.linea-etiqueta .t-nota { color: var(--c-tinta-suave); }
+.linea-svg { display: block; width: 100%; height: 124px; overflow: visible; }
+.linea-svg .area { fill: var(--c-superficie-alta); }
+.linea-svg .base { stroke: var(--c-linea); stroke-width: 1; }
+.linea-svg .marca-dia { stroke: var(--c-tinta-suave); stroke-width: 1; }
+.linea-svg .trazo { fill: none; stroke: var(--rol-gasto); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.linea-svg * { vector-effect: non-scaling-stroke; }
+.punto {
+  position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px;
+  border-radius: var(--forma-radio-pildora);
+  background: var(--rol-gasto);
+  box-shadow: 0 0 0 3px var(--c-superficie);
+}
+.marcas { position: relative; height: 1.5rem; margin-top: 2px; }
+.marcas li { position: absolute; top: 0; left: calc(var(--x) * 1%); transform: translateX(-50%); color: var(--c-tinta-suave); white-space: nowrap; }

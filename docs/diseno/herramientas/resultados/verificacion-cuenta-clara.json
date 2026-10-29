@@ -1,0 +1,1117 @@
+{
+  "chromium": "156.0.8078.4",
+  "deviceScaleFactor": 2,
+  "filas": [
+    {
+      "direccion": "cuenta-clara",
+      "pantalla": "inicio",
+      "ancho": 360,
+      "texto": "100 %",
+      "anchoVista": 360,
+      "anchoDocumento": 360,
+      "desbordeHorizontal": false,
+      "fueraDeVista": [],
+      "recortes": [],
+      "tactiles": [],
+      "interactivos": 9,
+      "fuentes": [
+        {
+          "familia": "Manrope",
+          "caras": 1,
+          "cargadas": 1
+        }
+      ],
+      "sinDesplazar": [],
+      "mayusculas": [],
+      "textoSobreDecoracion": [],
+      "decoradosRevisados": 1,
+      "tapados": {
+        "reposo": {
+          "cubiertas": [
+            "zona fija inferior",
+            "acción principal",
+            "barra de navegación"
+          ],
+          "revisados": 30,
+          "tapados": []
+        },
+        "alFinal": {
+          "cubiertas": [
+            "zona fija inferior",
+            "acción principal",
+            "barra de navegación"
+          ],
+          "revisados": 34,
+          "tapados": []
+        },
+        "desplazables": 1
+      }
+    },
+    {
+      "direccion": "cuenta-clara",
+      "pantalla": "inicio-vacio",
+      "ancho": 360,
+      "texto": "100 %",
+      "anchoVista": 360,
+      "anchoDocumento": 360,
+      "desbordeHorizontal": false,
+      "fueraDeVista": [],
+      "recortes": [],
+      "tactiles": [],
+      "interactivos": 7,
+      "fuentes": [
+        {
+          "familia": "Manrope",
+          "caras": 1,
+          "cargadas": 1
+        }
+      ],
+      "sinDesplazar": [],
+      "mayusculas": [],
+      "textoSobreDecoracion": [],
+      "decoradosRevisados": 1,
+      "tapados": {
+        "reposo": {
+          "cubiertas": [
+            "zona fija inferior",
+            "acción principal",
+            "barra de navegación"
+          ],
+          "revisados": 23,
+          "tapados": []
+        },
+        "alFinal": {
+          "cubiertas": [
+            "zona fija inferior",
+            "acción principal",
+            "barra de navegación"
+          ],
+          "revisados": 23,
+          "tapados": []
+        },
+        "desplazables": 1
+      }
+    },
+    {
+      "direccion": "cuenta-clara",
+      "pantalla": "registro",
+      "ancho": 360,
+      "texto": "100 %",
+      "anchoVista": 360,
+      "anchoDocumento": 360,
+      "desbordeHorizontal": false,
+      "fueraDeVista": [],
+      "recortes": [],
+      "tactiles": [],
+      "interactivos": 22,
+      "fuentes": [
+        {
+          "familia": "Manrope",
+          "caras": 1,
+          "cargadas": 1
+        }
+      ],
+      "sinDesplazar": [],
+      "mayusculas": [],
+      "tapados": {
+        "reposo": {
+          "cubiertas": [
+            "zona fija inferior",
+            "acción principal"
+          ],
+          "revisados": 12,
+          "tapados": []
+        },
+        "alFinal": {
+          "cubiertas": [
+            "zona fija inferior",
+            "acción principal"
+          ],
+          "revisados": 12,
+          "tapados": []
+        },
+        "desplazables": 0
+      }
+    },
+    {
+      "direccion": "cuenta-clara",
+      "pantalla": "historial",
+      "ancho": 360,
+      "texto": "100 %",
+      "anchoVista": 360,
+      "anchoDocumento": 360,
+      "desbordeHorizontal": false,
+      "fueraDeVista": [],
+      "recortes": [],
+      "tactiles": [],
+      "interactivos": 9,
+      "fuentes": [
+        {
+          "familia": "Manrope",
+          "caras": 1,
+          "cargadas": 1
+        }
+      ],
+      "sinDesplazar": [],
+      "mayusculas": [],
+      "tapados": {
+        "reposo": {
+          "cubiertas": [
+            "zona fija inferior",
+            "acción principal",
+            "barra de navegación"
+          ],
+          "revisados": 33,
+          "tapados": []
+        },
+        "alFinal": {
+          "cubiertas": [
+            "zona fija inferior",
+            "acción principal",
+            "barra de navegación"
+          ],
+          "revisados": 31,
+          "tapados": []
+        },
+        "desplazables": 1
+      }
+    },
+    {
+      "direccion": "cuenta-clara",
+      "pantalla": "categorias",
+      "ancho": 360,
+      "texto": "100 %",
+      "anchoVista": 360,
+      "anchoDocumento": 360,
+      "desbordeHorizontal": false,
+      "fueraDeVista": [],
+      "recortes": [],
+      "tactiles": [],
+      "interactivos": 11,
+      "fuentes": [
+        {
+          "familia": "Manrope",
+          "caras": 1,
+          "cargadas": 1
+        }
+      ],
+      "sinDesplazar": [],
+      "mayusculas": [],
+      "tapados": {
+        "reposo": {
+          "cubiertas": [
+            "zona fija inferior",
+            "acción principal",
+            "barra de navegación"
+          ],
+          "revisados": 22,
+          "tapados": []
+        },
+        "alFinal": {
+          "cubiertas": [
+            "zona fija inferior",
+            "acción principal",
+            "barra de navegación"
+          ],
+          "revisados": 19,
+          "tapados": []
+        },
+        "desplazables": 1
+      }
+    },
+    {
+      "direccion": "cuenta-clara",
+      "pantalla": "resumen",
+      "ancho": 360,
+      "texto": "100 %",
+      "anchoVista": 360,
+      "anchoDocumento": 360,
+      "desbordeHorizontal": false,
+      "fueraDeVista": [],
+      "recortes": [],
+      "tactiles": [],
+      "interactivos": 5,
+      "fuentes": [
+        {
+          "familia": "Manrope",
+          "caras": 1,
+          "cargadas": 1
+        }
+      ],
+      "sinDesplazar": [],
+      "mayusculas": [],
+      "tapados": {
+        "reposo": {
+          "cubiertas": [
+            "zona fija inferior",
+            "acción principal",
+            "barra de navegación"
+          ],
+          "revisados": 33,
+          "tapados": []
+        },
+        "alFinal": {
+          "cubiertas": [
+            "zona fija inferior",
+            "acción principal",
+            "barra de navegación"
+          ],
+          "revisados": 38,
+          "tapados": []
+        },
+        "desplazables": 1
+      }
+    },
+    {
+      "direccion": "cuenta-clara",
+      "pantalla": "inicio",
+      "ancho": 360,
+      "texto": "130 %",
+      "anchoVista": 360,
+      "anchoDocumento": 360,
+      "desbordeHorizontal": false,
+      "fueraDeVista": [],
+      "recortes": [],
+      "tactiles": [],
+      "interactivos": 9,
+      "fuentes": [
+        {
+          "familia": "Manrope",
+          "caras": 1,
+          "cargadas": 1
+        }
+      ],
+      "sinDesplazar": [],
+      "mayusculas": [],
+      "textoSobreDecoracion": [],
+      "decoradosRevisados": 1,
+      "tapados": {
+        "reposo": {
+          "cubiertas": [
+            "zona fija inferior",
+            "acción principal",
+            "barra de navegación"
+          ],
+          "revisados": 25,
+          "tapados": []
+        },
+        "alFinal": {
+          "cubiertas": [
+            "zona fija inferior",
+            "acción principal",
+            "barra de navegación"
+          ],
+          "revisados": 32,
+          "tapados": []
+        },
+        "desplazables": 1
+      }
+    },
+    {
+      "direccion": "cuenta-clara",
+      "pantalla": "inicio-vacio",
+      "ancho": 360,
+      "texto": "130 %",
+      "anchoVista": 360,
+      "anchoDocumento": 360,
+      "desbordeHorizontal": false,
+      "fueraDeVista": [],
+      "recortes": [],
+      "tactiles": [],
+      "interactivos": 7,
+      "fuentes": [
+        {
+          "familia": "Manrope",
+          "caras": 1,
+          "cargadas": 1
+        }
+      ],
+      "sinDesplazar": [],
+      "mayusculas": [],
+      "textoSobreDecoracion": [],
+      "decoradosRevisados": 1,
+      "tapados": {
+        "reposo": {
+          "cubiertas": [
+            "zona fija inferior",
+            "acción principal",
+            "barra de navegación"
+          ],
+          "revisados": 21,
+          "tapados": []
+        },
+        "alFinal": {
+          "cubiertas": [
+            "zona fija inferior",
+            "acción principal",
+            "barra de navegación"
+          ],
+          "revisados": 16,
+          "tapados": []
+        },
+        "desplazables": 1
+      }
+    },
+    {
+      "direccion": "cuenta-clara",
+      "pantalla": "registro",
+      "ancho": 360,
+      "texto": "130 %",
+      "anchoVista": 360,
+      "anchoDocumento": 360,
+      "desbordeHorizontal": false,
+      "fueraDeVista": [],
+      "recortes": [],
+      "tactiles": [],
+      "interactivos": 22,
+      "fuentes": [
+        {
+          "familia": "Manrope",
+          "caras": 1,
+          "cargadas": 1
+        }
+      ],
+      "sinDesplazar": [],
+      "mayusculas": [],
+      "tapados": {
+        "reposo": {
+          "cubiertas": [
+            "zona fija inferior",
+            "acción principal"
+          ],
+          "revisados": 12,
+          "tapados": []
+        },
+        "alFinal": {
+          "cubiertas": [
+            "zona fija inferior",
+            "acción principal"
+          ],
+          "revisados": 12,
+          "tapados": []
+        },
+        "desplazables": 1
+      }
+    },
+    {
+      "direccion": "cuenta-clara",
+      "pantalla": "historial",
+      "ancho": 360,
+      "texto": "130 %",
+      "anchoVista": 360,
+      "anchoDocumento": 360,
+      "desbordeHorizontal": false,
+      "fueraDeVista": [],
+      "recortes": [],
+      "tactiles": [],
+      "interactivos": 9,
+      "fuentes": [
+        {
+          "familia": "Manrope",
+          "caras": 1,
+          "cargadas": 1
+        }
+      ],
+      "sinDesplazar": [],
+      "mayusculas": [],
+      "tapados": {
+        "reposo": {
+          "cubiertas": [
+            "zona fija inferior",
+            "acción principal",
+            "barra de navegación"
+          ],
+          "revisados": 28,
+          "tapados": []
+        },
+        "alFinal": {
+          "cubiertas": [
+            "zona fija inferior",
+            "acción principal",
+            "barra de navegación"
+          ],
+          "revisados": 29,
+          "tapados": []
+        },
+        "desplazables": 1
+      }
+    },
+    {
+      "direccion": "cuenta-clara",
+      "pantalla": "categorias",
+      "ancho": 360,
+      "texto": "130 %",
+      "anchoVista": 360,
+      "anchoDocumento": 360,
+      "desbordeHorizontal": false,
+      "fueraDeVista": [],
+      "recortes": [],
+      "tactiles": [],
+      "interactivos": 11,
+      "fuentes": [
+        {
+          "familia": "Manrope",
+          "caras": 1,
+          "cargadas": 1
+        }
+      ],
+      "sinDesplazar": [],
+      "mayusculas": [],
+      "tapados": {
+        "reposo": {
+          "cubiertas": [
+            "zona fija inferior",
+            "acción principal",
+            "barra de navegación"
+          ],
+          "revisados": 17,
+          "tapados": []
+        },
+        "alFinal": {
+          "cubiertas": [
+            "zona fija inferior",
+            "acción principal",
+            "barra de navegación"
+          ],
+          "revisados": 18,
+          "tapados": []
+        },
+        "desplazables": 1
+      }
+    },
+    {
+      "direccion": "cuenta-clara",
+      "pantalla": "resumen",
+      "ancho": 360,
+      "texto": "130 %",
+      "anchoVista": 360,
+      "anchoDocumento": 360,
+      "desbordeHorizontal": false,
+      "fueraDeVista": [],
+      "recortes": [],
+      "tactiles": [],
+      "interactivos": 5,
+      "fuentes": [
+        {
+          "familia": "Manrope",
+          "caras": 1,
+          "cargadas": 1
+        }
+      ],
+      "sinDesplazar": [],
+      "mayusculas": [],
+      "tapados": {
+        "reposo": {
+          "cubiertas": [
+            "zona fija inferior",
+            "acción principal",
+            "barra de navegación"
+          ],
+          "revisados": 22,
+          "tapados": []
+        },
+        "alFinal": {
+          "cubiertas": [
+            "zona fija inferior",
+            "acción principal",
+            "barra de navegación"
+          ],
+          "revisados": 32,
+          "tapados": []
+        },
+        "desplazables": 1
+      }
+    },
+    {
+      "direccion": "cuenta-clara",
+      "pantalla": "inicio",
+      "ancho": 412,
+      "texto": "100 %",
+      "anchoVista": 412,
+      "anchoDocumento": 412,
+      "desbordeHorizontal": false,
+      "fueraDeVista": [],
+      "recortes": [],
+      "tactiles": [],
+      "interactivos": 9,
+      "fuentes": [
+        {
+          "familia": "Manrope",
+          "caras": 1,
+          "cargadas": 1
+        }
+      ],
+      "sinDesplazar": [],
+      "mayusculas": [],
+      "textoSobreDecoracion": [],
+      "decoradosRevisados": 1,
+      "tapados": {
+        "reposo": {
+          "cubiertas": [
+            "zona fija inferior",
+            "acción principal",
+            "barra de navegación"
+          ],
+          "revisados": 37,
+          "tapados": []
+        },
+        "alFinal": {
+          "cubiertas": [
+            "zona fija inferior",
+            "acción principal",
+            "barra de navegación"
+          ],
+          "revisados": 39,
+          "tapados": []
+        },
+        "desplazables": 1
+      }
+    },
+    {
+      "direccion": "cuenta-clara",
+      "pantalla": "inicio-vacio",
+      "ancho": 412,
+      "texto": "100 %",
+      "anchoVista": 412,
+      "anchoDocumento": 412,
+      "desbordeHorizontal": false,
+      "fueraDeVista": [],
+      "recortes": [],
+      "tactiles": [],
+      "interactivos": 7,
+      "fuentes": [
+        {
+          "familia": "Manrope",
+          "caras": 1,
+          "cargadas": 1
+        }
+      ],
+      "sinDesplazar": [],
+      "mayusculas": [],
+      "textoSobreDecoracion": [],
+      "decoradosRevisados": 1,
+      "tapados": {
+        "reposo": {
+          "cubiertas": [
+            "zona fija inferior",
+            "acción principal",
+            "barra de navegación"
+          ],
+          "revisados": 23,
+          "tapados": []
+        },
+        "alFinal": {
+          "cubiertas": [
+            "zona fija inferior",
+            "acción principal",
+            "barra de navegación"
+          ],
+          "revisados": 23,
+          "tapados": []
+        },
+        "desplazables": 0
+      }
+    },
+    {
+      "direccion": "cuenta-clara",
+      "pantalla": "registro",
+      "ancho": 412,
+      "texto": "100 %",
+      "anchoVista": 412,
+      "anchoDocumento": 412,
+      "desbordeHorizontal": false,
+      "fueraDeVista": [],
+      "recortes": [],
+      "tactiles": [],
+      "interactivos": 22,
+      "fuentes": [
+        {
+          "familia": "Manrope",
+          "caras": 1,
+          "cargadas": 1
+        }
+      ],
+      "sinDesplazar": [],
+      "mayusculas": [],
+      "tapados": {
+        "reposo": {
+          "cubiertas": [
+            "zona fija inferior",
+            "acción principal"
+          ],
+          "revisados": 12,
+          "tapados": []
+        },
+        "alFinal": {
+          "cubiertas": [
+            "zona fija inferior",
+            "acción principal"
+          ],
+          "revisados": 12,
+          "tapados": []
+        },
+        "desplazables": 0
+      }
+    },
+    {
+      "direccion": "cuenta-clara",
+      "pantalla": "historial",
+      "ancho": 412,
+      "texto": "100 %",
+      "anchoVista": 412,
+      "anchoDocumento": 412,
+      "desbordeHorizontal": false,
+      "fueraDeVista": [],
+      "recortes": [],
+      "tactiles": [],
+      "interactivos": 9,
+      "fuentes": [
+        {
+          "familia": "Manrope",
+          "caras": 1,
+          "cargadas": 1
+        }
+      ],
+      "sinDesplazar": [],
+      "mayusculas": [],
+      "tapados": {
+        "reposo": {
+          "cubiertas": [
+            "zona fija inferior",
+            "acción principal",
+            "barra de navegación"
+          ],
+          "revisados": 39,
+          "tapados": []
+        },
+        "alFinal": {
+          "cubiertas": [
+            "zona fija inferior",
+            "acción principal",
+            "barra de navegación"
+          ],
+          "revisados": 39,
+          "tapados": []
+        },
+        "desplazables": 1
+      }
+    },
+    {
+      "direccion": "cuenta-clara",
+      "pantalla": "categorias",
+      "ancho": 412,
+      "texto": "100 %",
+      "anchoVista": 412,
+      "anchoDocumento": 412,
+      "desbordeHorizontal": false,
+      "fueraDeVista": [],
+      "recortes": [],
+      "tactiles": [],
+      "interactivos": 11,
+      "fuentes": [
+        {
+          "familia": "Manrope",
+          "caras": 1,
+          "cargadas": 1
+        }
+      ],
+      "sinDesplazar": [],
+      "mayusculas": [],
+      "tapados": {
+        "reposo": {
+          "cubiertas": [
+            "zona fija inferior",
+            "acción principal",
+            "barra de navegación"
+          ],
+          "revisados": 26,
+          "tapados": []
+        },
+        "alFinal": {
+          "cubiertas": [
+            "zona fija inferior",
+            "acción principal",
+            "barra de navegación"
+          ],
+          "revisados": 25,
+          "tapados": []
+        },
+        "desplazables": 1
+      }
+    },
+    {
+      "direccion": "cuenta-clara",
+      "pantalla": "resumen",
+      "ancho": 412,
+      "texto": "100 %",
+      "anchoVista": 412,
+      "anchoDocumento": 412,
+      "desbordeHorizontal": false,
+      "fueraDeVista": [],
+      "recortes": [],
+      "tactiles": [],
+      "interactivos": 5,
+      "fuentes": [
+        {
+          "familia": "Manrope",
+          "caras": 1,
+          "cargadas": 1
+        }
+      ],
+      "sinDesplazar": [],
+      "mayusculas": [],
+      "tapados": {
+        "reposo": {
+          "cubiertas": [
+            "zona fija inferior",
+            "acción principal",
+            "barra de navegación"
+          ],
+          "revisados": 43,
+          "tapados": []
+        },
+        "alFinal": {
+          "cubiertas": [
+            "zona fija inferior",
+            "acción principal",
+            "barra de navegación"
+          ],
+          "revisados": 43,
+          "tapados": []
+        },
+        "desplazables": 1
+      }
+    },
+    {
+      "direccion": "cuenta-clara",
+      "pantalla": "inicio",
+      "ancho": 412,
+      "texto": "130 %",
+      "anchoVista": 412,
+      "anchoDocumento": 412,
+      "desbordeHorizontal": false,
+      "fueraDeVista": [],
+      "recortes": [],
+      "tactiles": [],
+      "interactivos": 9,
+      "fuentes": [
+        {
+          "familia": "Manrope",
+          "caras": 1,
+          "cargadas": 1
+        }
+      ],
+      "sinDesplazar": [],
+      "mayusculas": [],
+      "textoSobreDecoracion": [],
+      "decoradosRevisados": 1,
+      "tapados": {
+        "reposo": {
+          "cubiertas": [
+            "zona fija inferior",
+            "acción principal",
+            "barra de navegación"
+          ],
+          "revisados": 32,
+          "tapados": []
+        },
+        "alFinal": {
+          "cubiertas": [
+            "zona fija inferior",
+            "acción principal",
+            "barra de navegación"
+          ],
+          "revisados": 39,
+          "tapados": []
+        },
+        "desplazables": 1
+      }
+    },
+    {
+      "direccion": "cuenta-clara",
+      "pantalla": "inicio-vacio",
+      "ancho": 412,
+      "texto": "130 %",
+      "anchoVista": 412,
+      "anchoDocumento": 412,
+      "desbordeHorizontal": false,
+      "fueraDeVista": [],
+      "recortes": [],
+      "tactiles": [],
+      "interactivos": 7,
+      "fuentes": [
+        {
+          "familia": "Manrope",
+          "caras": 1,
+          "cargadas": 1
+        }
+      ],
+      "sinDesplazar": [],
+      "mayusculas": [],
+      "textoSobreDecoracion": [],
+      "decoradosRevisados": 1,
+      "tapados": {
+        "reposo": {
+          "cubiertas": [
+            "zona fija inferior",
+            "acción principal",
+            "barra de navegación"
+          ],
+          "revisados": 23,
+          "tapados": []
+        },
+        "alFinal": {
+          "cubiertas": [
+            "zona fija inferior",
+            "acción principal",
+            "barra de navegación"
+          ],
+          "revisados": 23,
+          "tapados": []
+        },
+        "desplazables": 1
+      }
+    },
+    {
+      "direccion": "cuenta-clara",
+      "pantalla": "registro",
+      "ancho": 412,
+      "texto": "130 %",
+      "anchoVista": 412,
+      "anchoDocumento": 412,
+      "desbordeHorizontal": false,
+      "fueraDeVista": [],
+      "recortes": [],
+      "tactiles": [],
+      "interactivos": 22,
+      "fuentes": [
+        {
+          "familia": "Manrope",
+          "caras": 1,
+          "cargadas": 1
+        }
+      ],
+      "sinDesplazar": [],
+      "mayusculas": [],
+      "tapados": {
+        "reposo": {
+          "cubiertas": [
+            "zona fija inferior",
+            "acción principal"
+          ],
+          "revisados": 12,
+          "tapados": []
+        },
+        "alFinal": {
+          "cubiertas": [
+            "zona fija inferior",
+            "acción principal"
+          ],
+          "revisados": 12,
+          "tapados": []
+        },
+        "desplazables": 0
+      }
+    },
+    {
+      "direccion": "cuenta-clara",
+      "pantalla": "historial",
+      "ancho": 412,
+      "texto": "130 %",
+      "anchoVista": 412,
+      "anchoDocumento": 412,
+      "desbordeHorizontal": false,
+      "fueraDeVista": [],
+      "recortes": [],
+      "tactiles": [],
+      "interactivos": 9,
+      "fuentes": [
+        {
+          "familia": "Manrope",
+          "caras": 1,
+          "cargadas": 1
+        }
+      ],
+      "sinDesplazar": [],
+      "mayusculas": [],
+      "tapados": {
+        "reposo": {
+          "cubiertas": [
+            "zona fija inferior",
+            "acción principal",
+            "barra de navegación"
+          ],
+          "revisados": 36,
+          "tapados": []
+        },
+        "alFinal": {
+          "cubiertas": [
+            "zona fija inferior",
+            "acción principal",
+            "barra de navegación"
+          ],
+          "revisados": 35,
+          "tapados": []
+        },
+        "desplazables": 1
+      }
+    },
+    {
+      "direccion": "cuenta-clara",
+      "pantalla": "categorias",
+      "ancho": 412,
+      "texto": "130 %",
+      "anchoVista": 412,
+      "anchoDocumento": 412,
+      "desbordeHorizontal": false,
+      "fueraDeVista": [],
+      "recortes": [],
+      "tactiles": [],
+      "interactivos": 11,
+      "fuentes": [
+        {
+          "familia": "Manrope",
+          "caras": 1,
+          "cargadas": 1
+        }
+      ],
+      "sinDesplazar": [],
+      "mayusculas": [],
+      "tapados": {
+        "reposo": {
+          "cubiertas": [
+            "zona fija inferior",
+            "acción principal",
+            "barra de navegación"
+          ],
+          "revisados": 23,
+          "tapados": []
+        },
+        "alFinal": {
+          "cubiertas": [
+            "zona fija inferior",
+            "acción principal",
+            "barra de navegación"
+          ],
+          "revisados": 23,
+          "tapados": []
+        },
+        "desplazables": 1
+      }
+    },
+    {
+      "direccion": "cuenta-clara",
+      "pantalla": "resumen",
+      "ancho": 412,
+      "texto": "130 %",
+      "anchoVista": 412,
+      "anchoDocumento": 412,
+      "desbordeHorizontal": false,
+      "fueraDeVista": [],
+      "recortes": [],
+      "tactiles": [],
+      "interactivos": 5,
+      "fuentes": [
+        {
+          "familia": "Manrope",
+          "caras": 1,
+          "cargadas": 1
+        }
+      ],
+      "sinDesplazar": [],
+      "mayusculas": [],
+      "tapados": {
+        "reposo": {
+          "cubiertas": [
+            "zona fija inferior",
+            "acción principal",
+            "barra de navegación"
+          ],
+          "revisados": 33,
+          "tapados": []
+        },
+        "alFinal": {
+          "cubiertas": [
+            "zona fija inferior",
+            "acción principal",
+            "barra de navegación"
+          ],
+          "revisados": 42,
+          "tapados": []
+        },
+        "desplazables": 1
+      }
+    }
+  ],
+  "movimiento": [
+    {
+      "direccion": "cuenta-clara",
+      "modo": "no-preference",
+      "iguales": true,
+      "cursor": "parpadeo",
+      "leido": {
+        "toque": "100ms",
+        "corte": "200ms",
+        "entrada": "300ms",
+        "grafico": "450ms"
+      },
+      "esperado": {
+        "toque": "100ms",
+        "corte": "200ms",
+        "entrada": "300ms",
+        "grafico": "450ms"
+      }
+    },
+    {
+      "direccion": "cuenta-clara",
+      "modo": "reduce",
+      "iguales": true,
+      "cursor": "none",
+      "leido": {
+        "toque": "0ms",
+        "corte": "0ms",
+        "entrada": "0ms",
+        "grafico": "0ms"
+      },
+      "esperado": {
+        "toque": "0ms",
+        "corte": "0ms",
+        "entrada": "0ms",
+        "grafico": "0ms"
+      }
+    }
+  ],
+  "capturas": [
+    "capturas/cuenta-clara/inicio-360x800-claro.png",
+    "capturas/cuenta-clara/inicio-vacio-360x800-claro.png",
+    "capturas/cuenta-clara/registro-360x800-claro.png",
+    "capturas/cuenta-clara/historial-360x800-claro.png",
+    "capturas/cuenta-clara/categorias-360x800-claro.png",
+    "capturas/cuenta-clara/resumen-360x800-claro.png",
+    "capturas/cuenta-clara/inicio-360x800-oscuro.png",
+    "capturas/cuenta-clara/inicio-vacio-360x800-oscuro.png",
+    "capturas/cuenta-clara/registro-360x800-oscuro.png",
+    "capturas/cuenta-clara/historial-360x800-oscuro.png",
+    "capturas/cuenta-clara/categorias-360x800-oscuro.png",
+    "capturas/cuenta-clara/resumen-360x800-oscuro.png",
+    "capturas/cuenta-clara/inicio-360-texto-130-claro.png",
+    "capturas/cuenta-clara/inicio-vacio-360-texto-130-claro.png",
+    "capturas/cuenta-clara/registro-360-texto-130-claro.png",
+    "capturas/cuenta-clara/historial-360-texto-130-claro.png",
+    "capturas/cuenta-clara/categorias-360-texto-130-claro.png",
+    "capturas/cuenta-clara/resumen-360-texto-130-claro.png",
+    "capturas/cuenta-clara/inicio-412x915-claro.png",
+    "capturas/cuenta-clara/inicio-vacio-412x915-claro.png",
+    "capturas/cuenta-clara/registro-412x915-claro.png",
+    "capturas/cuenta-clara/historial-412x915-claro.png",
+    "capturas/cuenta-clara/categorias-412x915-claro.png",
+    "capturas/cuenta-clara/resumen-412x915-claro.png",
+    "capturas/cuenta-clara/inicio-412x915-oscuro.png",
+    "capturas/cuenta-clara/inicio-vacio-412x915-oscuro.png",
+    "capturas/cuenta-clara/registro-412x915-oscuro.png",
+    "capturas/cuenta-clara/historial-412x915-oscuro.png",
+    "capturas/cuenta-clara/categorias-412x915-oscuro.png",
+    "capturas/cuenta-clara/resumen-412x915-oscuro.png",
+    "capturas/cuenta-clara/lamina.png"
+  ]
+}

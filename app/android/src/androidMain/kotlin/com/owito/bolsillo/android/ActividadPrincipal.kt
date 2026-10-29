@@ -38,7 +38,7 @@ class ActividadPrincipal : ComponentActivity() {
             BackHandler(enabled = navegacion.puedeVolver) { navegacion.volver() }
             // La actividad maneja el cambio de modo claro u oscuro sin recrearse, así que el color
             // de los iconos de las barras del sistema se ajusta aquí en cada cambio de tema. Sin
-            // esto, al pasar a claro con la app abierta el reloj quedaba blanco sobre el pliego
+            // esto, al pasar a claro con la app abierta el reloj quedaba blanco sobre el fondo claro
             // (se vio en el emulador).
             val oscuro = isSystemInDarkTheme()
             val vista = LocalView.current
