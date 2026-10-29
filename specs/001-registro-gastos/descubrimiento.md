@@ -428,3 +428,172 @@ fecha: 2026-10-29
 - ❓ No se probó a 360 dp en el emulador (el Pixel 6 mide 411 dp); a 360 x 640 lo cubren `MarcoTest` y
   `PantallasTest` en escritorio.
 
+## 2026-10-29 · S9, historial por mes (HU-004) y gráfico del mes (HU-007)
+
+### D-35 · El total de un día separa lo que entró de lo que salió; nunca es el neto
+
+```yaml
+decision: historial/total-del-dia
+valor: la cabecera de cada día dice lo que entró ("+ $ 250.000") y lo que salió ("− $ 306.200") entre las filas que se ven, cada uno solo si no es cero; el lector de pantalla oye "Ingresos del día" y "Gastos del día"
+detonante: D-33 dejó el total del día como neto con signo y lo marcó revisable (🟡 "puede leerse como lo que gasté hoy")
+alternativas:
+  - neto con signo (lo que había)   # descartado: un día de pago esconde el gasto; en el emulador el 29-oct habría dicho "− $ 56.200" cuando salieron $ 306.200
+  - solo el gasto del día   # descartado: con el filtro Ingresos la cabecera quedaría vacía o en "$ 0" y dejaría de cuadrar con lo que se ve
+  - neto y, entre paréntesis, el gasto   # descartado: dos cifras que se restan entre sí obligan a hacer cuentas, lo contrario de la HU ("encontrar en qué gasté")
+evidencia: el mockup del Historial solo muestra días con gastos ("− $ 72.800"), y la franja de arriba ya separa Entró y Salió; separar en el día repite esa lectura
+invariante: I-03 (cada suma exacta, sin restar una de otra) y coherencia con el filtro (el total es el de las filas visibles)
+verificacion: PorDiaTest.elDiaSumaPorSeparadoLoQueEntroYLoQueSalio, PorDiaTest.cadaMovimientoQuedaEnUnSoloDiaYLasSumasCuadran (400 casos con semilla 20261029) y HistorialPorMesTest.elTotalDelDiaSeparaLoQueEntroDeLoQueSalioYSigueAlFiltro (Todos, Gastos e Ingresos)
+condiciones: si el grupo prefiere el neto, cambia la cabecera (CabeceraDeDia), no el dominio
+fecha: 2026-10-29
+```
+
+- La agrupación por día pasó al dominio (`agruparPorDia` y `MovimientosDelDia`): ordena por instante, agrupa por
+  la fecha de Bogotá y suma por tipo. `Formato.neto` quedó sin uso y se quitó.
+
+### D-36 · Un solo mes para toda la app, en memoria y siguiendo al reloj
+
+- `EstadoDeBolsillo` guarda el mes elegido; Inicio, Historial, Resumen y Categorías lo leen, así que el mes se
+  conserva al cambiar de sección. Sin elegir nada (`null`) el mes es el actual y sigue al reloj: pasada la
+  medianoche del último día, el mes que se mira es el nuevo (se recalcula al navegar o al registrar, como el
+  mes actual desde S5; la prueba lo comprueba sobre el estado, no en pantalla a medianoche). `elegirMes` no deja pasar del mes actual de Bogotá
+  (un mes igual o posterior vuelve a `null`) y la flecha siguiente queda deshabilitada (`clickable(enabled =
+  false)`, que el lector anuncia como desactivada) con la descripción "…, todavía no empieza".
+- Vive en memoria, como la navegación (D-18): al abrir la app de nuevo se vuelve al mes actual. Descartado:
+  `rememberSaveable`, porque al recrear la actividad (cambio del tamaño de letra) la navegación vuelve a Inicio
+  y el mes quedaría en uno anterior sin que nadie lo hubiera pedido en esa apertura; también descartado
+  guardarlo en disco.
+- Hacia atrás no hay tope: un mes sin movimientos dice que no los tiene. Descartado: detenerse en el mes del
+  primer movimiento (la HU no lo pide y la flecha deshabilitada sin razón visible confunde).
+- Las secciones llevan el título y, debajo, la fila ‹ mes › (como ya tenía el Historial en S8); Inicio lleva la
+  fila como cabecera, igual que el mockup. El título del mes es región viva: al cambiar, el lector lo dice.
+- Inicio de un mes anterior: "Terminó el 30 de septiembre" con la cinta llena; si está vacío, "Septiembre no tuvo
+  movimientos" y un estado vacío que dice que lo de hoy va al mes actual, sin la flecha que señala Registrar.
+  Categorías dice "en septiembre" en vez de "este mes".
+- Verificación: `HistorialPorMesTest` (laFlechaSiguienteNoPasaDelMesActual, elMesElegidoSeConservaAlCambiarDeSeccion,
+  alAbrirLaAppDeNuevoVuelveAlMesActual, inicioDeUnMesAnteriorSinMovimientosNoInvitaAEmpezar) y
+  `LogicaDeInterfazTest.elMesElegidoNoPasaDelActualYSinElegirSigueAlReloj`.
+
+### D-37 · Registrar desde un mes anterior vuelve al mes actual
+
+- Registrar usa la hora del reloj, así que el movimiento cae en el mes actual. Si se quedara mirando septiembre,
+  la confirmación con Deshacer hablaría de un movimiento que no se ve. `EstadoDeBolsillo.registrar` vuelve al
+  mes actual. Verificación: `HistorialPorMesTest.registrarDesdeUnMesAnteriorVuelveAlActualYMuestraElCambio` y
+  `LogicaDeInterfazTest.registrarDesdeUnMesAnteriorVuelveAlActual`.
+
+### D-38 · Las barras del Resumen crecen una sola vez al entrar, y no con "Quitar animaciones"
+
+```yaml
+decision: resumen/movimiento-de-las-barras
+valor: Animatable de 0 a 1 en LaunchedEffect(Unit) de ResumenPantalla con tween(Movimiento.GRAFICO = 450 ms, Movimiento.estandar); la barra recorta su dibujo desde la izquierda (clipRect en drawWithContent), así que su caja medida es siempre la final y el progreso se lee al dibujar, no al componer
+detonante: D-31 dejó el token grafico sin uso; la orden de S9 lo pide con curvas.estandar y respetando "Quitar animaciones"
+alternativas:
+  - curva entrada, como el CSS del mockup (animation crecer ... var(--curva-entrada))   # no se siguió: la orden pide estandar y cuenta-clara.md dice "curvas estándar de Material 3"; queda anotada la diferencia
+  - animar el ancho (fillMaxWidth con el progreso)   # descartado: recompone y vuelve a medir en cada cuadro y mueve lo que hay alrededor
+  - volver a animar al cambiar de mes dentro del Resumen   # descartado: "una sola vez al entrar"; el cambio de mes muestra las barras nuevas completas
+evidencia: GraficoDelMesTest.lasBarrasCrecenUnaSolaVezAlEntrar mide en píxeles la barra mayor (vacía al entrar, parcial a los 48 ms, más del 97 % del ancho tras 450 ms, y completa en el primer cuadro después de cambiar de mes); conQuitarAnimacionesLasBarrasAparecenCompletas corre con MotionDurationScale en 0 y la barra está completa en el segundo cuadro
+invariante: D-23 (ninguna animación infinita) y WCAG 2.3.3 por la vía del sistema
+fecha: 2026-10-29
+```
+
+- ✅ Resuelve el ❓ de D-31 en el emulador: con `dumpsys gfxinfo com.owito.bolsillo` (puesto en cero antes de cada
+  toque, contado 2 s después), entrar al Resumen dibujó 25, 25 y 24 cuadros con la escala de animación del
+  sistema por defecto, y 2, 2 y 2 con `settings put global animator_duration_scale 0`; entrar al Historial dibujó
+  1 cuadro en los seis intentos. La diferencia es el crecimiento de las barras (unos 450 ms a 60 Hz).
+- 🟡 Se probó la escala que lee Compose (`animator_duration_scale`); el interruptor "Quitar animaciones" de
+  Accesibilidad pone esa y las otras dos escalas en cero, pero no se tocó el interruptor mismo. Lo
+  confirmaría repetir la medición con el interruptor activado en Ajustes, Accesibilidad.
+- Supuesto que se cayó: `adb shell screenrecord` en el emulador grabó solo 5 cuadros en 3 s, así que no sirve
+  para ver el crecimiento; por eso se contaron cuadros.
+
+### D-39 · El gasto día a día: acumulado, el mes entero de eje y la etiqueta solo al final
+
+- `GastoAcumulado` (dominio) da un valor por día del 1 al último día de la serie: hoy en el mes actual, el último
+  del mes en uno anterior, ninguno en uno posterior. Si hay gastos con fecha después de hoy (reloj atrasado), la
+  serie se alarga hasta el último: así su último punto siempre es el total de gastos del mes. Propiedades con
+  400 casos y semilla 20261029: el último punto es el total de gastos y la suma por categoría, y cada paso es el
+  gasto de ese día en Bogotá; casos: los cinco puntos del mockup (86.200, 377.400, 645.200, 876.200 y
+  1.427.800) y el gasto de las 11:30 p. m. del 31 de octubre, que suma el día 31 y no toca noviembre.
+- `GastoDiaADia` (Canvas): el eje es el mes entero y la línea se detiene en hoy, como el mockup (viewBox de 31
+  días con la línea hasta el 29). Sin cuadrícula ni leyenda; área en `superficie-alta`, línea de 2,5 dp en `gasto`,
+  punto final de 5 dp con anillo de 3 dp en `superficie`. Etiqueta "Hoy $ X" o "Total $ X" arriba a la derecha.
+- Marcas: 1, 8, 15 y 22 (las que caben en el mes) y el último día; una fija a menos de tres días del último se
+  quita para que "22" y "23" no se encimen (`marcasDelEje`). Los números se centran bajo su día sin salirse del
+  ancho.
+- Para el lector de pantalla, como el mockup: la etiqueta se lee como texto y el dibujo es un solo nodo con
+  "Gasto acumulado de octubre de 2026: 86.200 pesos el día 1, … y 1.427.800 pesos hoy, día 29." (en un mes
+  anterior, "al cierre del mes, día 30").
+- Un mes sin gastos (aunque tenga ingresos) muestra "Sin gastos en noviembre de 2026" en lugar de los dos
+  gráficos; en el mes actual señala Registrar y en uno anterior dice que no hay nada que graficar.
+- Contraste (`ContrasteTest`, tres pares nuevos por tema, exige 3:1): la línea sobre `superficie` 16,81:1 en
+  claro y 14,42:1 en oscuro; sobre su área (`superficie-alta`) 14,04:1 y 12,38:1; las marcas (`tinta-suave`)
+  sobre `superficie` 7,05:1 y 8,06:1. El mínimo de gráficos sigue siendo la cinta del mes (4,18:1 y 3,94:1).
+- Descartado: barras diarias (30 barras finas, ya descartadas en `cuenta-clara.md`), marcadores en cada punto,
+  cuadrícula y animar la línea (la orden solo pide el crecimiento de las barras).
+- Verificación: `GraficoDelMesTest` (elGastoDiaADiaAcumulaHastaHoyYLoDiceEnTexto, que además busca los píxeles de
+  la línea, y enUnMesAnteriorLaEtiquetaDiceTotalYLaSerieVaHastaElUltimoDia) y `LogicaDeInterfazTest`
+  (marcas y texto).
+
+### D-40 · Los escenarios de HU-004 y HU-007, uno por prueba
+
+| Escenario | Prueba |
+|---|---|
+| HU-004 · lista los movimientos del mes del más reciente al más antiguo | `HistorialPorMesTest.listaLosMovimientosDelMesDelMasRecienteAlMasAntiguo` (orden por posición en pantalla, fecha, categoría y monto) |
+| HU-004 · al cambiar de mes solo aparecen los de ese mes | `HistorialPorMesTest.alCambiarDeMesSoloAparecenLosDeEseMes` (incluye el gasto de las 11:30 p. m. del 30 de septiembre) |
+| HU-004 · un mes sin movimientos lo dice | `HistorialPorMesTest.unMesSinMovimientosLoDice` |
+| HU-007 · el gráfico muestra el total y el porcentaje de cada categoría | `GraficoDelMesTest.elGraficoMuestraElTotalYElPorcentajeDeCadaCategoria` (cuatro categorías: 52,6; 24,4; 15,2; 7,8) |
+| HU-007 · los porcentajes mostrados suman cien | `GraficoDelMesTest.losPorcentajesMostradosSumanCien` (lee los textos de la pantalla) y `tresGastosIgualesTambienSumanCien` (33,4; 33,3; 33,3) |
+| HU-007 · el gráfico se entiende sin distinguir colores | `GraficoDelMesTest.elGraficoSeEntiendeSinDistinguirColores` (nombre, monto y porcentaje en texto en cada barra; etiqueta y descripción del día a día) |
+| HU-007 · un mes sin gastos no muestra un gráfico vacío | `GraficoDelMesTest.unMesSinGastosNoMuestraUnGraficoVacio` (mes actual y mes anterior) |
+
+### D-41 · Lo que queda y lo que se vio de paso
+
+- Siguen para órdenes posteriores: HU-006 (topes) y HU-010 (editar y borrar), sin tocar en S9.
+- Hallazgo, sin corregir (no es de esta orden): después de recrear la actividad por el tamaño de letra, el
+  Resumen abrió ya desplazado. La navegación vuelve a Inicio (memoria), pero el desplazamiento de
+  `MarcoDePantalla` usa `rememberScrollState`, que se guarda y se restaura en la primera pantalla que lo pide en
+  esa posición. Arreglo posible: `remember { ScrollState(0) }` en el marco; se vio en la captura y se repitió
+  desplazando arriba.
+- Hallazgo, sin corregir: la descripción del día que no es Hoy ni Ayer repite la fecha ("Sábado 12, sábado 12 de
+  septiembre"); viene de S8 (`MovimientosPorDia`).
+- ❓ TalkBack sigue sin correrse (D-34): la región viva del mes y el texto del gráfico están probados en la
+  semántica, no oídos.
+- ❓ A 360 dp con letra al 130 % la cabecera de un día con ingreso y gasto debería bajar los totales a la línea
+  siguiente (`FlowRow`); no se probó en el emulador ni con una prueba a ese tamaño.
+
+### S9 · Verificación (29-oct)
+
+- Pruebas: `./gradlew :dominio:jvmTest :datos:jvmTest :ui:jvmTest --rerun-tasks --no-daemon --console=plain` da
+  `BUILD SUCCESSFUL`: 117 pruebas, 0 fallos (dominio 48, datos 7, ui 62; eran 33, 7 y 40 al empezar).
+  `RegistroEnTresPasosTest` pasa (2 casos) sin cambios. El commit de solo HU-004 (`2313f53`) se verificó aparte
+  con `:ui:jvmTest :app:escritorio:compileKotlinJvm --rerun-tasks`: 51 pruebas de ui, 0 fallos.
+- `./gradlew :app:android:assembleDebug :app:android:verificarSinInternetDebug :app:escritorio:compileKotlinJvm --no-daemon --console=plain`:
+  `BUILD SUCCESSFUL`. `aapt2 dump permissions` (build-tools 36.0.0) sobre `android-debug.apk` no muestra
+  `INTERNET` (I-02).
+- Emulador `Pixel_6_API_35` (Android 15, imagen Google APIs), con la app instalada encima (`adb install -r`, sin
+  borrar datos: siguió el saldo de 3.125.300 de S8). Estado al arrancar: `font_scale` 1.0, modo noche "no",
+  `animator_duration_scale` sin fijar, hora automática activa, zona America/Bogota.
+- Dos meses con movimientos: el registro solo usa la fecha de hoy, así que se cambió el reloj del emulador
+  (`adb root`, `settings put global auto_time 0`, `date -u`) y se registró con el teclado propio: un ingreso de
+  2.900.000 el 5 de septiembre a las 8:00, Mercado 60.000 el 12 a las 10:40, Transporte 25.000 el 12 a las 18:05 y
+  Ocio 40.000 el 30 a las 23:30 de Bogotá (en UTC, 1 de octubre a las 4:30). La app, con el reloj en esa noche,
+  mostró septiembre con gastos 125.000 y saldo 2.775.000, y el de las 23:30 bajo "Hoy · miércoles 30": I-06 en el
+  teléfono. Después se puso el reloj en la hora del computador (`date -u` con la UTC del host) y `auto_time` en 1.
+- Capturas en `capturas/historias/` (12, de 1080 x 2400), revisadas una por una:
+
+| Captura | Qué se revisó |
+|---|---|
+| `historial-30-sep-23-30-claro.png` | con el reloj en el 30 de septiembre a las 11:30 p. m.: "Septiembre 2026", el gasto de Ocio a las 23:30 bajo "Hoy · miércoles 30" y Salió − $ 125.000 |
+| `historial-octubre-claro.png` | flecha siguiente inactiva en el mes actual (volcado: `enabled=false`), "Hoy · jueves 29" con "+ $ 250.000" y "− $ 306.200" (D-35) |
+| `historial-septiembre-claro.png` | después de tocar ‹: Entró + $ 2.900.000 y Salió − $ 125.000, días 30, 12 y 5 con su total, la flecha siguiente activa |
+| `historial-octubre-texto-130-claro.png` | con letra al 130 %: franja en filas, filtros enteros y los dos totales del día en la misma línea que el título |
+| `resumen-octubre-claro.png`, `resumen-octubre-oscuro.png` | el selector bajo el título, "Te quedan $ 3.125.300", "Servicios se lleva el 30 % de tus gastos" con la mayor en violeta |
+| `resumen-octubre-dia-a-dia-claro.png`, `-oscuro.png` | "Hoy $ 324.700", la línea plana hasta el 27 y la subida del 28 y el 29 (los datos reales del emulador), eje del mes entero con marcas 1, 8, 15, 22 y 29, punto final con su anillo |
+| `resumen-septiembre-dia-a-dia-claro.png`, `-oscuro.png` | el mes elegido se conservó al pasar del Historial al Resumen; "Total $ 125.000", subida el 12 y el 30, marca final "30" pegada al borde sin salirse |
+| `resumen-octubre-texto-130-claro.png`, `resumen-octubre-dia-a-dia-texto-130-claro.png` | con letra al 130 %: la conclusión en dos líneas, montos y porcentajes enteros, etiqueta y números del eje sin encimarse, el gráfico termina encima de Registrar |
+
+- Los porcentajes de octubre en el emulador (30,2; 24,0; 13,9; 12,7; 9,8; 9,4) suman 100,0, sumados a mano
+  desde la captura.
+- Al terminar: `animator_duration_scale` borrado (como estaba), `font_scale` 1.0, modo noche "no", hora automática
+  activa con la hora del computador, `adb unroot`, y el emulador apagado con `adb emu kill` (`adb devices` quedó
+  vacío). Quedan en su base los cuatro movimientos de septiembre.
+
