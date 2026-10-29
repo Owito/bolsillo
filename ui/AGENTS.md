@@ -34,6 +34,8 @@ Historial, Categorías, Resumen).
   textos de los topes viven en `TextosDeTope` y nunca dicen "te pasaste", "fallaste", "cuidado" ni "mal".
   Pruebas: `TopesEnPantallaTest` (un caso por escenario de HU-006, la hoja, el aviso único, la barra en
   naranja con su marca y el lenguaje) y los pares nuevos de `ContrasteTest`.
+- D-41 y D-42: al recrear la actividad (cambio del tamaño de letra) ninguna pantalla abre desplazada: el
+  desplazamiento del marco vive en memoria, como la navegación. Prueba: `RecrearLaActividadTest`.
 
 ## Qué hay
 
