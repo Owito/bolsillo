@@ -10,7 +10,7 @@ Esta guía es para quien llegue sin contexto: qué hay, cómo se corre y qué no
   `specs/001-registro-gastos/intencion.md`. Cada cambio se justifica contra una intención I-0X.
 - Las decisiones con su porqué y lo descartado están en `specs/001-registro-gastos/descubrimiento.md`.
 - El plan está en `docs/PLAN.md` y `docs/PLAN-PASO2-construir.md`; el diseño, en `docs/diseno/`
-  (dirección final: `docs/diseno/tokens/final.json`).
+  (dirección vigente: Cuenta clara, `docs/diseno/cuenta-clara.md` y `docs/diseno/tokens/cuenta-clara.json`).
 
 ## Comandos
 
@@ -39,7 +39,7 @@ tiene su `AGENTS.md` con lo que vive ahí y sus invariantes.
 |---|---|
 | `dominio/` | Kotlin puro: dinero, movimientos, categorías, mes de Bogotá, balance; puertos |
 | `datos/` | Room KMP: implementa los puertos del dominio |
-| `ui/` | Compose compartido: tema de la dirección final y las cinco pantallas |
+| `ui/` | Compose compartido: tema de Cuenta clara y las cinco pantallas |
 | `app/android/` | la app que se entrega (APK) |
 | `app/escritorio/` | solo para desarrollar sin emulador; no se entrega |
 
