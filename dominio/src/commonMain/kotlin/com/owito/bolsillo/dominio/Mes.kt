@@ -1,10 +1,13 @@
 package com.owito.bolsillo.dominio
 
+import kotlinx.datetime.DatePeriod
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.atStartOfDayIn
+import kotlinx.datetime.minus
 import kotlinx.datetime.number
+import kotlinx.datetime.plus
 import kotlinx.datetime.toLocalDateTime
 import kotlin.time.Instant
 
@@ -35,6 +38,9 @@ data class Mes(val anio: Int, val numero: Int) : Comparable<Mes> {
     fun fin(): Instant = siguiente().inicio()
 
     fun contiene(instante: Instant): Boolean = de(instante) == this
+
+    /** Cuántos días tiene: 31 para octubre, 29 para febrero de un año bisiesto. */
+    fun dias(): Int = LocalDate(anio, numero, 1).plus(DatePeriod(months = 1)).minus(DatePeriod(days = 1)).day
 
     override fun compareTo(other: Mes): Int = compareValuesBy(this, other, Mes::anio, Mes::numero)
 

@@ -11,11 +11,16 @@ los puertos que implementa `datos`.
   (datos generados con semilla fija).
 - I-06: el mes de un movimiento se calcula en America/Bogota, no en UTC ni en la zona del teléfono.
   Prueba: `MesDeBogotaTest` (bordes de medianoche y fin de mes).
+- RF-05 y RF-08: los movimientos por día y el gasto acumulado del mes usan el día de Bogotá; cada
+  movimiento queda en un solo día, las sumas de los días cuadran con las del mes y el último punto
+  del acumulado es el total de gastos del mes. Prueba: `PorDiaTest` (bordes y propiedades).
 
 ## Qué hay
 
 - `Dinero`, `Movimiento`, `Categoria` (seis, con slug estable), `TipoDeMovimiento`.
-- `Mes` y `ZONA_BOGOTA`; `BalanceDelMes`, `totalesPorCategoria`, `ResumenDelMes`.
+- `Mes` (con `dias()`) y `ZONA_BOGOTA`; `BalanceDelMes`, `totalesPorCategoria`, `ResumenDelMes`.
+- `agruparPorDia` y `MovimientosDelDia` (lo que entró y lo que salió cada día, sin neto, D-35) y
+  `GastoAcumulado` (la serie del gasto del mes día por día, hasta hoy en el mes actual).
 - Casos de uso `RegistrarMovimiento` y `ConsultarMes`.
 - Puertos `RepositorioDeMovimientos`, `Reloj` y `GeneradorDeIds`, más un repositorio en memoria
   para pruebas.
