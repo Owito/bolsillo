@@ -281,7 +281,8 @@ con los textos del mismo volcado.
   `final` pasaba contraste y verificaciones pero se leía como un periódico. Nueva intención I-09.
 - Dirección, fuentes (Yablonski, Tidwell, Knaflic y Wendel en O'Reilly Learning) y lo descartado:
   `docs/diseno/cuenta-clara.md`; tokens `docs/diseno/tokens/cuenta-clara.json`.
-- Mockups medidos: texto normal mínimo 4,87:1 en claro y 5,10:1 en oscuro; gráficos 4,20:1 y 3,92:1;
+- Mockups medidos (cifras como las publica `contrastes.mjs`, truncadas a dos decimales): texto normal
+  mínimo 4,86:1 en claro y 5,09:1 en oscuro; gráficos 4,19:1 y 3,92:1;
   0 fallas en 24 combinaciones (`herramientas/resultados/*-cuenta-clara.json`).
 
 ## 2026-10-29 · S8, Cuenta clara en la app (HU-009, I-09)
