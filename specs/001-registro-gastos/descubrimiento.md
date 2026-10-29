@@ -254,3 +254,33 @@ con los textos del mismo volcado.
 
 - 63 pruebas, 0 fallos: dominio 33, datos 7, ui 23. `verificarSinInternetDebug` pasa y `aapt2 dump
   permissions` no muestra `INTERNET`. `RegistroEnTresPasosTest` pasa (2 casos).
+
+## 2026-10-29 · Rediseño y decisiones para terminar la app
+
+### D-27 · Kotlin aprobado: el plan B en Ionic se descarta
+
+- La tutora respondió el 28-oct-2026 a las 4:24 p. m. que no hay inconveniente en hacer el proyecto con
+  Kotlin (Canvas, conversación 52897203; verificado por API el 29-oct). El documento de diseño explica
+  por qué es multiplataforma con compilación nativa y no híbrida.
+
+### D-28 · Dudas de intención 1, 3 y 5: decisión tomada, revisable
+
+- **Editar y borrar (duda 1):** sí. Se edita monto, tipo y categoría; borrar no pide confirmación y
+  ofrece Deshacer, igual que el registro (D-06, D-23). Fricción solo donde previene errores y mejor
+  deshacer que confirmar (Yablonski, cap. 10; lo segundo es inferencia, el libro no lo dice).
+- **Categorías (duda 3):** las seis fijas de D-09 en esta versión; crear categorías propias queda fuera
+  del alcance de las entregas.
+- **Moneda (duda 5):** solo pesos colombianos (COP), enteros (I-03).
+- **Respaldo (duda 4):** sigue ❓ para el grupo, con D-04.
+- Descartado: esperar la respuesta del grupo antes de seguir; las tres se pueden revertir sin tocar
+  datos guardados.
+
+### D-29 · Dirección visual "Cuenta clara" en lugar de `final`
+
+- Pedido del 29-oct-2026 (HU-009, ADS #586): que la app se sienta como una app de finanzas personales.
+  `final` pasaba contraste y verificaciones pero se leía como un periódico. Nueva intención I-09.
+- Dirección, fuentes (Yablonski, Tidwell, Knaflic y Wendel en O'Reilly Learning) y lo descartado:
+  `docs/diseno/cuenta-clara.md`; tokens `docs/diseno/tokens/cuenta-clara.json`.
+- Mockups medidos: texto normal mínimo 4,87:1 en claro y 5,10:1 en oscuro; gráficos 4,20:1 y 3,92:1;
+  0 fallas en 24 combinaciones (`herramientas/resultados/*-cuenta-clara.json`).
+
