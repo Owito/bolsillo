@@ -3,10 +3,8 @@ package com.owito.bolsillo.ui
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
+import com.owito.bolsillo.ui.componentes.MesDePantalla
 import com.owito.bolsillo.ui.pantallas.CategoriasPantalla
 import com.owito.bolsillo.ui.pantallas.HistorialPantalla
 import com.owito.bolsillo.ui.pantallas.InicioPantalla
@@ -17,6 +15,9 @@ import com.owito.bolsillo.ui.tema.TemaDeBolsillo
 /**
  * Raíz de la interfaz compartida por Android, iOS y escritorio. Recibe sus dependencias ya armadas
  * (las apps cablean la base) y la navegación, para que Android conecte el Atrás del sistema.
+ *
+ * Inicio, Historial, Resumen y Categorías miran el mismo mes (HU-004): el que se elige con las flechas
+ * en cualquiera de ellas se conserva al cambiar de sección.
  */
 @Composable
 fun AppBolsillo(
@@ -29,11 +30,10 @@ fun AppBolsillo(
     val version = estado.version
     val mesActual = remember(version, actual) { estado.mesActual() }
     val hoy = remember(version, actual) { estado.ahora().date }
-    var mesDelHistorial by remember { mutableStateOf(mesActual) }
-    val irA: (Pantalla) -> Unit = { destino ->
-        if (destino == Pantalla.HISTORIAL) mesDelHistorial = mesActual
-        navegacion.ir(destino)
-    }
+    val mes = estado.mesElegido(mesActual)
+    val mesDePantalla = MesDePantalla(mes, mesActual, estado::elegirMes)
+    val resumen = remember(version, mes) { estado.resumen(mes) }
+    val irA: (Pantalla) -> Unit = { navegacion.ir(it) }
     val registrar = { irA(Pantalla.REGISTRO) }
 
     // La confirmación con "Deshacer" acompaña solo al Inicio al que se vuelve después de guardar.
@@ -44,7 +44,8 @@ fun AppBolsillo(
     TemaDeBolsillo(oscuro = oscuro) {
         when (actual) {
             Pantalla.INICIO -> InicioPantalla(
-                resumen = remember(version, mesActual) { estado.resumen(mesActual) },
+                resumen = resumen,
+                mes = mesDePantalla,
                 hoy = hoy,
                 confirmacion = estado.confirmacion,
                 alRegistrar = registrar,
@@ -59,16 +60,9 @@ fun AppBolsillo(
                 },
                 alCancelar = { navegacion.volver() },
             )
-            Pantalla.HISTORIAL -> HistorialPantalla(
-                resumen = remember(version, mesDelHistorial) { estado.resumen(mesDelHistorial) },
-                mesActual = mesActual,
-                hoy = hoy,
-                alCambiarMes = { mesDelHistorial = it },
-                alRegistrar = registrar,
-                alIr = irA,
-            )
-            Pantalla.RESUMEN -> ResumenPantalla(remember(version, mesActual) { estado.resumen(mesActual) }, registrar, irA)
-            Pantalla.CATEGORIAS -> CategoriasPantalla(remember(version, mesActual) { estado.resumen(mesActual) }, registrar, irA)
+            Pantalla.HISTORIAL -> HistorialPantalla(resumen, mesDePantalla, hoy, registrar, irA)
+            Pantalla.RESUMEN -> ResumenPantalla(resumen, mesDePantalla, registrar, irA)
+            Pantalla.CATEGORIAS -> CategoriasPantalla(resumen, mesDePantalla, registrar, irA)
         }
     }
 }

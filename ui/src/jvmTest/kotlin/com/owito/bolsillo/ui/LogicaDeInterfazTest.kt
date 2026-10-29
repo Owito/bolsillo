@@ -4,9 +4,13 @@ import com.owito.bolsillo.dominio.Categoria
 import com.owito.bolsillo.dominio.Dinero
 import com.owito.bolsillo.dominio.Mes
 import com.owito.bolsillo.dominio.Movimiento
+import com.owito.bolsillo.dominio.Reloj
+import com.owito.bolsillo.dominio.RepositorioDeMovimientosEnMemoria
 import com.owito.bolsillo.dominio.TipoDeMovimiento
+import com.owito.bolsillo.dominio.ZONA_BOGOTA
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalDateTime
+import kotlinx.datetime.toInstant
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -14,7 +18,10 @@ import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import kotlin.time.Instant
 
-/** El teclado del monto, la navegación propia y el formato de cifras y fechas. */
+/**
+ * El teclado del monto, la navegación propia, el formato de cifras y fechas y el mes elegido
+ * (HU-004).
+ */
 class LogicaDeInterfazTest {
 
     @Test
@@ -111,17 +118,35 @@ class LogicaDeInterfazTest {
     }
 
     @Test
-    fun losDiasDelMesYLosTotalesSalenBien() {
-        assertEquals(31, Formato.diasDelMes(Mes(2026, 10)))
-        assertEquals(30, Formato.diasDelMes(Mes(2026, 11)))
-        assertEquals(28, Formato.diasDelMes(Mes(2026, 2)))
-        assertEquals(29, Formato.diasDelMes(Mes(2028, 2)))
+    fun losPorcentajesEnterosYLosMontosHabladosSalenBien() {
         val nbsp = Formato.NBSP
         assertEquals("45$nbsp%", Formato.porcentajeEntero(450))
         assertEquals("38$nbsp%", Formato.porcentajeEntero(379))
-        assertEquals("+$nbsp$$nbsp" + "3.150.000", Formato.neto(3_150_000))
-        assertEquals("${Formato.MENOS}$nbsp$$nbsp" + "72.800", Formato.neto(-72_800))
-        assertEquals("$${nbsp}0", Formato.neto(0))
         assertEquals("menos 120.000 pesos", Formato.pesosHablados(-120_000))
+    }
+
+    @Test
+    fun elMesElegidoNoPasaDelActualYSinElegirSigueAlReloj() {
+        // HU-004: un solo mes para toda la app; la flecha siguiente nunca lleva más allá del mes actual.
+        var ahora = LocalDateTime(2026, 10, 29, 9, 0).toInstant(ZONA_BOGOTA)
+        val estado = EstadoDeBolsillo(DependenciasDeBolsillo(RepositorioDeMovimientosEnMemoria(), Reloj { ahora }))
+        val octubre = Mes(2026, 10)
+        assertEquals(octubre, estado.mesElegido())
+        estado.elegirMes(Mes(2026, 8))
+        assertEquals(Mes(2026, 8), estado.mesElegido())
+        estado.elegirMes(Mes(2026, 12))
+        assertEquals(octubre, estado.mesElegido(), "Un mes posterior al actual vuelve al actual")
+        // Sin elegir nada, el mes sigue al reloj: pasada la medianoche del 31 es noviembre.
+        ahora = LocalDateTime(2026, 11, 1, 0, 5).toInstant(ZONA_BOGOTA)
+        assertEquals(Mes(2026, 11), estado.mesElegido())
+    }
+
+    @Test
+    fun registrarDesdeUnMesAnteriorVuelveAlActual() {
+        val ahora = LocalDateTime(2026, 10, 29, 9, 0).toInstant(ZONA_BOGOTA)
+        val estado = EstadoDeBolsillo(DependenciasDeBolsillo(RepositorioDeMovimientosEnMemoria(), Reloj { ahora }))
+        estado.elegirMes(Mes(2026, 9))
+        estado.registrar(TipoDeMovimiento.GASTO, Dinero(18_500), Categoria.TRANSPORTE)
+        assertEquals(Mes(2026, 10), estado.mesElegido())
     }
 }

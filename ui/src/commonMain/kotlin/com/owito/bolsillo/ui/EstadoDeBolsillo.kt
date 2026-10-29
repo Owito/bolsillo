@@ -27,9 +27,13 @@ class DependenciasDeBolsillo(
 )
 
 /**
- * El estado de la app: registra, deshace y entrega el resumen de cualquier mes. Las lecturas y
- * escrituras son síncronas sobre el puerto (una base local pequeña); cada cambio sube [version]
- * para que las pantallas vuelvan a leer.
+ * El estado de la app: registra, deshace, entrega el resumen de cualquier mes y guarda el mes que
+ * se está mirando, uno solo para Inicio y las secciones (HU-004). Las lecturas y escrituras son
+ * síncronas sobre el puerto (una base local pequeña); cada cambio sube [version] para que las
+ * pantallas vuelvan a leer.
+ *
+ * El mes elegido vive en memoria, como la navegación: al abrir la app de nuevo se vuelve al mes
+ * actual (D-36).
  */
 @Stable
 class EstadoDeBolsillo(private val dependencias: DependenciasDeBolsillo) {
@@ -44,15 +48,34 @@ class EstadoDeBolsillo(private val dependencias: DependenciasDeBolsillo) {
     var confirmacion by mutableStateOf<Movimiento?>(null)
         private set
 
+    /** El mes anterior al actual que se eligió con las flechas; `null` es el mes actual. */
+    private var elegido by mutableStateOf<Mes?>(null)
+
     fun ahora(): LocalDateTime = dependencias.reloj.ahora().enBogota()
 
     fun mesActual(): Mes = Mes.de(dependencias.reloj.ahora())
 
+    /**
+     * El mes que se está mirando, dado el [actual]: el elegido si es anterior; si no, el actual.
+     * Sin elegir nada sigue al reloj, así que al cambiar de mes con la app abierta pasa solo al nuevo.
+     */
+    fun mesElegido(actual: Mes = mesActual()): Mes = elegido?.takeIf { it < actual } ?: actual
+
+    /** Elige [mes]. No se pasa del mes actual de Bogotá: uno igual o posterior vuelve al actual. */
+    fun elegirMes(mes: Mes) {
+        elegido = mes.takeIf { it < mesActual() }
+    }
+
     fun resumen(mes: Mes): ResumenDelMes = consultarMes.de(mes)
 
+    /**
+     * Registra con la hora del reloj, así que el movimiento cae en el mes actual: si se estaba
+     * mirando un mes anterior, se vuelve al actual para que se vea lo que cambió (D-37).
+     */
     fun registrar(tipo: TipoDeMovimiento, monto: Dinero, categoria: Categoria): Movimiento {
         val movimiento = registrarMovimiento.registrar(tipo, monto, categoria)
         confirmacion = movimiento
+        elegido = null
         version++
         return movimiento
     }

@@ -179,9 +179,9 @@ class PantallasTest {
         onNodeWithText("Salió").assertIsDisplayed()
         onNodeWithContentDescription("Mes siguiente: noviembre de 2026, todavía no empieza").assertIsNotEnabled()
         onNodeWithText("Ayer · martes 27").assertIsDisplayed()
-        onNodeWithContentDescription("Total del día: 3.200.000 pesos").assertIsDisplayed()
+        onNodeWithContentDescription("Ingresos del día: 3.200.000 pesos").assertIsDisplayed()
         onNodeWithText("Domingo 25").performScrollTo().assertIsDisplayed()
-        onNodeWithContentDescription("Total del día: menos 236.000 pesos").performScrollTo().assertIsDisplayed()
+        onNodeWithContentDescription("Gastos del día: 236.000 pesos").performScrollTo().assertIsDisplayed()
 
         onNodeWithText("Todos").assertIsSelected()
         onNodeWithText("Gastos").performClick()

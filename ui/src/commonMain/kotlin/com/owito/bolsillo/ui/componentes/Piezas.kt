@@ -53,9 +53,12 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import com.owito.bolsillo.dominio.Categoria
+import com.owito.bolsillo.dominio.Mes
 import com.owito.bolsillo.dominio.Movimiento
+import com.owito.bolsillo.dominio.MovimientosDelDia
 import com.owito.bolsillo.dominio.TipoDeMovimiento
 import com.owito.bolsillo.dominio.TotalPorCategoria
+import com.owito.bolsillo.dominio.agruparPorDia
 import com.owito.bolsillo.dominio.enBogota
 import com.owito.bolsillo.ui.Formato
 import com.owito.bolsillo.ui.tema.Bolsillo
@@ -96,11 +99,12 @@ class FlechaDeMes(val descripcion: String, val activa: Boolean, val alTocar: () 
 
 /**
  * El mes como cabecera: "Octubre 2026" centrado, con flechas a los lados si se puede cambiar de
- * mes. Sin flechas, el título queda solo (Inicio, mientras la navegación entre meses no exista).
+ * mes. Con flechas, el título es una región viva: al cambiar de mes, el lector de pantalla lo dice.
  */
 @Composable
 fun CabeceraDeMes(titulo: String, anterior: FlechaDeMes? = null, siguiente: FlechaDeMes? = null, destacado: Boolean = true) {
     val estilo = if (destacado) Bolsillo.tipografia.titular else Bolsillo.tipografia.seccion
+    val conFlechas = anterior != null || siguiente != null
     Row(
         modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -111,10 +115,42 @@ fun CabeceraDeMes(titulo: String, anterior: FlechaDeMes? = null, siguiente: Flec
             titulo,
             style = estilo,
             textAlign = TextAlign.Center,
-            modifier = Modifier.weight(1f).semantics { heading() },
+            modifier = Modifier.weight(1f).semantics {
+                heading()
+                if (conFlechas) liveRegion = LiveRegionMode.Polite
+            },
         )
         if (siguiente != null) BotonIcono(Iconos.derecha, siguiente.descripcion, siguiente.alTocar, siguiente.activa)
     }
+}
+
+/**
+ * El mes que muestra una pantalla, el mes actual de Bogotá y cómo elegir otro (HU-004). Es el mismo
+ * para Inicio, Historial, Resumen y Categorías.
+ */
+class MesDePantalla(val mes: Mes, val actual: Mes, val alElegir: (Mes) -> Unit) {
+    val esElActual: Boolean get() = mes == actual
+
+    /** Si hay un mes siguiente al que ir: nunca se pasa del mes actual. */
+    val haySiguiente: Boolean get() = mes < actual
+}
+
+/**
+ * El selector de mes: ‹ Octubre 2026 ›. En el mes actual la flecha de la derecha queda
+ * deshabilitada: el lector de pantalla la anuncia desactivada y dice que ese mes todavía no empieza.
+ */
+@Composable
+fun SelectorDeMes(mes: MesDePantalla, destacado: Boolean) {
+    val elMes = mes.mes
+    CabeceraDeMes(
+        titulo = Formato.mesYAnio(elMes),
+        anterior = FlechaDeMes("Mes anterior: ${Formato.mesEnFrase(elMes.anterior())}", activa = true) { mes.alElegir(elMes.anterior()) },
+        siguiente = FlechaDeMes(
+            "Mes siguiente: ${Formato.mesEnFrase(elMes.siguiente())}" + if (mes.haySiguiente) "" else ", todavía no empieza",
+            activa = mes.haySiguiente,
+        ) { mes.alElegir(elMes.siguiente()) },
+        destacado = destacado,
+    )
 }
 
 /** Botón redondo de 48 dp con un icono: cerrar, mes anterior y siguiente. */
@@ -242,7 +278,8 @@ private val ARCOS: ImageVector = ImageVector.Builder(
 
 /**
  * La tarjeta del mes, el único bloque de color fuerte de la app: el saldo, Ingresos y Gastos en
- * paneles, la cinta del avance del mes ("Día 29 de 31") y la promesa de privacidad con el candado.
+ * paneles, la cinta del avance del mes ([avance]: "Día 29 de 31", o "Terminó el 30 de septiembre"
+ * con la cinta llena en un mes anterior) y la promesa de privacidad con el candado.
  * Los dos arcos de la esquina son decorativos y quedan en una caja donde no hay texto.
  */
 @Composable
@@ -251,8 +288,8 @@ fun TarjetaDelMes(
     saldo: Long,
     ingresos: Long,
     gastos: Long,
-    dia: Int,
-    diasDelMes: Int,
+    avance: String,
+    fraccionDelMes: Float,
     frase: String? = null,
 ) {
     val colores = Bolsillo.colores
@@ -288,7 +325,7 @@ fun TarjetaDelMes(
             }
             PanelesDelMes(ingresos, gastos, acomodo(ladoALadoDesde = 21f, filasDesde = 19f))
             Text(
-                "Día $dia de $diasDelMes",
+                avance,
                 style = tipo.nota,
                 color = colores.sobreTarjetaMesSuave,
                 modifier = Modifier.padding(top = Medidas.e4),
@@ -305,7 +342,7 @@ fun TarjetaDelMes(
             ) {
                 Box(
                     Modifier
-                        .fillMaxWidth((dia.toFloat() / diasDelMes).coerceIn(0f, 1f))
+                        .fillMaxWidth(fraccionDelMes.coerceIn(0f, 1f))
                         .fillMaxHeight()
                         .clip(Formas.pildora)
                         .background(colores.sobreTarjetaMesSuave),
@@ -428,22 +465,22 @@ fun FilaDeMovimiento(movimiento: Movimiento) {
 }
 
 /**
- * Los movimientos agrupados por día, del más reciente al más antiguo: la cabecera del día ("Hoy",
- * "Ayer", "Martes 27") y una tarjeta con sus filas. Con [conTotal] la cabecera lleva el total del día.
+ * Los movimientos agrupados por día de Bogotá, del más reciente al más antiguo (`agruparPorDia`):
+ * la cabecera del día ("Hoy", "Ayer", "Martes 27") y una tarjeta con sus filas. Con [conTotal] la
+ * cabecera lleva lo que entró y lo que salió ese día entre las filas que se ven, nunca el neto (D-35).
  */
 @Composable
 fun MovimientosPorDia(movimientos: List<Movimiento>, hoy: LocalDate, conDiaDeLaSemana: Boolean = false, conTotal: Boolean = false) {
     Column(verticalArrangement = Arrangement.spacedBy(Medidas.e4)) {
-        movimientos.groupBy { it.instante.enBogota().date }.forEach { (fecha, delDia) ->
+        agruparPorDia(movimientos).forEach { dia ->
             Column {
-                val total = delDia.sumOf { if (it.esIngreso) it.monto.pesos else -it.monto.pesos }
                 CabeceraDeDia(
-                    titulo = Formato.tituloDeDia(fecha, hoy, conDiaDeLaSemana),
-                    descripcion = Formato.tituloDeDia(fecha, hoy) + ", " + Formato.fechaLarga(fecha),
-                    total = if (conTotal) total else null,
+                    titulo = Formato.tituloDeDia(dia.fecha, hoy, conDiaDeLaSemana),
+                    descripcion = Formato.tituloDeDia(dia.fecha, hoy) + ", " + Formato.fechaLarga(dia.fecha),
+                    totales = if (conTotal) dia else null,
                 )
                 Tarjeta(relleno = PaddingValues(horizontal = Medidas.e4, vertical = Medidas.e1)) {
-                    delDia.forEachIndexed { i, movimiento ->
+                    dia.movimientos.forEachIndexed { i, movimiento ->
                         if (i > 0) Divisor()
                         FilaDeMovimiento(movimiento)
                     }
@@ -453,33 +490,44 @@ fun MovimientosPorDia(movimientos: List<Movimiento>, hoy: LocalDate, conDiaDeLaS
     }
 }
 
-/** La cabecera de un día: el título a la izquierda y, si hay, el total del día a la derecha. */
+/**
+ * La cabecera de un día: el título a la izquierda y, con [totales], lo que entró ("+ $ 3.200.000")
+ * y lo que salió ("− $ 54.300") ese día a la derecha, cada uno con su signo y solo si no es cero. Si
+ * no caben junto al título, bajan a la línea siguiente.
+ */
 @Composable
-fun CabeceraDeDia(titulo: String, descripcion: String, total: Long? = null) {
+fun CabeceraDeDia(titulo: String, descripcion: String, totales: MovimientosDelDia? = null) {
     val colores = Bolsillo.colores
-    Row(
+    val tipo = Bolsillo.tipografia
+    FlowRow(
         modifier = Modifier.fillMaxWidth().padding(start = Medidas.e1, end = Medidas.e1, bottom = Medidas.e2),
-        horizontalArrangement = Arrangement.spacedBy(Medidas.e2),
-        verticalAlignment = Alignment.Bottom,
+        horizontalArrangement = Arrangement.SpaceBetween,
     ) {
         Text(
             titulo,
-            style = Bolsillo.tipografia.etiqueta,
+            style = tipo.etiqueta,
             color = colores.tintaSuave,
-            modifier = Modifier.weight(1f).semantics {
+            modifier = Modifier.alignByBaseline().padding(end = Medidas.e2).semantics {
                 heading()
                 contentDescription = descripcion
             },
         )
-        if (total != null) {
-            val texto = Formato.neto(total)
-            Text(
-                texto,
-                style = Bolsillo.tipografia.nota,
-                color = colores.tintaSuave,
-                textAlign = TextAlign.End,
-                modifier = Modifier.semantics { contentDescription = "Total del día: ${Formato.pesosHablados(total)}" },
-            )
+        if (totales != null) {
+            Row(Modifier.alignByBaseline(), horizontalArrangement = Arrangement.spacedBy(Medidas.e2)) {
+                listOf(
+                    Triple(totales.ingresos, Formato.ingresos(totales.ingresos), "Ingresos del día"),
+                    Triple(totales.gastos, Formato.gastos(totales.gastos), "Gastos del día"),
+                ).filter { it.first > 0 }.forEach { (pesos, texto, rotulo) ->
+                    Text(
+                        texto,
+                        style = tipo.nota,
+                        color = colores.tintaSuave,
+                        maxLines = 1,
+                        softWrap = false,
+                        modifier = Modifier.alignByBaseline().semantics { contentDescription = "$rotulo: ${Formato.pesosHablados(pesos)}" },
+                    )
+                }
+            }
         }
     }
 }
@@ -704,11 +752,14 @@ private fun Tecla(tecla: String, alto: Dp, modifier: Modifier, alTocar: () -> Un
     }
 }
 
-/** Estado vacío: un título, el texto que dice qué hacer y la flecha que señala Registrar. */
+/**
+ * Estado vacío: un título, el texto que dice qué hacer y, si [senalaRegistrar], la flecha que señala
+ * Registrar (solo cuando registrar cambia lo que se está mirando, es decir, en el mes actual).
+ */
 @Composable
-fun EstadoVacio(titulo: String, texto: String, senalaRegistrar: Boolean = true) {
+fun EstadoVacio(titulo: String, texto: String, senalaRegistrar: Boolean = true, modifier: Modifier = Modifier) {
     val colores = Bolsillo.colores
-    Tarjeta(relleno = PaddingValues(start = Medidas.e4, end = Medidas.e4, top = Medidas.e5, bottom = Medidas.e4)) {
+    Tarjeta(modifier = modifier, relleno = PaddingValues(start = Medidas.e4, end = Medidas.e4, top = Medidas.e5, bottom = Medidas.e4)) {
         Text(titulo, style = Bolsillo.tipografia.seccion, modifier = Modifier.semantics { heading() })
         Row(horizontalArrangement = Arrangement.spacedBy(Medidas.e3), verticalAlignment = Alignment.Bottom) {
             Text(texto, style = Bolsillo.tipografia.cuerpo, color = colores.tintaSuave, modifier = Modifier.weight(1f).padding(top = Medidas.e2))

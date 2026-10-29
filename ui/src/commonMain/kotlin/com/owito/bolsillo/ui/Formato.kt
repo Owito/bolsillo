@@ -8,7 +8,6 @@ import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.isoDayNumber
 import kotlinx.datetime.minus
 import kotlinx.datetime.number
-import kotlinx.datetime.plus
 import kotlin.math.abs
 
 /**
@@ -42,9 +41,6 @@ object Formato {
 
     /** Total de gastos: con − salvo que sea cero. */
     fun gastos(valor: Long): String = if (valor == 0L) pesos(0) else "$MENOS$NBSP" + pesos(valor)
-
-    /** Una suma que puede ir a cualquier lado (el total de un día): + si entra, − si sale. */
-    fun neto(valor: Long): String = if (valor >= 0) ingresos(valor) else gastos(-valor)
 
     /** El monto de un movimiento con el signo de su tipo. */
     fun conSigno(movimiento: Movimiento): String =
@@ -98,8 +94,4 @@ object Formato {
 
     /** "10:22" o "7:05". */
     fun hora(momento: LocalDateTime): String = "${momento.hour}:${momento.minute.toString().padStart(2, '0')}"
-
-    /** Cuántos días tiene el mes: 31 para octubre, 29 para febrero de un año bisiesto. */
-    fun diasDelMes(mes: Mes): Int =
-        LocalDate(mes.anio, mes.numero, 1).plus(DatePeriod(months = 1)).minus(DatePeriod(days = 1)).day
 }
