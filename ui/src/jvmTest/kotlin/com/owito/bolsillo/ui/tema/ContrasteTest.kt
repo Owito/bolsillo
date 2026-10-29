@@ -77,6 +77,9 @@ class ContrasteTest {
             grafico("anillo de foco (tinta) sobre fondo", c.foco, c.fondo),
             grafico("anillo de foco (tinta) sobre superficie", c.foco, c.superficie),
             grafico("anillo de foco (tinta) sobre superficie-alta", c.foco, c.superficieAlta),
+            grafico("línea del gasto acumulado (gasto) sobre superficie", c.gasto, c.superficie),
+            grafico("línea del gasto acumulado (gasto) sobre su área (superficie-alta)", c.gasto, c.superficieAlta),
+            grafico("marcas de los días (tinta-suave) sobre superficie", c.tintaSuave, c.superficie),
         )
 
     private fun informe(tema: String, pares: List<Par>) =

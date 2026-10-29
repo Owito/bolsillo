@@ -34,8 +34,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.addPathNodes
 import androidx.compose.ui.platform.LocalDensity
@@ -74,6 +76,7 @@ object MarcasDePiezas {
     const val TARJETA_DEL_MES = "tarjeta-del-mes"
     fun chip(categoria: Categoria) = "chip-${categoria.slug}"
     fun fila(movimiento: Movimiento) = "fila-${movimiento.id}"
+    fun barraDe(categoria: Categoria) = "grafico-barra-${categoria.slug}"
 }
 
 /** Un divisor de 1 dp entre filas de una tarjeta. */
@@ -536,6 +539,10 @@ fun CabeceraDeDia(titulo: String, descripcion: String, totales: MovimientosDelDi
  * Una categoría en barra horizontal: icono, nombre, monto (y porcentaje) escritos y la barra. La
  * mayor va en el color de su categoría y las demás en `barra-neutra`: el dato se lee en el texto,
  * la barra solo lo acompaña.
+ *
+ * [crecimiento] (de 0 a 1) recorta la barra desde la izquierda, como el `clip-path` del mockup: la
+ * caja medida es siempre la final y solo cambia lo que se dibuja, así que crecer no mueve nada más.
+ * Se lee al dibujar, no al componer.
  */
 @Composable
 fun BarraDeCategoria(
@@ -544,6 +551,7 @@ fun BarraDeCategoria(
     destacada: Boolean,
     conPorcentaje: Boolean,
     chipChico: Boolean = false,
+    crecimiento: () -> Float = { 1f },
 ) {
     val colores = Bolsillo.colores
     val tipo = Bolsillo.tipografia
@@ -568,7 +576,15 @@ fun BarraDeCategoria(
                 }
             }
             val alto = if (chipChico) 10.dp else 8.dp
-            Box(Modifier.fillMaxWidth().height(alto)) {
+            Box(
+                Modifier
+                    .fillMaxWidth()
+                    .height(alto)
+                    .testTag(MarcasDePiezas.barraDe(total.categoria))
+                    .drawWithContent {
+                        clipRect(right = size.width * crecimiento().coerceIn(0f, 1f)) { this@drawWithContent.drawContent() }
+                    },
+            ) {
                 Box(
                     Modifier
                         .fillMaxWidth(proporcion.coerceIn(0f, 1f))

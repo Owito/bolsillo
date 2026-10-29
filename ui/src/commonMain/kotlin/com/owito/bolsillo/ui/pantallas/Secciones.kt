@@ -1,5 +1,7 @@
 package com.owito.bolsillo.ui.pantallas
 
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -9,6 +11,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -20,6 +23,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import com.owito.bolsillo.dominio.GastoAcumulado
 import com.owito.bolsillo.dominio.ResumenDelMes
 import com.owito.bolsillo.ui.Formato
 import com.owito.bolsillo.ui.Pantalla
@@ -28,8 +32,10 @@ import com.owito.bolsillo.ui.componentes.BarraDeCategoria
 import com.owito.bolsillo.ui.componentes.BotonRegistrar
 import com.owito.bolsillo.ui.componentes.CabeceraDePantalla
 import com.owito.bolsillo.ui.componentes.ChipDeCategoria
+import com.owito.bolsillo.ui.componentes.EstadoVacio
 import com.owito.bolsillo.ui.componentes.FiltroEnChips
 import com.owito.bolsillo.ui.componentes.FranjaDeFlujo
+import com.owito.bolsillo.ui.componentes.GastoDiaADia
 import com.owito.bolsillo.ui.componentes.MarcoDePantalla
 import com.owito.bolsillo.ui.componentes.MesDePantalla
 import com.owito.bolsillo.ui.componentes.MovimientosPorDia
@@ -40,12 +46,15 @@ import com.owito.bolsillo.ui.componentes.bordeSuperior
 import com.owito.bolsillo.ui.componentes.conTope
 import com.owito.bolsillo.ui.tema.Bolsillo
 import com.owito.bolsillo.ui.tema.Medidas
+import com.owito.bolsillo.ui.tema.Movimiento
 import com.owito.bolsillo.ui.tema.TipografiaDeBolsillo
 import kotlinx.datetime.LocalDate
 
 /** Etiquetas de prueba de las secciones. */
 object MarcasDeSecciones {
     const val SALDO_DEL_RESUMEN = "saldo-del-resumen"
+    const val BARRAS_DEL_RESUMEN = "barras-del-resumen"
+    const val SIN_GASTOS = "resumen-sin-gastos"
 }
 
 /** El muelle de las secciones: Registrar anclado a la derecha y la barra de navegación. */
@@ -146,13 +155,28 @@ fun CategoriasPantalla(resumen: ResumenDelMes, mes: MesDePantalla, alRegistrar: 
 }
 
 /**
- * Resumen (HU-007, solo lo visual): el mes con sus flechas, cuánto te queda con lo que entró y salió
- * y la frase del porcentaje; debajo, una tarjeta cuyo título dice la conclusión ("Mercado se lleva el
- * 45 % de tus gastos") con las barras ordenadas, la mayor en su color y las demás en gris, cada una
- * con su monto y su porcentaje escritos.
+ * Resumen (HU-007, RF-08): cuánto te queda con lo que entró y salió y la frase del porcentaje;
+ * debajo, la tarjeta cuyo título dice la conclusión ("Mercado se lleva el 45 % de tus gastos") con las
+ * barras ordenadas, la mayor en su color y las demás en gris, cada una con su monto y su porcentaje
+ * escritos, y la tarjeta del gasto día a día ([serie], la línea del gasto acumulado).
+ *
+ * Las barras crecen una sola vez al entrar a la pantalla, con el token `grafico` (450 ms) y la curva
+ * `estandar`; cambiar de mes dentro del Resumen ya no las anima. Con "Quitar animaciones" del sistema
+ * la escala de duración es cero y aparecen completas al instante (D-38). Un mes sin gastos muestra un
+ * mensaje en lugar de los dos gráficos.
  */
 @Composable
-fun ResumenPantalla(resumen: ResumenDelMes, mes: MesDePantalla, alRegistrar: () -> Unit, alIr: (Pantalla) -> Unit) {
+fun ResumenPantalla(
+    resumen: ResumenDelMes,
+    serie: GastoAcumulado,
+    mes: MesDePantalla,
+    alRegistrar: () -> Unit,
+    alIr: (Pantalla) -> Unit,
+) {
+    val crecimiento = remember { Animatable(0f) }
+    LaunchedEffect(Unit) {
+        crecimiento.animateTo(1f, tween(Movimiento.GRAFICO, easing = Movimiento.estandar))
+    }
     MarcoDePantalla(muelle = MuelleDeSeccion(Pantalla.RESUMEN, alRegistrar, alIr)) {
         val colores = Bolsillo.colores
         val tipo = Bolsillo.tipografia
@@ -189,9 +213,21 @@ fun ResumenPantalla(resumen: ResumenDelMes, mes: MesDePantalla, alRegistrar: () 
             Text(proporcion, style = tipo.nota, color = colores.tintaSuave, modifier = Modifier.padding(top = Medidas.e2))
         }
         val conGastos = resumen.porCategoria.filter { it.total > 0 }
-        if (conGastos.isNotEmpty()) {
+        if (conGastos.isEmpty()) {
+            // HU-007: un mes sin gastos no muestra un gráfico vacío.
+            EstadoVacio(
+                titulo = "Sin gastos en $enFrase",
+                texto = if (mes.esElActual) {
+                    "Cuando registres un gasto, aquí verás en qué categorías se te va el dinero y cómo crece día a día."
+                } else {
+                    "Ese mes no tuvo gastos, así que no hay nada que graficar."
+                },
+                senalaRegistrar = mes.esElActual,
+                modifier = Modifier.testTag(MarcasDeSecciones.SIN_GASTOS),
+            )
+        } else {
             val mayor = conGastos.first()
-            Tarjeta(relleno = PaddingValues(Medidas.e4)) {
+            Tarjeta(modifier = Modifier.testTag(MarcasDeSecciones.BARRAS_DEL_RESUMEN), relleno = PaddingValues(Medidas.e4)) {
                 Text(
                     "${mayor.categoria.nombre} se lleva el ${Formato.porcentajeEntero(mayor.decimas)} de tus gastos",
                     style = tipo.conclusion,
@@ -205,8 +241,17 @@ fun ResumenPantalla(resumen: ResumenDelMes, mes: MesDePantalla, alRegistrar: () 
                         destacada = i == 0,
                         conPorcentaje = true,
                         chipChico = true,
+                        crecimiento = { crecimiento.value },
                     )
                 }
+            }
+            Tarjeta(relleno = PaddingValues(Medidas.e4)) {
+                Text(
+                    "Gasto día a día",
+                    style = tipo.conclusion,
+                    modifier = Modifier.padding(bottom = Medidas.e3).semantics { heading() },
+                )
+                GastoDiaADia(serie, esElMesActual = mes.esElActual)
             }
         }
     }

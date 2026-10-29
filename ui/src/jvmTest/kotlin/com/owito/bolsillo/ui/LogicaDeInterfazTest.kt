@@ -2,12 +2,15 @@ package com.owito.bolsillo.ui
 
 import com.owito.bolsillo.dominio.Categoria
 import com.owito.bolsillo.dominio.Dinero
+import com.owito.bolsillo.dominio.GastoAcumulado
 import com.owito.bolsillo.dominio.Mes
 import com.owito.bolsillo.dominio.Movimiento
 import com.owito.bolsillo.dominio.Reloj
 import com.owito.bolsillo.dominio.RepositorioDeMovimientosEnMemoria
 import com.owito.bolsillo.dominio.TipoDeMovimiento
 import com.owito.bolsillo.dominio.ZONA_BOGOTA
+import com.owito.bolsillo.ui.componentes.descripcionDelGastoAcumulado
+import com.owito.bolsillo.ui.componentes.marcasDelEje
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.toInstant
@@ -19,8 +22,8 @@ import kotlin.test.assertTrue
 import kotlin.time.Instant
 
 /**
- * El teclado del monto, la navegación propia, el formato de cifras y fechas y el mes elegido
- * (HU-004).
+ * El teclado del monto, la navegación propia, el formato de cifras y fechas, el mes elegido (HU-004)
+ * y las marcas y el texto del gasto día a día (HU-007).
  */
 class LogicaDeInterfazTest {
 
@@ -148,5 +151,45 @@ class LogicaDeInterfazTest {
         estado.elegirMes(Mes(2026, 9))
         estado.registrar(TipoDeMovimiento.GASTO, Dinero(18_500), Categoria.TRANSPORTE)
         assertEquals(Mes(2026, 10), estado.mesElegido())
+    }
+
+    @Test
+    fun lasMarcasDelEjeSonUnaPorSemanaYElUltimoDiaSinEncimarse() {
+        // Como el mockup: hoy 29 de octubre.
+        assertEquals(listOf(1, 8, 15, 22, 29), marcasDelEje(ultimoDia = 29, diasDelMes = 31))
+        // Un mes anterior completo termina en su último día.
+        assertEquals(listOf(1, 8, 15, 22, 30), marcasDelEje(ultimoDia = 30, diasDelMes = 30))
+        assertEquals(listOf(1, 8, 15, 22, 28), marcasDelEje(ultimoDia = 28, diasDelMes = 28))
+        // A menos de tres días del último, la marca fija se quita; las de después se quedan.
+        assertEquals(listOf(1, 8, 15, 23), marcasDelEje(ultimoDia = 23, diasDelMes = 31))
+        assertEquals(listOf(1, 5, 8, 15, 22), marcasDelEje(ultimoDia = 5, diasDelMes = 31))
+        assertEquals(listOf(1, 8, 15, 22), marcasDelEje(ultimoDia = 1, diasDelMes = 31))
+    }
+
+    @Test
+    fun elGraficoDiaADiaTieneSuTextoParaElLectorDePantalla() {
+        val octubre = Mes(2026, 10)
+        // 86.200 el 1, 377.400 el 8, 645.200 el 15, 876.200 el 22 y 1.427.800 el 29, como el mockup.
+        val porDia = LongArray(29).also {
+            it[0] = 86_200; it[7] = 291_200; it[14] = 267_800; it[21] = 231_000; it[28] = 551_600
+        }
+        var suma = 0L
+        val serie = GastoAcumulado(octubre, porDia.map { suma += it; suma })
+        assertEquals(
+            "Gasto acumulado de octubre de 2026: 86.200 pesos el día 1, 377.400 pesos el día 8, " +
+                "645.200 pesos el día 15, 876.200 pesos el día 22 y 1.427.800 pesos hoy, día 29.",
+            descripcionDelGastoAcumulado(serie, esElMesActual = true),
+        )
+        val delPrimero = GastoAcumulado(octubre, listOf(5_000L))
+        assertEquals(
+            "Gasto acumulado de octubre de 2026: 5.000 pesos hoy, día 1.",
+            descripcionDelGastoAcumulado(delPrimero, esElMesActual = true),
+        )
+        val septiembre = GastoAcumulado(Mes(2026, 9), List(30) { if (it < 9) 10_000L else 25_000L })
+        assertEquals(
+            "Gasto acumulado de septiembre de 2026: 10.000 pesos el día 1, 10.000 pesos el día 8, " +
+                "25.000 pesos el día 15, 25.000 pesos el día 22 y 25.000 pesos al cierre del mes, día 30.",
+            descripcionDelGastoAcumulado(septiembre, esElMesActual = false),
+        )
     }
 }

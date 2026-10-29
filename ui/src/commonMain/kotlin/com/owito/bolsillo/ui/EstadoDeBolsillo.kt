@@ -8,6 +8,7 @@ import androidx.compose.runtime.setValue
 import com.owito.bolsillo.dominio.Categoria
 import com.owito.bolsillo.dominio.ConsultarMes
 import com.owito.bolsillo.dominio.Dinero
+import com.owito.bolsillo.dominio.GastoAcumulado
 import com.owito.bolsillo.dominio.GeneradorDeIds
 import com.owito.bolsillo.dominio.Mes
 import com.owito.bolsillo.dominio.Movimiento
@@ -67,6 +68,10 @@ class EstadoDeBolsillo(private val dependencias: DependenciasDeBolsillo) {
     }
 
     fun resumen(mes: Mes): ResumenDelMes = consultarMes.de(mes)
+
+    /** El gasto acumulado día a día de [resumen], hasta hoy si es el mes actual (HU-007). */
+    fun gastoAcumulado(resumen: ResumenDelMes): GastoAcumulado =
+        GastoAcumulado.de(resumen.mes, resumen.movimientos, dependencias.reloj.ahora())
 
     /**
      * Registra con la hora del reloj, así que el movimiento cae en el mes actual: si se estaba

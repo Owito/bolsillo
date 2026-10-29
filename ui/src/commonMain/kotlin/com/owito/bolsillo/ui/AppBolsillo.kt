@@ -61,7 +61,13 @@ fun AppBolsillo(
                 alCancelar = { navegacion.volver() },
             )
             Pantalla.HISTORIAL -> HistorialPantalla(resumen, mesDePantalla, hoy, registrar, irA)
-            Pantalla.RESUMEN -> ResumenPantalla(resumen, mesDePantalla, registrar, irA)
+            Pantalla.RESUMEN -> ResumenPantalla(
+                resumen = resumen,
+                serie = remember(resumen, hoy) { estado.gastoAcumulado(resumen) },
+                mes = mesDePantalla,
+                alRegistrar = registrar,
+                alIr = irA,
+            )
             Pantalla.CATEGORIAS -> CategoriasPantalla(resumen, mesDePantalla, registrar, irA)
         }
     }
