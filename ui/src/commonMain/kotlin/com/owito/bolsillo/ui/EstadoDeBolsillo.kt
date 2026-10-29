@@ -15,6 +15,8 @@ import com.owito.bolsillo.dominio.Movimiento
 import com.owito.bolsillo.dominio.RegistrarMovimiento
 import com.owito.bolsillo.dominio.Reloj
 import com.owito.bolsillo.dominio.RepositorioDeMovimientos
+import com.owito.bolsillo.dominio.RepositorioDeTopes
+import com.owito.bolsillo.dominio.RepositorioDeTopesEnMemoria
 import com.owito.bolsillo.dominio.ResumenDelMes
 import com.owito.bolsillo.dominio.TipoDeMovimiento
 import com.owito.bolsillo.dominio.enBogota
@@ -25,6 +27,7 @@ class DependenciasDeBolsillo(
     val repositorio: RepositorioDeMovimientos,
     val reloj: Reloj = Reloj.SISTEMA,
     val ids: GeneradorDeIds = GeneradorDeIds.ALEATORIO,
+    val topes: RepositorioDeTopes = RepositorioDeTopesEnMemoria(),
 )
 
 /**
@@ -38,7 +41,7 @@ class DependenciasDeBolsillo(
  */
 @Stable
 class EstadoDeBolsillo(private val dependencias: DependenciasDeBolsillo) {
-    private val registrarMovimiento = RegistrarMovimiento(dependencias.repositorio, dependencias.reloj, dependencias.ids)
+    private val registrarMovimiento = RegistrarMovimiento(dependencias.repositorio, dependencias.topes, dependencias.reloj, dependencias.ids)
     private val consultarMes = ConsultarMes(dependencias.repositorio)
 
     /** Sube con cada registro o deshacer. */
@@ -78,7 +81,7 @@ class EstadoDeBolsillo(private val dependencias: DependenciasDeBolsillo) {
      * mirando un mes anterior, se vuelve al actual para que se vea lo que cambió (D-37).
      */
     fun registrar(tipo: TipoDeMovimiento, monto: Dinero, categoria: Categoria): Movimiento {
-        val movimiento = registrarMovimiento.registrar(tipo, monto, categoria)
+        val movimiento = registrarMovimiento.registrar(tipo, monto, categoria).movimiento
         confirmacion = movimiento
         elegido = null
         version++
