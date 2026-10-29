@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Pliego claro de docs/diseno/tokens/final.json. -->
-    <color name="pliego">#F3F3EF</color>
+    <!-- Fondo claro de docs/diseno/tokens/cuenta-clara.json. -->
+    <color name="fondo">#F2F5F3</color>
 </resources>
