@@ -7,15 +7,23 @@ Implementa los puertos del dominio con Room KMP y SQLite empaquetado. Es dueño 
 - I-01: lo guardado se lee igual después de cerrar y reabrir la base. Prueba: `PersistenciaTest`
   en `src/jvmTest` (base SQLite real en disco, diez movimientos de HU-008 y trescientos generados
   con semilla fija), que además comprueba que Room se comporta igual que el repositorio en memoria.
-- El esquema se versiona y se exporta en `schemas/`; un cambio de esquema lleva su migración.
-  Prueba: `EsquemaTest`.
+- El esquema se versiona y se exporta en `schemas/`; un cambio de esquema lleva su migración en
+  `MIGRACIONES`, nunca una migración destructiva. Pruebas: `EsquemaTest` y `MigracionTest`.
+- I-01 al instalar encima: una base en la versión 1 pasa a la 2 con exactamente los mismos
+  movimientos (montos, categorías, tipos e instantes con nanosegundos). `MigracionTest` lo prueba con
+  `MigrationTestHelper` (que además valida contra `schemas/.../2.json`) y con una base v1 armada con el
+  SQL del esquema 1 exportado y abierta con `abrirBaseDeBolsillo`; una base de una versión que la app no
+  conoce no se abre y no se borra.
+- HU-006: la constancia de "ya avisé este mes" vive en la fila del tope, así que sobrevive a cerrar la
+  app. Prueba: `PersistenciaTest.elAvisoDelMesNoSeRepiteDespuesDeCerrarYReabrir`.
 - El instante se guarda en dos columnas (segundos y nanosegundos) y el tipo y la categoría como
   slugs estables: así la lectura devuelve exactamente lo que se guardó.
 
 ## Qué hay
 
-- `BaseDeBolsillo` (Room, versión 1), con la entidad y el DAO `internal`.
-- `RepositorioDeMovimientosRoom`, que implementa el puerto del dominio.
+- `BaseDeBolsillo` (Room, versión 2: `movimiento` y `tope`), con las entidades, los DAO y la migración
+  `MIGRACION_1_A_2` `internal`.
+- `RepositorioDeMovimientosRoom` y `RepositorioDeTopesRoom`, que implementan los puertos del dominio.
 - `abrirBaseDeBolsillo(contexto)` en Android y `abrirBaseDeBolsillo(archivo)` en JVM.
 
 ## Qué no se hace aquí
