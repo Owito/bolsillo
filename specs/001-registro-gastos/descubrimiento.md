@@ -597,3 +597,197 @@ fecha: 2026-10-29
   activa con la hora del computador, `adb unroot`, y el emulador apagado con `adb emu kill` (`adb devices` quedó
   vacío). Quedan en su base los cuatro movimientos de septiembre.
 
+## 2026-10-29 · S10, tope mensual por categoría (HU-006) y el arreglo de D-41
+
+### D-42 · El desplazamiento del marco vive en memoria, como la navegación
+
+```yaml
+decision: marco/desplazamiento
+valor: MarcoDePantalla usa remember { ScrollState(0) } en vez de rememberScrollState(); al recrear la actividad ninguna pantalla abre desplazada
+detonante: D-41 (después de cambiar el tamaño de letra, el Resumen abrió ya desplazado) y la orden de S10
+alternativas:
+  - guardar también la navegación (rememberSaveable) para que el desplazamiento guardado caiga en la misma pantalla   # descartado: D-18 y D-36 decidieron que la navegación y el mes viven en memoria
+  - un SaveableStateHolder por pantalla   # descartado: guarda por pantalla algo que nadie pidió conservar y suma una pieza para un defecto de una línea
+evidencia: la posición guardada por rememberScrollState se restaura en la primera composición que la pide con la misma llave, aunque sea en otra apertura de la pantalla
+invariante: lo que se ve al abrir una sección no depende de lo que se hizo antes de recrear la actividad
+verificacion: RecrearLaActividadTest (guarda el registro de estado con performSave, descarta la composición y la rehace con lo guardado) falló antes del arreglo ("Resumen" no visible) y pasa después; en el emulador, Resumen desplazado hasta "Gasto día a día", font_scale 1.3, la app volvió a Inicio y el Resumen abrió arriba (título en y = 188 px, "Te quedan" visible)
+fecha: 2026-10-29
+```
+
+### D-43 · Cuándo avisa un tope: el primer gasto del mes que lo deja por encima
+
+```yaml
+decision: topes/regla-del-aviso
+valor: al registrar un gasto, si con él lo gastado del mes en su categoría pasa estrictamente el tope y en ese mes todavía no se había avisado por ese tope, el registro devuelve el aviso; los siguientes del mismo mes no. Reinician la regla del mes subir el tope, quitarlo (o fijarlo de nuevo) y deshacer el gasto que avisó; bajarlo o dejarlo igual conserva la constancia
+detonante: RF-07 ("avisa una vez") y la orden de S10 ("el gasto que hace cruzar el tope por primera vez en ese mes"; "quitar o subir el tope reinicia la regla")
+alternativas:
+  - cruce estricto (antes <= tope < después)   # descartado: con un tope fijado por debajo de lo ya gastado nunca avisaría ese mes; el caso común (cruzar) da lo mismo
+  - avisar en cada gasto por encima del tope   # descartado: RF-07 dice una vez; repetirlo es presión (Wendel cap. 9)
+  - que bajar el tope también reinicie   # descartado: quien ya fue avisado este mes recibiría el mismo aviso por mover la cifra hacia abajo
+evidencia: "supera" en HU-006 es pasar (236.000 de 200.000); llegar justo al tope no avisa
+invariante: I-04 (el movimiento se guarda antes de mirar ningún tope) y RF-07 (una vez por tope y por mes)
+verificacion: TopesTest (19 casos, uno por escenario de HU-006 y cada reinicio), PropiedadesDeLosTopesTest (300 secuencias al azar con semilla 20261029 contra la regla escrita aparte: 690 avisos dados y 507 gastos por encima del tope que no repitieron el aviso), TopesEnPantallaTest.tresGastosSeguidosPorEncimaDelTopeDanUnSoloAviso (avisos [1, 0, 0]) y, en el emulador, un segundo gasto de Servicios del mismo mes se guardó sin aviso
+fecha: 2026-10-29
+```
+
+- El dominio devuelve un `Registro` (el movimiento y, si toca, el `EstadoDelTope` como aviso). `RegistrarMovimiento`
+  guarda primero y después lee el tope: superarlo no tiene forma de impedir el registro.
+
+### D-44 · La constancia del aviso va en la fila del tope, con el gasto que la dio
+
+- La tabla `tope` tiene una fila por categoría: `categoria` (slug), `monto_pesos` y la constancia `aviso_anio`,
+  `aviso_mes` y `aviso_movimiento`, vacía mientras no se avise. Es persistente (cerrar la app no repite el aviso) y
+  se va con el tope al quitarlo. El identificador del gasto permite que "Deshacer" retire exactamente la constancia
+  que ese gasto dejó. Una constancia a medias es un error a la vista, como un slug desconocido (D-13).
+- Descartado: una tabla aparte de avisos (otra tabla para un valor opcional por categoría), guardarla en memoria (la
+  orden pide que sobreviva a cerrar la app) y guardar solo el mes (Deshacer no sabría si fue ese gasto el que avisó).
+- `RepositorioDeTopes` es almacenamiento sin reglas (guardar con su constancia, quitar, todos, de una categoría y la
+  constancia); las reglas viven en `RegistrarMovimiento` y `FijarTope`.
+- Verificación: `PersistenciaTest.elAvisoDelMesNoSeRepiteDespuesDeCerrarYReabrir` (Room en disco, cierra y reabre),
+  `losTopesYSuConstanciaSobrevivenAlCierre` y `losTopesSeComportanComoLosDeMemoria`.
+
+### D-45 · Migración de la versión 1 a la 2 escrita a mano, nunca destructiva
+
+```yaml
+decision: datos/migracion-1-a-2
+valor: BaseDeBolsillo pasa a la versión 2; MIGRACION_1_A_2 solo crea la tabla tope con el createSql del esquema 2 exportado; MIGRACIONES es la misma lista para la app y las pruebas; sin fallbackToDestructiveMigration
+detonante: HU-006 necesita guardar topes; I-01 exige que instalar encima no pierda movimientos
+alternativas:
+  - AutoMigration de Room   # no se eligió: igual de válida, pero el SQL queda en código generado; a mano queda a la vista y la prueba lo valida igual
+  - migración destructiva   # prohibida por I-01 y por la orden
+evidencia: el createSql de tope en schemas/.../2.json es idéntico al de la migración; la tabla movimiento es la misma en 1.json y 2.json (EsquemaTest)
+invariante: I-01
+verificacion: MigracionTest con MigrationTestHelper de room-testing 2.8.4 (crea la v1, migra y valida contra 2.json, y la app lee los diez movimientos conocidos tal cual), con una v1 armada con el SQL de 1.json más 300 movimientos generados (abierta con abrirBaseDeBolsillo) y con una base de versión 3 que no se abre ni se borra
+fecha: 2026-10-29
+```
+
+- La prueba se comprobó con mutaciones que se revirtieron sin versionarse: quitar `aviso_movimiento` del SQL hizo
+  fallar las dos pruebas de migración ("Migration didn't properly handle: tope"); agregar a la migración un `DELETE`
+  de dos movimientos las hizo fallar por conteo y por igualdad; agregar `fallbackToDestructiveMigration(true)` hizo
+  fallar la de la versión 3 (la base quedó vacía).
+- `room-testing` entra solo en `jvmTest` de `datos`.
+
+### D-46 · El porcentaje del tope es entero y no dice 100 % antes de llegar
+
+- `EstadoDelTope.porcentaje` redondea a la mitad hacia arriba (186.400 de 250.000 da 75; 164.900 de 200.000 da 82,
+  como el mockup) y, mientras lo gastado sea menor que el tope, no pasa de 99. Por encima sigue contando (642.300 de
+  600.000 da 107), pero la tarjeta pasada no lo muestra: dice lo que va por encima, como el mockup.
+- Descartado: décimas como el Resumen (el mockup usa enteros) y el piso (74,56 daría 74, distinto del mockup).
+
+### D-47 · En un mes anterior se compara con el tope de hoy, y se dice
+
+- No hay historia de topes: el tope es el mismo cada mes hasta que se cambie. En un mes que ya terminó, Categorías
+  dice "Comparado con los topes que tienes hoy." bajo el selector y cada tarjeta "Gastaste $ X de $ Y".
+- Descartado: una tabla con la historia de los topes (ninguna HU la pide y es otra migración) y ocultar los topes en
+  meses anteriores (se pierde la comparación). 🟡 Revisable con el grupo.
+
+### D-48 · La hoja del tope es una hoja modal de Material 3
+
+- `ModalBottomSheet` (Material 3 1.9.0 de Compose Multiplatform): Atrás y tocar fuera cierran sin guardar y el
+  lector de pantalla queda dentro mientras está abierta. Funciona en las pruebas de escritorio (`runComposeUiTest`
+  encuentra sus nodos). Sigue el wireframe del documento de diseño: "Tope de Mercado" con el cierre, icono y lo que
+  lleva, el monto con el teclado propio, la explicación, "Guardar tope" y "Quitar tope" solo si existe.
+- Al ajustar, el monto empieza con el tope de hoy como si estuviera seleccionado: la primera tecla lo reemplaza y
+  borrar lo vacía (si no, teclear 7 sobre $ 600.000 daría $ 6.000.007). Sin un monto mayor que cero, "Guardar tope"
+  no guarda y lo dice en `fallo` en el lugar de la explicación, igual que Registro.
+- La línea del monto y su aviso pasaron de Registro a `componentes/Monto.kt` con el rótulo como parámetro (una sola
+  implementación por pieza).
+- Descartado: una capa propia o un destino de la navegación (habría que conectar Atrás y ocultar el fondo al lector a
+  mano) y un "Guardar tope" deshabilitado (no dice por qué no guarda).
+- Los textos del arrastre y del fondo son de Material y siguen el idioma del sistema: el emulador está en en-US
+  (`ro.product.locale`) y dijo "Close sheet" y "Drag handle". ✅ El APK trae "Cerrar hoja" para `close_sheet` en `es`
+  y `es-rUS` (`aapt2 dump resources`). ❓ No se buscó la traducción de "Drag handle"; se averigua con
+  `aapt2 dump resources android-debug.apk | grep -A40 m3c_bottom_sheet_drag_handle_description`.
+
+### D-49 · El aviso tras guardar va en la confirmación con Deshacer, sin culpa
+
+- La confirmación de siempre ("Gasto de $ 5.000 en Servicios guardado." con Deshacer) lleva debajo el aviso en el
+  contenedor de alerta: icono de aviso en `alerta` y "Servicios: llevas $ 103.000 de $ 100.000" en
+  `sobre-alerta-contenedor`. Es la misma pieza (`AvisoDeTope`) que "$ N por encima del tope" en la tarjeta. Es región
+  viva: el lector dice las dos cosas. Ningún diálogo.
+- Todos los textos de los topes están en `TextosDeTope`. `TopesEnPantallaTest.losTextosDelAvisoNoCulpan` revisa los
+  generados (estados dentro, justo y por encima del tope, mes actual y anterior, las seis categorías) y los que quedan
+  en pantalla tras el aviso y en Categorías: ninguno dice "te pasaste", "pasaste", "fallaste", "cuidado", "mal",
+  "excediste" ni "alerta", ni exclama.
+- La barra pasada va en `alerta` y nunca en `fallo`: `laBarraPasadaVaEnNaranjaConLaMarcaDelTope` cuenta píxeles en claro
+  y en oscuro (naranja y marca en tinta en la pasada; color de la categoría y nada de naranja en la que no).
+- Contraste desde el tema (`ContrasteTest`, pares nuevos): la barra pasada sobre su pista 4,50:1 en claro y 7,02:1 en
+  oscuro; sobre la tarjeta 5,38:1 y 8,18:1; la marca (tinta sobre su halo) 16,81:1 y 14,42:1; el icono del aviso sobre
+  `alerta-contenedor` 4,57:1 y 7,12:1; las seis barras hacia el tope sobre su pista, mínimo 4,94:1 (Ocio) en claro y
+  7,04:1 (Salud) en oscuro; el aviso de monto de la hoja (`fallo` sobre `superficie`) 6,57:1 y 7,44:1. El texto del
+  aviso (`sobre-alerta-contenedor`) ya estaba: 10,36:1 y 11,25:1. Los mínimos de la app no cambian (texto 4,87:1 y
+  5,14:1; gráficos 4,18:1 y 3,94:1).
+
+### D-50 · Dos defectos que salieron al construir
+
+- `remember(resumen)` compara por igualdad y `ResumenDelMes` es una data class: al cambiar un tope los movimientos no
+  cambian, así que Categorías seguía mostrando el estado anterior. Los estados de los topes se recuerdan con la
+  versión en la llave. Lo encontró `ajustarEmpiezaConElTopeDeHoyYQuitarloVuelveASinTope` (no aparecía "Llevas
+  $ 812.400 de $ 900.000") y pasa después.
+- Visto en el emulador al 130 %: "Fijar tope" bajaba a la línea siguiente pegado a la izquierda; el mockup lo deja a
+  la derecha (`margin-left: auto`). Ahora ocupa lo que sobra de la fila y se alinea al final.
+  `conLetraGrandeLosBotonesDelTopeQuedanALaDerecha` (360 dp, letra al 130 %) falló antes ("termina en 210 dp; se
+  esperaba 336 dp") y pasa después; la captura `categorias-texto-130-final-claro.png` es la del APK corregido.
+
+### D-51 · Los escenarios de HU-006, uno por prueba
+
+| Escenario | Dominio | Pantalla |
+|---|---|---|
+| avisa cuando el gasto del mes supera el tope | `TopesTest.avisaCuandoElGastoDelMesSuperaElTope` | `TopesEnPantallaTest.avisaCuandoElGastoDelMesSuperaElTope` (aviso tras guardar con Deshacer y la tarjeta con "$ 36.000 por encima del tope") |
+| superar el tope nunca impide registrar | `TopesTest.superarElTopeNuncaImpideRegistrar` | `TopesEnPantallaTest.superarElTopeNuncaImpideRegistrar` (dos gastos más, guardados, saldo de − $ 290.300 a − $ 314.300) |
+| el tope se cuenta por mes calendario | `TopesTest.elTopeSeCuentaPorMesCalendario` (incluye el gasto de las 11:30 p. m. del 31) | `TopesEnPantallaTest.elTopeSeCuentaPorMesCalendario` (1 de noviembre: "Llevas $ 0 de $ 200.000", 0 %) |
+| una categoría sin tope no avisa | `TopesTest.unaCategoriaSinTopeNoAvisa` | `TopesEnPantallaTest.unaCategoriaSinTopeNoAvisa` (1, 812.400 y 999.999.999.999 pesos en Mercado) |
+
+### D-52 · Lo que queda
+
+- Inicio no muestra el estado del tope en "En qué se te va": el mockup de Inicio no lo trae y no es trivial (habría que
+  diseñar cómo se ve en la barra compartida con el Resumen). Pendiente para otra orden.
+- HU-010 (editar y borrar movimientos) no se tocó.
+- El archivo de la historia (`D:\gestion\poli-pm-bolsillo\backlog\historias\HU-006-tope-mensual.md`) está fuera de
+  este repositorio y no se actualizó (estado, fechas reales, subtareas).
+- ❓ TalkBack sigue sin correrse (D-34): las descripciones de las tarjetas y la región viva del aviso están en las
+  pruebas de semántica, no oídas.
+- 🟡 `versionCode` sigue en 1: `adb install -r` instala encima con el mismo código, pero una tienda exigiría subirlo.
+- Hallazgo de S9 que sigue sin corregir: la descripción de un día que no es Hoy ni Ayer repite la fecha.
+
+### S10 · Verificación (29-oct)
+
+- Pruebas: `./gradlew :dominio:jvmTest :datos:jvmTest :ui:jvmTest --rerun-tasks --no-daemon --console=plain` da
+  `BUILD SUCCESSFUL`: 160 pruebas, 0 fallos (dominio 69, datos 15, ui 76; eran 48, 7 y 62 al empezar).
+  `RegistroEnTresPasosTest` pasa (2 casos) sin cambios. Nuevas: `TopesTest` 19, `PropiedadesDeLosTopesTest` 2,
+  `MigracionTest` 3, `PersistenciaTest` 4 más, `EsquemaTest` 1 más, `TopesEnPantallaTest` 13 y
+  `RecrearLaActividadTest` 1.
+- `./gradlew :app:android:assembleDebug :app:android:verificarSinInternetDebug :app:escritorio:compileKotlinJvm --no-daemon --console=plain`:
+  `BUILD SUCCESSFUL`. `aapt2 dump permissions` (build-tools 36.0.0) sobre `android-debug.apk` no muestra `INTERNET`.
+- I-07: `scripts/metrica-codigo-comun.sh` da 4.002 de 4.103 líneas en código común, 97,5 %.
+- Emulador `Pixel_6_API_35`. Estado al arrancar: `font_scale` 1.0, modo noche "no", `animator_duration_scale` sin
+  fijar, hora automática activa, zona America/Bogota; instalada la app de S9.
+- Migración real (I-01): con la versión de S9, Inicio decía saldo $ 3.125.300, ingresos + $ 3.450.000 y gastos
+  − $ 324.700, y el Historial de octubre y de septiembre sus días y montos (volcados de `uiautomator`). Con
+  `adb root` se sacó la base (`bolsillo.db`, `-wal` y `-shm`) y un script de Python con `sqlite3` leyó versión 1 y 14
+  movimientos (gastos 449.700, ingresos 6.350.000). Después `adb install -r` del APK nuevo, sin borrar datos: los
+  textos de Inicio y de los dos Historiales salieron idénticos (`diff` sin diferencias) y la base sacada de nuevo
+  quedó en la versión 2 con las tablas `movimiento`, `room_master_table` y `tope`, los 14 movimientos idénticos en
+  todas sus columnas (incluidos los nanosegundos), el SQL de `movimiento` igual y `tope` vacía.
+- Topes: Categorías mostró las seis "Sin tope". Desde la hoja se fijó Servicios en 100.000 (llevaba 98.000: "98 %") y
+  Mercado en 150.000 ("52 %"). Un gasto de Servicios por 5.000 con el teclado propio volvió a Inicio con
+  "Gasto de $ 5.000 en Servicios guardado.", Deshacer y "Servicios: llevas $ 103.000 de $ 100.000"; el saldo bajó a
+  $ 3.120.300. Un segundo gasto de 2.000 se guardó sin aviso y se deshizo (el saldo volvió a $ 3.120.300).
+- Arranque, dato para I-08 y no umbral: `am start -W` dio `TotalTime` 11.118 ms en el primer arranque tras encender el
+  emulador (versión de S9) y 6.755 ms en el primero tras instalar la nueva. 🟡 Es el emulador, no el teléfono de pruebas.
+- Capturas en `capturas/topes/` (7, de 1080 x 2400), revisadas una por una:
+
+| Captura | Qué se revisó |
+|---|---|
+| `hoja-fijar-tope-servicios-claro.png` | la hoja sobre Categorías oscurecida: "Tope de Servicios", el icono y "Llevas $ 98.000 este mes", $ 100.000 escrito con el teclado propio, la explicación, "Guardar tope" y sin "Quitar tope" |
+| `hoja-ajustar-tope-servicios-oscuro.png` | al ajustar: el tope de hoy ($ 100.000) precargado, "Llevas $ 103.000 este mes", "Guardar tope" y "Quitar tope" |
+| `inicio-aviso-de-tope-claro.png` | la confirmación con Deshacer y debajo el aviso en el contenedor naranja suave, icono y texto, sin rojo; saldo $ 3.120.300 y gastos − $ 329.700 |
+| `categorias-claro.png`, `categorias-oscuro.png` | Servicios pasado (barra naranja con la marca del tope cerca del 97 %, "$ 3.000 por encima del tope", "Ajustar tope"), Mercado al 52 % en su color, Salud sin tope con "Fijar tope" |
+| `categorias-texto-130-claro.png`, `categorias-texto-130-final-claro.png` | con `font_scale` 1.3: "Llevas $ 103.000 de $ 100.000" en una línea, el aviso sin recortes, y "Fijar tope" bajo "Sin tope · …" alineado a la derecha (después del arreglo de D-50) |
+
+- Las capturas del aviso y de las dos hojas salieron del primer APK; el arreglo de D-50 solo cambió la fila de las
+  tarjetas sin tope, que no aparece en ellas. Las de Categorías se repitieron con el APK corregido.
+- Al terminar: `font_scale` 1.0, modo noche "no" (como al arrancar), `animator_duration_scale` sin tocar, hora
+  automática activa, `adb unroot` y el emulador apagado con `adb emu kill` (`adb devices` quedó vacío). En su base
+  quedan los topes de Servicios (100.000) y Mercado (150.000) y el gasto de Servicios por 5.000.
+
