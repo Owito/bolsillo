@@ -17,6 +17,8 @@ class RegistrarMovimiento(
     private val reloj: Reloj,
     private val ids: GeneradorDeIds,
 ) {
+    private val avisos = AvisosDeTope(repositorio, topes)
+
     fun registrar(tipo: TipoDeMovimiento, monto: Dinero, categoria: Categoria): Registro {
         val movimiento = Movimiento(
             id = ids.nuevo(),
@@ -26,7 +28,7 @@ class RegistrarMovimiento(
             instante = reloj.ahora(),
         )
         repositorio.guardar(movimiento)
-        return Registro(movimiento, avisoDelTope(movimiento))
+        return Registro(movimiento, avisos.avisarSiPasa(movimiento))
     }
 
     /**
@@ -38,16 +40,6 @@ class RegistrarMovimiento(
         repositorio.borrar(movimiento.id)
         val tope = topes.de(movimiento.categoria) ?: return
         if (topes.avisoDe(movimiento.categoria)?.movimiento == movimiento.id) topes.guardar(tope, null)
-    }
-
-    private fun avisoDelTope(movimiento: Movimiento): EstadoDelTope? {
-        if (!movimiento.esGasto) return null
-        val tope = topes.de(movimiento.categoria) ?: return null
-        val mes = Mes.de(movimiento.instante)
-        val estado = EstadoDelTope.de(tope, mes, repositorio.entre(mes.inicio(), mes.fin()))
-        if (!estado.excedido || topes.avisoDe(movimiento.categoria)?.mes == mes) return null
-        topes.guardar(tope, AvisoDado(mes, movimiento.id))
-        return estado
     }
 }
 
@@ -75,6 +67,13 @@ class RepositorioDeMovimientosEnMemoria(iniciales: List<Movimiento> = emptyList(
     override fun borrar(id: String) {
         movimientos.remove(id)
     }
+
+    override fun actualizar(movimiento: Movimiento) {
+        require(movimiento.id in movimientos) { "No existe un movimiento con id ${movimiento.id}" }
+        movimientos[movimiento.id] = movimiento
+    }
+
+    override fun deId(id: String): Movimiento? = movimientos[id]
 
     override fun entre(desde: Instant, hasta: Instant): List<Movimiento> =
         ordenados().filter { it.instante >= desde && it.instante < hasta }

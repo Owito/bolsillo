@@ -12,6 +12,7 @@ import androidx.room.PrimaryKey
 import androidx.room.Query
 import androidx.room.RoomDatabase
 import androidx.room.RoomDatabaseConstructor
+import androidx.room.Update
 import androidx.room.Upsert
 import androidx.room.migration.Migration
 import androidx.sqlite.SQLiteConnection
@@ -93,6 +94,16 @@ internal interface MovimientoDao {
 
     @Query("DELETE FROM movimiento WHERE id = :id")
     suspend fun borrar(id: String)
+
+    /**
+     * Reemplaza la fila con la misma clave primaria (HU-010) y devuelve cuántas cambió: 0 si no existe.
+     * Es un `UPDATE ... WHERE id = ?`: nunca inserta, y el esquema no cambia (sigue en la versión 2).
+     */
+    @Update
+    suspend fun actualizar(movimiento: MovimientoEntidad): Int
+
+    @Query("SELECT * FROM movimiento WHERE id = :id")
+    suspend fun deId(id: String): MovimientoEntidad?
 
     @Query(
         """

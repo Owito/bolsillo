@@ -19,6 +19,14 @@ los puertos que implementa `datos`.
   tope y por mes (subirlo, quitarlo o deshacer el gasto que avisó reinicia la regla). El estado del
   tope suma exacto los gastos de su categoría en el mes de Bogotá. Pruebas: `TopesTest` (un caso por
   escenario de HU-006) y `PropiedadesDeLosTopesTest` (secuencias al azar contra la regla escrita aparte).
+- HU-010 (I-01, I-03, D-53): editar cambia monto, tipo y categoría y conserva el identificador y el
+  instante (el movimiento sigue en su día y su mes de Bogotá); borrar no pide confirmación; deshacer una
+  edición o un borrado devuelve el movimiento idéntico y las constancias de aviso como estaban. Cada
+  corrección mueve el saldo de su mes exactamente lo que cambió el movimiento. Una corrección que deja una
+  categoría en su tope o por debajo reinicia el aviso de ese mes; editar avisa como registrar, solo en el
+  mes actual; borrar nunca avisa. Pruebas: `CorregirMovimientoTest` (un caso por escenario de HU-010),
+  `TopesAlCorregirTest` y `PropiedadesDeLasCorreccionesTest` (editar y volver, borrar y deshacer, y la
+  regla del aviso contra un modelo escrito aparte).
 
 ## Qué hay
 
@@ -28,9 +36,11 @@ los puertos que implementa `datos`.
   `GastoAcumulado` (la serie del gasto del mes día por día, hasta hoy en el mes actual).
 - `Tope`, `EstadoDelTope` (gastado, restante o exceso y porcentaje), `estadosDeTopes`, `AvisoDado`
   (la constancia de que ya se avisó: mes y gasto) y `Registro` (el movimiento y, si toca, el aviso).
-- Casos de uso `RegistrarMovimiento` (devuelve el `Registro`), `ConsultarMes` y `FijarTope`.
-- Puertos `RepositorioDeMovimientos`, `RepositorioDeTopes`, `Reloj` y `GeneradorDeIds`, más
-  repositorios en memoria para pruebas.
+- Casos de uso `RegistrarMovimiento` (devuelve el `Registro`), `ConsultarMes`, `FijarTope` y
+  `CorregirMovimiento` (editar y borrar; devuelve la `Edicion` o el `Borrado` que permite deshacer). La
+  regla del aviso del tope vive una sola vez en `AvisosDeTope` (interna) para registrar y corregir.
+- Puertos `RepositorioDeMovimientos` (con `actualizar` y `deId`), `RepositorioDeTopes`, `Reloj` y
+  `GeneradorDeIds`, más repositorios en memoria para pruebas.
 
 ## Qué no se hace aquí
 

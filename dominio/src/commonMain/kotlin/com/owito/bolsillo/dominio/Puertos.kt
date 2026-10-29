@@ -16,6 +16,15 @@ interface RepositorioDeMovimientos {
     /** Borra el movimiento con ese identificador; si no existe, no hace nada. */
     fun borrar(id: String)
 
+    /**
+     * Reemplaza el movimiento guardado que tiene el mismo identificador (HU-010). Si no existe, es un
+     * error: corregir nunca crea un movimiento.
+     */
+    fun actualizar(movimiento: Movimiento)
+
+    /** El movimiento con ese identificador, o `null` si no existe. */
+    fun deId(id: String): Movimiento?
+
     /** Los movimientos con instante en `[desde, hasta)`, del más reciente al más antiguo. */
     fun entre(desde: Instant, hasta: Instant): List<Movimiento>
 

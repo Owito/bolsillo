@@ -18,6 +18,10 @@ Implementa los puertos del dominio con Room KMP y SQLite empaquetado. Es dueño 
   app. Prueba: `PersistenciaTest.elAvisoDelMesNoSeRepiteDespuesDeCerrarYReabrir`.
 - El instante se guarda en dos columnas (segundos y nanosegundos) y el tipo y la categoría como
   slugs estables: así la lectura devuelve exactamente lo que se guardó.
+- HU-010 sin cambio de esquema: `actualizar` es un `UPDATE` por la clave primaria que nunca inserta (si
+  no existe, es un error) y `deId` una consulta. Lo editado se lee igual al reabrir, con el mismo
+  instante hasta el nanosegundo; lo borrado y deshecho vuelve idéntico. Prueba: `CorreccionesEnLaBaseTest`
+  (SQLite real en disco, y el contrato contra el repositorio en memoria).
 
 ## Qué hay
 

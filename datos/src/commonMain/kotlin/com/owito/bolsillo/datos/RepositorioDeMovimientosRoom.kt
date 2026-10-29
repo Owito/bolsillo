@@ -25,6 +25,15 @@ class RepositorioDeMovimientosRoom(base: BaseDeBolsillo) : RepositorioDeMovimien
         dao.borrar(id)
     }
 
+    override fun actualizar(movimiento: Movimiento) = runBlocking {
+        val cambiadas = dao.actualizar(movimiento.aEntidad())
+        require(cambiadas == 1) { "No existe un movimiento con id ${movimiento.id}" }
+    }
+
+    override fun deId(id: String): Movimiento? = runBlocking {
+        dao.deId(id)?.aDominio()
+    }
+
     override fun entre(desde: Instant, hasta: Instant): List<Movimiento> = runBlocking {
         dao.entre(desde.epochSeconds, desde.nanosecondsOfSecond, hasta.epochSeconds, hasta.nanosecondsOfSecond)
             .map { it.aDominio() }
