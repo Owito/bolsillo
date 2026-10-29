@@ -1,0 +1,81 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  # Relanzar a mano: `gh workflow run ci.yml --ref <rama>`.
+  workflow_dispatch:
+
+# Varios pushes seguidos a la misma rama cancelan el run anterior: los minutos son limitados.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pruebas:
+    name: Pruebas (JVM) y APK de depuración
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: gradle/actions/setup-gradle@v6
+
+      - name: Pruebas de dominio, datos y ui
+        run: ./gradlew :dominio:jvmTest :datos:jvmTest :ui:jvmTest --no-daemon --console=plain
+
+      # Se ensambla el APK completo: algunos choques de toolchain solo aparecen en el módulo de
+      # aplicación, que es donde se validan los metadatos de las dependencias.
+      - name: Ensamblar el APK y compilar el escritorio
+        run: ./gradlew :app:android:assembleDebug :app:escritorio:compileKotlinJvm --no-daemon --console=plain
+
+      # Intención I-07: proporción de código común. Se registra en el resumen; no detiene el build.
+      - name: Medir el código común
+        if: always()
+        run: bash scripts/metrica-codigo-comun.sh
+
+      - name: Publicar el APK de depuración
+        if: success()
+        uses: actions/upload-artifact@v7
+        with:
+          name: bolsillo-debug-apk
+          path: app/android/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+
+      - name: Resumen de pruebas
+        if: always()
+        run: |
+          {
+            echo "### Pruebas"
+            echo ""
+            echo "| Módulo | Pruebas | Fallos | Errores |"
+            echo "|---|---:|---:|---:|"
+          } >> "$GITHUB_STEP_SUMMARY"
+          for modulo in dominio datos ui; do
+            dir="$modulo/build/test-results/jvmTest"
+            if [ ! -d "$dir" ] || ! ls "$dir"/*.xml >/dev/null 2>&1; then
+              echo "| $modulo | sin resultados | - | - |" >> "$GITHUB_STEP_SUMMARY"
+              continue
+            fi
+            total=$(grep -ho 'tests="[0-9]*"' "$dir"/*.xml | grep -o '[0-9]*' | awk '{s+=$1} END {print s+0}')
+            fallos=$(grep -ho 'failures="[0-9]*"' "$dir"/*.xml | grep -o '[0-9]*' | awk '{s+=$1} END {print s+0}')
+            errores=$(grep -ho 'errors="[0-9]*"' "$dir"/*.xml | grep -o '[0-9]*' | awk '{s+=$1} END {print s+0}')
+            echo "| $modulo | $total | $fallos | $errores |" >> "$GITHUB_STEP_SUMMARY"
+          done
+
+      - name: Publicar reporte de pruebas
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: reporte-pruebas
+          path: |
+            dominio/build/reports/tests/jvmTest
+            datos/build/reports/tests/jvmTest
+            ui/build/reports/tests/jvmTest
+          if-no-files-found: ignore

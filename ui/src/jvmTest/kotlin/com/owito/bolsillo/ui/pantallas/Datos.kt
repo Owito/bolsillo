@@ -1,0 +1,42 @@
+package com.owito.bolsillo.ui.pantallas
+
+import com.owito.bolsillo.dominio.Categoria
+import com.owito.bolsillo.dominio.Dinero
+import com.owito.bolsillo.dominio.GeneradorDeIds
+import com.owito.bolsillo.dominio.Movimiento
+import com.owito.bolsillo.dominio.Reloj
+import com.owito.bolsillo.dominio.RepositorioDeMovimientosEnMemoria
+import com.owito.bolsillo.dominio.TipoDeMovimiento
+import com.owito.bolsillo.dominio.ZONA_BOGOTA
+import com.owito.bolsillo.ui.DependenciasDeBolsillo
+import kotlinx.datetime.LocalDateTime
+import kotlinx.datetime.toInstant
+import kotlin.time.Instant
+
+/** Datos de prueba: el octubre de los mockups (ingresos 3.200.000, gastos 2.145.300). */
+object Datos {
+    fun bogota(mes: Int, dia: Int, hora: Int, minuto: Int): Instant =
+        LocalDateTime(2026, mes, dia, hora, minuto).toInstant(ZONA_BOGOTA)
+
+    /** El 28 de octubre de 2026 a las 10:22, hora de Bogotá. */
+    val AHORA: Instant = bogota(10, 28, 10, 22)
+
+    fun octubreDelMockup(): List<Movimiento> = listOf(
+        Movimiento("i1", TipoDeMovimiento.INGRESO, Dinero(3_200_000), Categoria.OTROS, bogota(10, 27, 8, 15)),
+        Movimiento("g1", TipoDeMovimiento.GASTO, Dinero(812_400), Categoria.MERCADO, bogota(10, 3, 9, 45)),
+        Movimiento("g2", TipoDeMovimiento.GASTO, Dinero(486_900), Categoria.SERVICIOS, bogota(10, 5, 12, 30)),
+        Movimiento("g3", TipoDeMovimiento.GASTO, Dinero(318_000), Categoria.TRANSPORTE, bogota(10, 9, 7, 5)),
+        Movimiento("g4", TipoDeMovimiento.GASTO, Dinero(236_000), Categoria.OCIO, bogota(10, 25, 16, 10)),
+        Movimiento("g5", TipoDeMovimiento.GASTO, Dinero(150_000), Categoria.OTROS, bogota(10, 20, 21, 5)),
+        Movimiento("g6", TipoDeMovimiento.GASTO, Dinero(142_000), Categoria.SALUD, bogota(10, 26, 19, 30)),
+    )
+
+    fun dependencias(
+        movimientos: List<Movimiento> = octubreDelMockup(),
+        ahora: Instant = AHORA,
+    ): Pair<DependenciasDeBolsillo, RepositorioDeMovimientosEnMemoria> {
+        val repositorio = RepositorioDeMovimientosEnMemoria(movimientos)
+        var n = 0
+        return DependenciasDeBolsillo(repositorio, Reloj { ahora }, GeneradorDeIds { "nuevo-${++n}" }) to repositorio
+    }
+}

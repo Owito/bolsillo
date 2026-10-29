@@ -1,0 +1,41 @@
+[versions]
+# Vía A del plan del paso 2 (docs/PLAN-PASO2-construir.md §2): el mismo toolchain que compila junto
+# en owito-kmp. Compose Multiplatform 1.12 y lifecycle 2.11 exigen AGP 9: migración diferida hasta
+# después del Proyecto 2 (registro de decisión en specs/001-registro-gastos/descubrimiento.md).
+kotlin = "2.3.21"
+agp = "8.13.2"
+compose-multiplatform = "1.11.1"
+android-compileSdk = "36"
+android-minSdk = "26"
+android-targetSdk = "36"
+# Room 2.8.4 depende de androidx.sqlite 2.6.2: el empaquetado va en esa misma versión.
+ksp = "2.3.11"
+room = "2.8.4"
+androidx-sqlite = "2.6.2"
+# La misma que trae room-runtime 2.8.4, para no arrastrar dos versiones.
+coroutines = "1.8.1"
+kotlinx-datetime = "0.7.1"
+lifecycle = "2.10.0"
+androidx-activity = "1.12.0"
+
+[libraries]
+kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
+kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
+kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "coroutines" }
+kotlinx-coroutines-swing = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-swing", version.ref = "coroutines" }
+kotlinx-datetime = { module = "org.jetbrains.kotlinx:kotlinx-datetime", version.ref = "kotlinx-datetime" }
+room-runtime = { module = "androidx.room:room-runtime", version.ref = "room" }
+room-compiler = { module = "androidx.room:room-compiler", version.ref = "room" }
+androidx-sqlite-bundled = { module = "androidx.sqlite:sqlite-bundled", version.ref = "androidx-sqlite" }
+lifecycle-viewmodel = { module = "org.jetbrains.androidx.lifecycle:lifecycle-viewmodel", version.ref = "lifecycle" }
+lifecycle-viewmodel-compose = { module = "org.jetbrains.androidx.lifecycle:lifecycle-viewmodel-compose", version.ref = "lifecycle" }
+androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "androidx-activity" }
+
+[plugins]
+kotlinMultiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
+androidLibrary = { id = "com.android.library", version.ref = "agp" }
+androidApplication = { id = "com.android.application", version.ref = "agp" }
+composeMultiplatform = { id = "org.jetbrains.compose", version.ref = "compose-multiplatform" }
+composeCompiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
+room = { id = "androidx.room", version.ref = "room" }
