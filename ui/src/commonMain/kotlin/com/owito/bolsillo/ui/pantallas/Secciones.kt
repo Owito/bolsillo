@@ -2,11 +2,9 @@ package com.owito.bolsillo.ui.pantallas
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
@@ -16,13 +14,11 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.unit.dp
 import com.owito.bolsillo.dominio.GastoAcumulado
 import com.owito.bolsillo.dominio.ResumenDelMes
 import com.owito.bolsillo.ui.Formato
@@ -31,7 +27,6 @@ import com.owito.bolsillo.ui.componentes.AccionDelMuelle
 import com.owito.bolsillo.ui.componentes.BarraDeCategoria
 import com.owito.bolsillo.ui.componentes.BotonRegistrar
 import com.owito.bolsillo.ui.componentes.CabeceraDePantalla
-import com.owito.bolsillo.ui.componentes.ChipDeCategoria
 import com.owito.bolsillo.ui.componentes.EstadoVacio
 import com.owito.bolsillo.ui.componentes.FiltroEnChips
 import com.owito.bolsillo.ui.componentes.FranjaDeFlujo
@@ -58,14 +53,14 @@ object MarcasDeSecciones {
 }
 
 /** El muelle de las secciones: Registrar anclado a la derecha y la barra de navegación. */
-private fun MuelleDeSeccion(actual: Pantalla, alRegistrar: () -> Unit, alIr: (Pantalla) -> Unit): @Composable ColumnScope.() -> Unit = {
+internal fun MuelleDeSeccion(actual: Pantalla, alRegistrar: () -> Unit, alIr: (Pantalla) -> Unit): @Composable ColumnScope.() -> Unit = {
     AccionDelMuelle { BotonRegistrar(alRegistrar) }
     BarraDeLaApp(actual, alIr)
 }
 
 /** El título de una sección y, debajo, el selector del mes que se está mirando (HU-004). */
 @Composable
-private fun CabeceraDeSeccion(titulo: String, mes: MesDePantalla) {
+internal fun CabeceraDeSeccion(titulo: String, mes: MesDePantalla) {
     Column {
         CabeceraDePantalla(titulo)
         SelectorDeMes(mes, destacado = false)
@@ -115,41 +110,6 @@ fun HistorialPantalla(
             Text("No hay $que en ${Formato.mesEnFrase(resumen.mes)}.", style = Bolsillo.tipografia.cuerpo, color = colores.tintaSuave)
         } else {
             MovimientosPorDia(visibles, hoy, conDiaDeLaSemana = true, conTotal = true)
-        }
-    }
-}
-
-/**
- * Categorías (HU-005, solo lo visual): una tarjeta por categoría con su icono, su nombre y lo que
- * lleva en el mes elegido, ordenadas de la que más lleva a la que menos. Los topes (HU-006) todavía
- * no existen, así que cada una dice "Sin tope" y no hay botón para fijarlo.
- */
-@Composable
-fun CategoriasPantalla(resumen: ResumenDelMes, mes: MesDePantalla, alRegistrar: () -> Unit, alIr: (Pantalla) -> Unit) {
-    MarcoDePantalla(muelle = MuelleDeSeccion(Pantalla.CATEGORIAS, alRegistrar, alIr)) {
-        val colores = Bolsillo.colores
-        val tipo = Bolsillo.tipografia
-        val cuando = if (mes.esElActual) "este mes" else "en ${Formato.nombreDelMes(resumen.mes)}"
-        CabeceraDeSeccion("Categorías", mes)
-        Column(verticalArrangement = Arrangement.spacedBy(Medidas.e3)) {
-            resumen.porCategoria.forEach { total ->
-                Tarjeta(
-                    modifier = Modifier.semantics(mergeDescendants = true) {},
-                    relleno = PaddingValues(Medidas.e4),
-                ) {
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Medidas.e3)) {
-                        ChipDeCategoria(total.categoria)
-                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                            Text(total.categoria.nombre, style = tipo.opcion, modifier = Modifier.semantics { heading() })
-                            Text(
-                                "Sin tope · ${Formato.pesos(total.total)} $cuando",
-                                style = tipo.nota,
-                                color = colores.tintaSuave,
-                            )
-                        }
-                    }
-                }
-            }
         }
     }
 }

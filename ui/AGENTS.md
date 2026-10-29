@@ -26,6 +26,14 @@ Historial, Categorías, Resumen).
   en texto; el gasto día a día tiene su texto para el lector de pantalla; un mes sin gastos muestra un
   mensaje y no un gráfico vacío. Las barras crecen una sola vez al entrar (token `grafico`) y con la
   escala de animación en cero aparecen completas. Prueba: `GraficoDelMesTest`.
+- HU-006 (I-04, RF-07): Categorías muestra cada tope como el mockup (con tope, "Llevas $ X de $ Y",
+  porcentaje y barra hacia el tope; pasado, barra en `alerta` con la marca del tope y "$ N por encima del
+  tope" en el contenedor de alerta; sin tope, "Sin tope · $ X este mes" y "Fijar tope"). La hoja del tope
+  usa el teclado propio y exige un monto mayor que cero. Un gasto que pasa el tope se guarda igual y la
+  confirmación con Deshacer lleva el aviso, una sola vez por tope y por mes; ningún diálogo bloquea. Los
+  textos de los topes viven en `TextosDeTope` y nunca dicen "te pasaste", "fallaste", "cuidado" ni "mal".
+  Pruebas: `TopesEnPantallaTest` (un caso por escenario de HU-006, la hoja, el aviso único, la barra en
+  naranja con su marca y el lenguaje) y los pares nuevos de `ContrasteTest`.
 
 ## Qué hay
 
@@ -34,14 +42,17 @@ Historial, Categorías, Resumen).
   1.1, licencia en `src/commonMain/composeResources/files/licencias`), `Medidas`, `Formas`, `Sombra`,
   `Movimiento` y `TemaDeBolsillo`.
 - `AppBolsillo` (raíz), `Navegacion` (pila propia, sin librería), `EstadoDeBolsillo` y
-  `DependenciasDeBolsillo` (lo que las apps inyectan), `MontoEnEdicion` y `Formato`.
-- `pantallas/`: Inicio (con su estado vacío), Registro, Historial, Categorías y Resumen.
+  `DependenciasDeBolsillo` (lo que las apps inyectan: movimientos, topes, reloj e identificadores),
+  `MontoEnEdicion`, `Formato` y `TextosDeTope`.
+- `pantallas/`: Inicio (con su estado vacío), Registro, Historial, Categorías (con la hoja del tope, una
+  hoja modal de Material 3) y Resumen.
 - `componentes/`: iconos propios (de `docs/diseno/mockups/cuenta-clara/iconos.svg`, prueba
   `IconosTest`), `MarcoDePantalla`, `BotonRegistrar`, `BarraDeNavegacion` y las piezas: tarjeta del
   mes, selector de mes (`SelectorDeMes` con `MesDePantalla`), chip de categoría, fila de movimiento,
   movimientos por día, barra de categoría (con su crecimiento), franja de Entró y Salió, selector
   Gasto o Ingreso, filtro en chips, teclado numérico, estado vacío, la confirmación con Deshacer y el
-  gasto día a día (`GastoDiaADia`, dibujado con `Canvas`).
+  gasto día a día (`GastoDiaADia`, dibujado con `Canvas`). Para los topes: `BarraDelTope`, `AvisoDeTope`,
+  `BotonPrincipal`, y en `Monto.kt` la línea del monto y su aviso, que comparten Registro y la hoja.
 
 ## Qué no se hace aquí
 

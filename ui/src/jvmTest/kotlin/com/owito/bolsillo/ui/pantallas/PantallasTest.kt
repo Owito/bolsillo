@@ -207,7 +207,8 @@ class PantallasTest {
     }
 
     @Test
-    fun categoriasMuestraCadaUnaSinTopeConLoQueLleva(): Unit = runComposeUiTest {
+    fun categoriasMuestraCadaUnaSinTopeConLoQueLlevaYComoFijarlo(): Unit = runComposeUiTest {
+        // Una instalación nueva no trae topes: cada categoría dice lo que lleva y ofrece fijar el suyo.
         val (dependencias, _) = Datos.dependencias()
         setContent { Box(Modifier.size(412.dp, 915.dp)) { AppBolsillo(dependencias, oscuro = false) } }
 
@@ -215,7 +216,8 @@ class PantallasTest {
         onNode(hasText("Categorías") and isHeading()).assertIsDisplayed()
         onNodeWithText("Sin tope · ${Formato.pesos(812_400)} este mes").assertIsDisplayed()
         onNodeWithText("Sin tope · ${Formato.pesos(142_000)} este mes").performScrollTo().assertIsDisplayed()
-        assertEquals(0, onAllNodesWithText("Fijar tope").fetchSemanticsNodes().size, "Sin topes no hay botón para fijarlos")
+        assertEquals(6, onAllNodesWithText("Fijar tope").fetchSemanticsNodes().size, "Una por categoría")
+        onNodeWithContentDescription("Fijar tope de Salud").performScrollTo().assertIsDisplayed()
     }
 
     @Test

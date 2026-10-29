@@ -9,7 +9,6 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.IntrinsicSize
@@ -34,7 +33,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.drawscope.clipRect
@@ -55,14 +58,17 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import com.owito.bolsillo.dominio.Categoria
+import com.owito.bolsillo.dominio.EstadoDelTope
 import com.owito.bolsillo.dominio.Mes
 import com.owito.bolsillo.dominio.Movimiento
 import com.owito.bolsillo.dominio.MovimientosDelDia
+import com.owito.bolsillo.dominio.Registro
 import com.owito.bolsillo.dominio.TipoDeMovimiento
 import com.owito.bolsillo.dominio.TotalPorCategoria
 import com.owito.bolsillo.dominio.agruparPorDia
 import com.owito.bolsillo.dominio.enBogota
 import com.owito.bolsillo.ui.Formato
+import com.owito.bolsillo.ui.TextosDeTope
 import com.owito.bolsillo.ui.tema.Bolsillo
 import com.owito.bolsillo.ui.tema.Formas
 import com.owito.bolsillo.ui.tema.Medidas
@@ -77,6 +83,9 @@ object MarcasDePiezas {
     fun chip(categoria: Categoria) = "chip-${categoria.slug}"
     fun fila(movimiento: Movimiento) = "fila-${movimiento.id}"
     fun barraDe(categoria: Categoria) = "grafico-barra-${categoria.slug}"
+    fun barraDelTope(categoria: Categoria) = "barra-tope-${categoria.slug}"
+    const val AVISO_DE_TOPE = "aviso-de-tope"
+    const val CONFIRMACION = "confirmacion"
 }
 
 /** Un divisor de 1 dp entre filas de una tarjeta. */
@@ -173,9 +182,12 @@ fun BotonIcono(icono: ImageVector, descripcion: String, alTocar: () -> Unit, act
     }
 }
 
-/** Botón de texto en el color de la acción ("Deshacer"), de 48 dp de alto como mínimo. */
+/**
+ * Botón de texto en el color de la acción ("Deshacer", "Fijar tope"), de 48 dp de alto como mínimo.
+ * Con [descripcion], el lector de pantalla oye algo más preciso que el texto ("Fijar tope de Salud").
+ */
 @Composable
-fun BotonDeTexto(texto: String, alTocar: () -> Unit, modifier: Modifier = Modifier) {
+fun BotonDeTexto(texto: String, alTocar: () -> Unit, modifier: Modifier = Modifier, descripcion: String? = null) {
     Box(
         modifier = modifier
             .heightIn(min = Medidas.objetivoTactil)
@@ -183,11 +195,102 @@ fun BotonDeTexto(texto: String, alTocar: () -> Unit, modifier: Modifier = Modifi
             .anilloDeFoco(Medidas.objetivoTactil)
             .clip(Formas.pildora)
             .clickable(role = Role.Button, onClick = alTocar)
+            .then(if (descripcion != null) Modifier.semantics { contentDescription = descripcion } else Modifier)
             .padding(horizontal = Medidas.e3),
         contentAlignment = Alignment.Center,
     ) {
         Text(texto, style = Bolsillo.tipografia.boton, color = Bolsillo.colores.accion)
     }
+}
+
+/** El botón principal a todo el ancho ("Guardar tope"): 56 dp, el verde de la acción, sin sombra. */
+@Composable
+fun BotonPrincipal(texto: String, alTocar: () -> Unit, modifier: Modifier = Modifier) {
+    val colores = Bolsillo.colores
+    Box(
+        modifier = modifier
+            .fillMaxWidth()
+            .heightIn(min = Medidas.accion)
+            .anilloDeFoco(Medidas.radioControl)
+            .clip(Formas.control)
+            .background(colores.accion)
+            .clickable(role = Role.Button, onClick = alTocar)
+            .padding(horizontal = Medidas.e4),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(texto, style = Bolsillo.tipografia.boton, color = colores.sobreAccion, textAlign = TextAlign.Center)
+    }
+}
+
+/**
+ * El aviso de un tope pasado: tinte naranja suave (`alerta-contenedor`), el icono de aviso en `alerta`
+ * y el texto en `sobre-alerta-contenedor`. Informa sin culpa; el texto dice el estado, el color solo
+ * acompaña. Es el mismo en la tarjeta de Categorías y en la confirmación tras guardar.
+ */
+@Composable
+fun AvisoDeTope(texto: String, modifier: Modifier = Modifier) {
+    val colores = Bolsillo.colores
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .testTag(MarcasDePiezas.AVISO_DE_TOPE)
+            .background(colores.alertaContenedor, Formas.aviso)
+            .padding(horizontal = Medidas.e3, vertical = Medidas.e2),
+        verticalAlignment = Alignment.Top,
+        horizontalArrangement = Arrangement.spacedBy(Medidas.e2),
+    ) {
+        Icon(Iconos.aviso, contentDescription = null, tint = colores.alertaTope, modifier = Modifier.size(Medidas.iconoChico))
+        Text(texto, style = Bolsillo.tipografia.nota, color = colores.sobreAlertaContenedor, modifier = Modifier.weight(1f))
+    }
+}
+
+/**
+ * La barra de una categoría hacia su tope, como el mockup de Categorías: pista de 8 dp en
+ * `superficie-alta` dentro de una caja de 20 dp. Sin pasar el tope, el lleno va en el color de la
+ * categoría y mide lo gastado sobre el tope. Pasado, la barra va llena en `alerta` (naranja, no rojo) y
+ * una marca de 3 dp en `tinta`, con un halo de 2 dp del color de la tarjeta, señala dónde quedó el tope.
+ * El dato está escrito al lado ("Llevas $ X de $ Y"): la barra no tiene semántica propia.
+ */
+@Composable
+fun BarraDelTope(estado: EstadoDelTope) {
+    val colores = Bolsillo.colores
+    val lleno = if (estado.excedido) colores.alertaTope else colores.de(estado.categoria).color
+    val fraccion = if (estado.excedido) 1f else estado.gastado.toFloat() / estado.tope.monto.pesos
+    val marca = if (estado.excedido) estado.tope.monto.pesos.toFloat() / estado.gastado else null
+    val pista = colores.superficieAlta
+    val halo = colores.superficie
+    val tinta = colores.tinta
+    Box(
+        Modifier
+            .fillMaxWidth()
+            .height(20.dp)
+            .testTag(MarcasDePiezas.barraDelTope(estado.categoria))
+            .drawBehind {
+                val alto = 8.dp.toPx()
+                val arriba = (size.height - alto) / 2
+                val radio = CornerRadius(alto / 2)
+                drawRoundRect(pista, topLeft = Offset(0f, arriba), size = Size(size.width, alto), cornerRadius = radio)
+                val ancho = size.width * fraccion.coerceIn(0f, 1f)
+                if (ancho > 0f) drawRoundRect(lleno, topLeft = Offset(0f, arriba), size = Size(ancho, alto), cornerRadius = radio)
+                if (marca != null) {
+                    val grosor = 3.dp.toPx()
+                    val borde = 2.dp.toPx()
+                    val x = size.width * marca.coerceIn(0f, 1f)
+                    drawRoundRect(
+                        halo,
+                        topLeft = Offset(x - grosor / 2 - borde, 0f),
+                        size = Size(grosor + 2 * borde, size.height),
+                        cornerRadius = CornerRadius(2.dp.toPx() + borde),
+                    )
+                    drawRoundRect(
+                        tinta,
+                        topLeft = Offset(x - grosor / 2, 0f),
+                        size = Size(grosor, size.height),
+                        cornerRadius = CornerRadius(2.dp.toPx()),
+                    )
+                }
+            },
+    )
 }
 
 /** Título de bloque ("En qué se te va") con un enlace a la derecha ("Ver resumen ›"). */
@@ -786,26 +889,38 @@ fun EstadoVacio(titulo: String, texto: String, senalaRegistrar: Boolean = true, 
 
 /**
  * La confirmación de un registro con "Deshacer" (D-06). No se va sola: queda hasta la siguiente
- * acción (D-23), para que nadie se quede sin tiempo de leerla.
+ * acción (D-23), para que nadie se quede sin tiempo de leerla. Si el gasto pasó el tope de su
+ * categoría por primera vez en el mes, debajo va el aviso ("Mercado: llevas $ 642.300 de $ 600.000"):
+ * el gasto ya está guardado, el aviso solo informa y no pide nada (I-04). Todo es una región viva, así
+ * que el lector de pantalla dice las dos cosas.
  */
 @Composable
-fun ConfirmacionDeRegistro(movimiento: Movimiento, alDeshacer: () -> Unit) {
+fun ConfirmacionDeRegistro(registro: Registro, alDeshacer: () -> Unit) {
     val colores = Bolsillo.colores
+    val movimiento = registro.movimiento
     val texto = (if (movimiento.esIngreso) "Ingreso" else "Gasto") +
         " de ${Formato.pesos(movimiento.monto.pesos)} en ${movimiento.categoria.nombre} guardado."
-    Row(
+    Column(
         modifier = Modifier
             .fillMaxWidth()
             .padding(start = Medidas.margen, end = Medidas.margen, top = Medidas.e2)
+            .testTag(MarcasDePiezas.CONFIRMACION)
             .background(colores.superficie, Formas.control)
             .border(Medidas.borde, colores.linea, Formas.control)
             .padding(start = Medidas.e4, end = Medidas.e1, top = Medidas.e1, bottom = Medidas.e1)
             .semantics { liveRegion = LiveRegionMode.Polite },
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(Medidas.e3),
     ) {
-        Icon(Iconos.check, contentDescription = null, tint = colores.accion, modifier = Modifier.size(Medidas.iconoChico))
-        Text(texto, style = Bolsillo.tipografia.cuerpo, color = colores.tinta, modifier = Modifier.weight(1f).padding(vertical = Medidas.e2))
-        BotonDeTexto("Deshacer", alDeshacer)
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(Medidas.e3),
+        ) {
+            Icon(Iconos.check, contentDescription = null, tint = colores.accion, modifier = Modifier.size(Medidas.iconoChico))
+            Text(texto, style = Bolsillo.tipografia.cuerpo, color = colores.tinta, modifier = Modifier.weight(1f).padding(vertical = Medidas.e2))
+            BotonDeTexto("Deshacer", alDeshacer)
+        }
+        val aviso = registro.aviso
+        if (aviso != null) {
+            AvisoDeTope(TextosDeTope.aviso(aviso), Modifier.padding(end = Medidas.e3, bottom = Medidas.e2))
+        }
     }
 }

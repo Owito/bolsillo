@@ -12,7 +12,8 @@ Las aplicaciones que cablean `ui` con `datos`: `android/` (la que se entrega com
 
 ## Qué hay
 
-- `android/`: `AplicacionBolsillo` abre la base una vez por proceso y arma `DependenciasDeBolsillo`;
+- `android/`: `AplicacionBolsillo` abre la base una vez por proceso y arma `DependenciasDeBolsillo` con
+  los movimientos y los topes sobre esa misma base;
   `ActividadPrincipal` muestra `AppBolsillo` y conecta el Atrás del sistema con la navegación.
 - `escritorio/`: la misma interfaz con la base en `~/.bolsillo/bolsillo.db`.
 

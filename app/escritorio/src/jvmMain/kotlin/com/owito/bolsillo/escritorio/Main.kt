@@ -7,6 +7,7 @@ import androidx.compose.ui.window.application
 import androidx.compose.ui.window.rememberWindowState
 import com.owito.bolsillo.datos.BaseDeBolsillo
 import com.owito.bolsillo.datos.RepositorioDeMovimientosRoom
+import com.owito.bolsillo.datos.RepositorioDeTopesRoom
 import com.owito.bolsillo.datos.abrirBaseDeBolsillo
 import com.owito.bolsillo.dominio.Aplicacion
 import com.owito.bolsillo.ui.AppBolsillo
@@ -17,7 +18,7 @@ import java.io.File
 // La base va en la carpeta del usuario, aparte de la del teléfono.
 fun main() = application {
     val base = remember { abrirBaseDeBolsillo(File(System.getProperty("user.home"), ".bolsillo/${BaseDeBolsillo.ARCHIVO}")) }
-    val dependencias = remember { DependenciasDeBolsillo(repositorio = RepositorioDeMovimientosRoom(base)) }
+    val dependencias = remember { DependenciasDeBolsillo(repositorio = RepositorioDeMovimientosRoom(base), topes = RepositorioDeTopesRoom(base)) }
     Window(
         onCloseRequest = {
             base.close()

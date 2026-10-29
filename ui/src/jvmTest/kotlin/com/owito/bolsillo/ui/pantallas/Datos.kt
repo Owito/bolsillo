@@ -6,7 +6,9 @@ import com.owito.bolsillo.dominio.GeneradorDeIds
 import com.owito.bolsillo.dominio.Movimiento
 import com.owito.bolsillo.dominio.Reloj
 import com.owito.bolsillo.dominio.RepositorioDeMovimientosEnMemoria
+import com.owito.bolsillo.dominio.RepositorioDeTopesEnMemoria
 import com.owito.bolsillo.dominio.TipoDeMovimiento
+import com.owito.bolsillo.dominio.Tope
 import com.owito.bolsillo.dominio.ZONA_BOGOTA
 import com.owito.bolsillo.ui.DependenciasDeBolsillo
 import kotlinx.datetime.LocalDateTime
@@ -42,12 +44,15 @@ object Datos {
         Movimiento("s4", TipoDeMovimiento.GASTO, Dinero(40_000), Categoria.OCIO, bogota(9, 30, 23, 30)),
     )
 
+    /** Las dependencias en memoria, el repositorio de movimientos y el de topes (que empieza con [topes]). */
     fun dependencias(
         movimientos: List<Movimiento> = octubreDelMockup(),
         ahora: Instant = AHORA,
-    ): Pair<DependenciasDeBolsillo, RepositorioDeMovimientosEnMemoria> {
+        topes: List<Tope> = emptyList(),
+    ): Triple<DependenciasDeBolsillo, RepositorioDeMovimientosEnMemoria, RepositorioDeTopesEnMemoria> {
         val repositorio = RepositorioDeMovimientosEnMemoria(movimientos)
+        val deTopes = RepositorioDeTopesEnMemoria(topes)
         var n = 0
-        return DependenciasDeBolsillo(repositorio, Reloj { ahora }, GeneradorDeIds { "nuevo-${++n}" }) to repositorio
+        return Triple(DependenciasDeBolsillo(repositorio, deTopes, Reloj { ahora }, GeneradorDeIds { "nuevo-${++n}" }), repositorio, deTopes)
     }
 }

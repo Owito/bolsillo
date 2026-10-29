@@ -3,7 +3,7 @@ package com.owito.bolsillo.ui.pantallas
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.runtime.Composable
-import com.owito.bolsillo.dominio.Movimiento
+import com.owito.bolsillo.dominio.Registro
 import com.owito.bolsillo.dominio.ResumenDelMes
 import com.owito.bolsillo.ui.Formato
 import com.owito.bolsillo.ui.Pantalla
@@ -49,7 +49,7 @@ fun InicioPantalla(
     resumen: ResumenDelMes,
     mes: MesDePantalla,
     hoy: LocalDate,
-    confirmacion: Movimiento?,
+    confirmacion: Registro?,
     alRegistrar: () -> Unit,
     alDeshacer: () -> Unit,
     alIr: (Pantalla) -> Unit,

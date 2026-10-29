@@ -56,6 +56,10 @@ class ContrasteTest {
         texto("sobre-marca sobre el panel compuesto (cifras de Ingresos y Gastos)", c.sobreMarca, c.panelDeTarjeta),
         texto("sobre-marca-suave sobre el panel compuesto (Ingresos, Gastos)", c.sobreMarcaSuave, c.panelDeTarjeta),
         texto("sobre-alerta-contenedor sobre alerta-contenedor (aviso de tope)", c.sobreAlertaContenedor, c.alertaContenedor),
+        // HU-006: la hoja del tope es `superficie`; su aviso de monto va en `fallo`.
+        texto("fallo sobre superficie (aviso de monto en la hoja del tope)", c.fallo, c.superficie),
+        texto("tinta-suave sobre superficie (75 %, Sin tope, explicación de la hoja)", c.tintaSuave, c.superficie),
+        texto("acción sobre superficie (Fijar tope, Ajustar tope, Quitar tope)", c.accion, c.superficie),
     )
 
     /** Los elementos gráficos que hacen falta para entender o usar la pantalla. */
@@ -65,6 +69,7 @@ class ContrasteTest {
             listOf(
                 grafico("icono de ${categoria.nombre} contra su tinte", cc.color, cc.fondo),
                 grafico("barra destacada de ${categoria.nombre} sobre superficie", cc.color, c.superficie),
+                grafico("barra de ${categoria.nombre} hacia su tope sobre su pista (superficie-alta)", cc.color, c.superficieAlta),
             )
         } + listOf(
             grafico("opción elegida del selector (acción) sobre superficie-alta", c.accion, c.superficieAlta),
@@ -80,6 +85,13 @@ class ContrasteTest {
             grafico("línea del gasto acumulado (gasto) sobre superficie", c.gasto, c.superficie),
             grafico("línea del gasto acumulado (gasto) sobre su área (superficie-alta)", c.gasto, c.superficieAlta),
             grafico("marcas de los días (tinta-suave) sobre superficie", c.tintaSuave, c.superficie),
+            // HU-006: la barra que pasó el tope, su marca y el icono del aviso.
+            grafico("barra que pasó el tope (alerta) sobre su pista (superficie-alta)", c.alertaTope, c.superficieAlta),
+            grafico("barra que pasó el tope (alerta) sobre la tarjeta (superficie)", c.alertaTope, c.superficie),
+            grafico("marca del tope (tinta) sobre su halo (superficie)", c.tinta, c.superficie),
+            grafico("icono del aviso de tope (alerta) sobre alerta-contenedor", c.alertaTope, c.alertaContenedor),
+            grafico("icono del aviso de monto en la hoja (fallo) sobre superficie", c.fallo, c.superficie),
+            grafico("cursor del monto en la hoja (acción) sobre superficie", c.accion, c.superficie),
         )
 
     private fun informe(tema: String, pares: List<Par>) =

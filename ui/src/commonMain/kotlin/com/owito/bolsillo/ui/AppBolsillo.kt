@@ -68,7 +68,17 @@ fun AppBolsillo(
                 alRegistrar = registrar,
                 alIr = irA,
             )
-            Pantalla.CATEGORIAS -> CategoriasPantalla(resumen, mesDePantalla, registrar, irA)
+            Pantalla.CATEGORIAS -> CategoriasPantalla(
+                resumen = resumen,
+                // La versión va en la llave: cambiar un tope no cambia los movimientos, así que el
+                // resumen sale igual (data class) y sin ella quedarían los estados de antes.
+                topes = remember(version, resumen) { estado.estadosDeTopes(resumen) },
+                mes = mesDePantalla,
+                alFijarTope = { categoria, monto -> estado.fijarTope(categoria, monto) },
+                alQuitarTope = estado::quitarTope,
+                alRegistrar = registrar,
+                alIr = irA,
+            )
         }
     }
 }
