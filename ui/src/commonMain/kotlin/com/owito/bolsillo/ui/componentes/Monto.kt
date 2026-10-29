@@ -81,7 +81,7 @@ fun LineaDelMonto(
                         true
                     }
                     insertTextAtCursor { texto ->
-                        alActualizar { MontoEnEdicion.desdeTexto(it.digitos + texto.text) }
+                        alActualizar { it.insertar(texto.text) }
                         true
                     }
                     requestFocus {

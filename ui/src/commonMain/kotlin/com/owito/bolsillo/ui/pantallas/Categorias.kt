@@ -221,14 +221,12 @@ private fun HojaDelTope(
     val tipo = Bolsillo.tipografia
     val estadoDeLaHoja = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val alcance = rememberCoroutineScope()
-    var monto by remember { mutableStateOf(tope?.let { MontoEnEdicion(it.monto.pesos.toString()) } ?: MontoEnEdicion()) }
-    var intacto by remember { mutableStateOf(tope != null) }
+    // El de hoy llega seleccionado: la primera tecla lo reemplaza y borrar lo vacía (MontoEnEdicion).
+    var monto by remember { mutableStateOf(tope?.let { MontoEnEdicion.cargado(it.monto) } ?: MontoEnEdicion()) }
     var aviso by remember { mutableStateOf(false) }
-    // El de hoy cuenta como seleccionado: cualquier cambio parte de cero mientras no se haya tocado.
     val actualizar: ((MontoEnEdicion) -> MontoEnEdicion) -> Unit = { cambio ->
-        val nuevo = cambio(if (intacto) MontoEnEdicion() else monto)
+        val nuevo = cambio(monto)
         monto = nuevo
-        intacto = false
         if (nuevo.dinero != null) aviso = false
     }
     // Primero se hace lo que se pidió y después baja la hoja; al terminar, vuelve a Categorías.
