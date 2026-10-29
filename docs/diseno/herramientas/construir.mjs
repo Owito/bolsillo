@@ -2,19 +2,54 @@
 // Una sola fuente de verdad: el JSON. Este script:
 //   1. Genera las variables CSS (claro y oscuro), las clases tipográficas y los @font-face,
 //      y los inyecta en cada mockups/<direccion>/*.html junto con su estilo.css y los iconos.
-//   2. Escribe las tablas de tokens y el mapeo a Material 3 en direcciones.md.
-// Los bloques generados van entre marcadores; lo demás de cada archivo no se toca.
-import { readFile, writeFile, readdir } from 'node:fs/promises';
+//   2. Escribe las tablas de tokens y el mapeo a Material 3 en el documento de la dirección
+//      (direcciones.md para la exploración y `final`; cuenta-clara.md para `cuenta-clara`).
+// Los iconos son los de mockups/<direccion>/iconos.svg si la dirección tiene los suyos, o los comunes
+// de mockups/iconos.svg. Los bloques generados van entre marcadores; lo demás de cada archivo no se toca.
+import { readFile, writeFile, readdir, access } from 'node:fs/promises';
 import { join } from 'node:path';
 import { RAIZ } from './servidor.mjs';
 
-// Las tres direcciones de exploración (paso 1b) quedan como registro histórico; `final` es la elegida.
+// Las tres direcciones de exploración (paso 1b) quedan como registro histórico. Las estrictas son las
+// que se entregan: `final` (elegida el 28-oct-2026, hoy registro) y `cuenta-clara` (la vigente desde el
+// 29-oct-2026). En una estricta cualquier falla de contraste o de verificación termina con código 1.
 export const EXPLORACION = ['libreta', 'sereno', 'cartel'];
-export const DIRECCIONES = [...EXPLORACION, 'final'];
+export const ESTRICTAS = ['final', 'cuenta-clara'];
+export const DIRECCIONES = [...EXPLORACION, ...ESTRICTAS];
 export const PANTALLAS = ['inicio', 'registro'];
 
 /** Pantallas de una dirección: las que declara su JSON o, si no declara, Inicio y Registro. */
 export const pantallasDe = (t) => t.pantallas ?? PANTALLAS;
+
+/** Documento donde van los bloques generados de cada dirección (tokens, contrastes y verificación). */
+const DOCUMENTO = { 'cuenta-clara': 'cuenta-clara.md' };
+export const documentoDe = (slug) => DOCUMENTO[slug] ?? 'direcciones.md';
+
+/** Lee y escribe varios documentos: cada uno se lee una vez y se escribe solo si se tocó. */
+export function documentos() {
+  const leidos = new Map();
+  return {
+    async reemplazar(archivo, inicio, fin, contenido) {
+      if (!leidos.has(archivo)) leidos.set(archivo, await readFile(join(RAIZ, archivo), 'utf8'));
+      leidos.set(archivo, reemplazarEntre(leidos.get(archivo), inicio, fin, contenido));
+    },
+    async guardar() {
+      for (const [archivo, texto] of leidos) await writeFile(join(RAIZ, archivo), texto);
+      return [...leidos.keys()];
+    },
+  };
+}
+
+/** Iconos de una dirección: los propios (mockups/<direccion>/iconos.svg) o, si no tiene, los comunes. */
+async function iconosDe(slug) {
+  const propio = join(RAIZ, 'mockups', slug, 'iconos.svg');
+  try {
+    await access(propio);
+    return readFile(propio, 'utf8');
+  } catch {
+    return readFile(join(RAIZ, 'mockups', 'iconos.svg'), 'utf8');
+  }
+}
 
 /** Direcciones pedidas por línea de comandos (argumentos que no empiezan por --), o todas. */
 export function direccionesPedidas(argv = process.argv.slice(2)) {
@@ -176,7 +211,13 @@ export function docTokens(t) {
   d.push('', '#### Color', '', tablaColor(t));
   d.push('', '#### Mapeo a roles de Material 3', '', t.notaMaterial3, '', tablaM3(t));
   d.push('', '#### Tipografía', '', tablaFamilias(t), '', tablaRoles(t));
-  d.push('', `**Escala tipográfica:** ${t.tipografia.escala.pasos.join(', ')} sp. ${t.tipografia.escala.porque}`);
+  if (t.tipografia.escala) {
+    d.push('', `**Escala tipográfica:** ${t.tipografia.escala.pasos.join(', ')} sp. ${t.tipografia.escala.porque}`);
+  } else {
+    // Sin escala declarada, se lista la que resulta de los roles (sin inventar un porqué).
+    const pasos = [...new Set(Object.values(t.tipografia.roles).map((r) => Math.round(r.tamano * 16 * 100) / 100))].sort((a, b) => a - b);
+    d.push('', `**Escala tipográfica (la que resulta de los roles):** ${pasos.map((p) => String(p).replace('.', ',')).join(', ')} sp.`);
+  }
   d.push('', '#### Radios y bordes', '', tablaValores(t.forma));
   d.push('', '#### Luz y sombra', '', t.luz.decision);
   if (Object.keys(t.luz.sombras ?? {}).length) d.push('', tablaValores(t.luz.sombras));
@@ -189,11 +230,11 @@ export function docTokens(t) {
 // ---------- Programa ----------
 
 async function construir() {
-  const iconos = await readFile(join(RAIZ, 'mockups', 'iconos.svg'), 'utf8');
-  let doc = await readFile(join(RAIZ, 'direcciones.md'), 'utf8');
+  const docs = documentos();
   for (const slug of direccionesPedidas()) {
     const t = await cargarTokens(slug);
     const css = cssTokens(t);
+    const iconos = await iconosDe(slug);
     const estilo = await readFile(join(RAIZ, 'mockups', slug, 'estilo.css'), 'utf8');
     const archivos = (await readdir(join(RAIZ, 'mockups', slug))).filter((a) => a.endsWith('.html'));
     for (const a of archivos) {
@@ -205,10 +246,9 @@ async function construir() {
       await writeFile(ruta, html);
       console.log(`mockups/${slug}/${a}`);
     }
-    doc = reemplazarEntre(doc, `<!-- generado:tokens:${slug} -->`, `<!-- /generado:tokens:${slug} -->`, docTokens(t));
+    await docs.reemplazar(documentoDe(slug), `<!-- generado:tokens:${slug} -->`, `<!-- /generado:tokens:${slug} -->`, docTokens(t));
   }
-  await writeFile(join(RAIZ, 'direcciones.md'), doc);
-  console.log('direcciones.md (tablas de tokens)');
+  for (const archivo of await docs.guardar()) console.log(`${archivo} (tablas de tokens)`);
 }
 
 if (process.argv[1]?.endsWith('construir.mjs')) {
