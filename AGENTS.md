@@ -54,3 +54,6 @@ los compila.
 - Montos en pesos enteros (`Long`), nunca `Double`. Meses agrupados con la zona America/Bogota.
 - La app no declara el permiso `INTERNET` (intención I-02).
 - `main` solo recibe PR.
+- El proyecto usa desarrollo guiado por specs (SDD): la constitución está en `specs/constitucion.md` y cada
+  funcionalidad en `specs/NNN-<nombre>/` (`spec.md`, `plan.md`, `tasks.md`, `evals.md`); un cambio entra por el
+  artefacto más alto que toca (intención, constitución, spec o plan) y de ahí baja a las tareas y al código.
