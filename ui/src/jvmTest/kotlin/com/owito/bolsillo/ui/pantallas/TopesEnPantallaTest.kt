@@ -2,12 +2,14 @@ package com.owito.bolsillo.ui.pantallas
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toPixelMap
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.ComposeUiTest
@@ -15,6 +17,7 @@ import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.test.getBoundsInRoot
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
@@ -25,6 +28,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.runComposeUiTest
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import com.owito.bolsillo.dominio.Categoria
 import com.owito.bolsillo.dominio.Dinero
@@ -271,6 +275,30 @@ class TopesEnPantallaTest {
         onNodeWithText(TextosDeTope.COMPARADO_CON_HOY).assertIsDisplayed()
         onNodeWithText("Gastaste ${Formato.pesos(40_000)} de ${Formato.pesos(200_000)}").performScrollTo().assertIsDisplayed()
         onNodeWithText("Sin tope · ${Formato.pesos(60_000)} en septiembre").performScrollTo().assertIsDisplayed()
+    }
+
+    /**
+     * Con la letra al 130 % en un teléfono de 360 dp, "Fijar tope" baja a la línea siguiente y queda a
+     * la derecha, alineado con "Ajustar tope", como en el mockup; nada se sale de su tarjeta.
+     */
+    @Test
+    fun conLetraGrandeLosBotonesDelTopeQuedanALaDerecha(): Unit = runComposeUiTest {
+        val (dependencias, _, _) = Datos.dependencias(Datos.octubreDelMockup(), topes = listOf(Tope(Categoria.MERCADO, Dinero(600_000))))
+        setContent {
+            val base = LocalDensity.current
+            CompositionLocalProvider(LocalDensity provides Density(base.density, fontScale = 1.3f)) {
+                Box(Modifier.size(360.dp, 800.dp)) { AppBolsillo(dependencias, oscuro = false) }
+            }
+        }
+        aCategorias()
+        listOf(Categoria.MERCADO to "Ajustar tope de Mercado", Categoria.SALUD to "Fijar tope de Salud").forEach { (categoria, boton) ->
+            val tarjeta = onNodeWithTag(MarcasDeCategorias.tarjeta(categoria)).performScrollTo().getBoundsInRoot()
+            val limites = onNodeWithContentDescription(boton).performScrollTo().assertIsDisplayed().getBoundsInRoot()
+            // 16 dp de relleno de la tarjeta, menos los 8 dp que el botón se corre para alinear su texto.
+            val esperado = tarjeta.right - 8.dp
+            assertTrue(abs((limites.right - esperado).value) < 1f, "$boton termina en ${limites.right}; se esperaba $esperado")
+            assertTrue(limites.left > tarjeta.left && limites.bottom <= tarjeta.bottom, "$boton se sale de su tarjeta")
+        }
     }
 
     // ---------- La barra y el lenguaje ----------

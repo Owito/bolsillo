@@ -174,12 +174,19 @@ private fun TarjetaDeCategoria(
                             color = colores.tintaSuave,
                             modifier = Modifier.padding(end = Medidas.e2).align(Alignment.CenterVertically),
                         )
-                        BotonDeTexto(
-                            TextosDeTope.FIJAR,
-                            alAbrirHoja,
-                            modifier = Modifier.offset(x = Medidas.e2),
-                            descripcion = TextosDeTope.accion(categoria, tieneTope = false),
-                        )
+                        // Ocupa lo que sobra de la fila y deja el botón a la derecha, también cuando baja
+                        // a la línea siguiente con la letra grande (`margin-left: auto` en el mockup).
+                        Box(
+                            modifier = Modifier.weight(1f).align(Alignment.CenterVertically),
+                            contentAlignment = Alignment.CenterEnd,
+                        ) {
+                            BotonDeTexto(
+                                TextosDeTope.FIJAR,
+                                alAbrirHoja,
+                                modifier = Modifier.offset(x = Medidas.e2),
+                                descripcion = TextosDeTope.accion(categoria, tieneTope = false),
+                            )
+                        }
                     }
                 }
             }
