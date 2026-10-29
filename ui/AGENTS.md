@@ -18,6 +18,14 @@ Historial, Categorías, Resumen).
   (colores, roles de Material 3 y propios, tipografía, medidas y movimiento). Prueba: `TokensTest`.
 - I-09: cada categoría va con icono, nombre y color, nunca solo con color. Prueba:
   `CategoriaEnLaFilaTest`. Ingreso y gasto se distinguen con signo y palabra, no solo con color.
+- HU-004 (I-06): Inicio, Historial, Resumen y Categorías miran un solo mes, el de `EstadoDeBolsillo`;
+  las flechas no pasan del mes actual de Bogotá, el mes se conserva al cambiar de sección y vuelve al
+  actual al abrir la app o al registrar. Cada día del Historial dice lo que entró y lo que salió, sin
+  neto (D-35). Pruebas: `HistorialPorMesTest` (un caso por escenario) y `LogicaDeInterfazTest`.
+- HU-007 (I-03): los porcentajes que se ven suman 100,0; cada barra lleva nombre, monto y porcentaje
+  en texto; el gasto día a día tiene su texto para el lector de pantalla; un mes sin gastos muestra un
+  mensaje y no un gráfico vacío. Las barras crecen una sola vez al entrar (token `grafico`) y con la
+  escala de animación en cero aparecen completas. Prueba: `GraficoDelMesTest`.
 
 ## Qué hay
 
@@ -30,9 +38,10 @@ Historial, Categorías, Resumen).
 - `pantallas/`: Inicio (con su estado vacío), Registro, Historial, Categorías y Resumen.
 - `componentes/`: iconos propios (de `docs/diseno/mockups/cuenta-clara/iconos.svg`, prueba
   `IconosTest`), `MarcoDePantalla`, `BotonRegistrar`, `BarraDeNavegacion` y las piezas: tarjeta del
-  mes, chip de categoría, fila de movimiento, movimientos por día, barra de categoría, franja de
-  Entró y Salió, selector Gasto o Ingreso, filtro en chips, teclado numérico, estado vacío y la
-  confirmación con Deshacer.
+  mes, selector de mes (`SelectorDeMes` con `MesDePantalla`), chip de categoría, fila de movimiento,
+  movimientos por día, barra de categoría (con su crecimiento), franja de Entró y Salió, selector
+  Gasto o Ingreso, filtro en chips, teclado numérico, estado vacío, la confirmación con Deshacer y el
+  gasto día a día (`GastoDiaADia`, dibujado con `Canvas`).
 
 ## Qué no se hace aquí
 
