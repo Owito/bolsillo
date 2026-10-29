@@ -4,6 +4,7 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
+import com.owito.bolsillo.dominio.Movimiento
 import com.owito.bolsillo.ui.componentes.MesDePantalla
 import com.owito.bolsillo.ui.pantallas.CategoriasPantalla
 import com.owito.bolsillo.ui.pantallas.HistorialPantalla
@@ -18,6 +19,10 @@ import com.owito.bolsillo.ui.tema.TemaDeBolsillo
  *
  * Inicio, Historial, Resumen y Categorías miran el mismo mes (HU-004): el que se elige con las flechas
  * en cualquiera de ellas se conserva al cambiar de sección.
+ *
+ * Editar o borrar un movimiento (HU-010) empieza en su hoja de detalle, desde Inicio o el Historial.
+ * Editar abre Registro con el movimiento cargado y, al guardar, vuelve a esa pantalla; borrar se queda
+ * en ella. En las dos, la confirmación con Deshacer va en el muelle de esa pantalla.
  */
 @Composable
 fun AppBolsillo(
@@ -34,11 +39,20 @@ fun AppBolsillo(
     val mesDePantalla = MesDePantalla(mes, mesActual, estado::elegirMes)
     val resumen = remember(version, mes) { estado.resumen(mes) }
     val irA: (Pantalla) -> Unit = { navegacion.ir(it) }
-    val registrar = { irA(Pantalla.REGISTRO) }
+    val registrar = {
+        estado.abrirRegistro(null)
+        irA(Pantalla.REGISTRO)
+    }
+    val editar: (Movimiento) -> Unit = {
+        estado.abrirRegistro(it)
+        irA(Pantalla.REGISTRO)
+    }
+    val borrar: (Movimiento) -> Unit = { estado.borrar(it, en = navegacion.actual) }
+    // La confirmación con "Deshacer" solo acompaña a la pantalla donde se hizo lo que deshace.
+    val confirmacion = estado.confirmacion?.takeIf { it.en == actual }
 
-    // La confirmación con "Deshacer" acompaña solo al Inicio al que se vuelve después de guardar.
     LaunchedEffect(actual) {
-        if (actual != Pantalla.INICIO) estado.descartarConfirmacion()
+        if (estado.confirmacion?.en != actual) estado.descartarConfirmacion()
     }
 
     TemaDeBolsillo(oscuro = oscuro) {
@@ -47,20 +61,39 @@ fun AppBolsillo(
                 resumen = resumen,
                 mes = mesDePantalla,
                 hoy = hoy,
-                confirmacion = estado.confirmacion,
+                confirmacion = confirmacion,
                 alRegistrar = registrar,
                 alDeshacer = estado::deshacer,
                 alIr = irA,
+                alEditar = editar,
+                alBorrar = borrar,
             )
             Pantalla.REGISTRO -> RegistroPantalla(
                 hoy = hoy,
+                editando = estado.editando,
                 alGuardar = { tipo, monto, categoria ->
-                    estado.registrar(tipo, monto, categoria)
-                    navegacion.ir(Pantalla.INICIO)
+                    if (estado.editando != null) {
+                        // Vuelve a donde se abrió el movimiento y deja ahí la confirmación.
+                        navegacion.volver()
+                        estado.guardarEdicion(tipo, monto, categoria, en = navegacion.actual)
+                    } else {
+                        estado.registrar(tipo, monto, categoria)
+                        navegacion.ir(Pantalla.INICIO)
+                    }
                 },
                 alCancelar = { navegacion.volver() },
             )
-            Pantalla.HISTORIAL -> HistorialPantalla(resumen, mesDePantalla, hoy, registrar, irA)
+            Pantalla.HISTORIAL -> HistorialPantalla(
+                resumen = resumen,
+                mes = mesDePantalla,
+                hoy = hoy,
+                alRegistrar = registrar,
+                alIr = irA,
+                confirmacion = confirmacion,
+                alDeshacer = estado::deshacer,
+                alEditar = editar,
+                alBorrar = borrar,
+            )
             Pantalla.RESUMEN -> ResumenPantalla(
                 resumen = resumen,
                 serie = remember(resumen, hoy) { estado.gastoAcumulado(resumen) },

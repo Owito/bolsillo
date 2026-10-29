@@ -62,12 +62,12 @@ import com.owito.bolsillo.dominio.EstadoDelTope
 import com.owito.bolsillo.dominio.Mes
 import com.owito.bolsillo.dominio.Movimiento
 import com.owito.bolsillo.dominio.MovimientosDelDia
-import com.owito.bolsillo.dominio.Registro
 import com.owito.bolsillo.dominio.TipoDeMovimiento
 import com.owito.bolsillo.dominio.TotalPorCategoria
 import com.owito.bolsillo.dominio.agruparPorDia
 import com.owito.bolsillo.dominio.enBogota
 import com.owito.bolsillo.ui.Formato
+import com.owito.bolsillo.ui.TextosDeMovimiento
 import com.owito.bolsillo.ui.TextosDeTope
 import com.owito.bolsillo.ui.tema.Bolsillo
 import com.owito.bolsillo.ui.tema.Formas
@@ -203,22 +203,44 @@ fun BotonDeTexto(texto: String, alTocar: () -> Unit, modifier: Modifier = Modifi
     }
 }
 
-/** El botón principal a todo el ancho ("Guardar tope"): 56 dp, el verde de la acción, sin sombra. */
+/**
+ * El botón a todo el ancho, de 56 dp y sin sombra: el principal ("Guardar tope", "Editar") en el verde de
+ * la acción; con [destructivo] ("Borrar"), con contorno y texto en `fallo` sobre la superficie, para que
+ * no se confunda con el principal aunque esté en la misma hoja (D-56). Con [descripcion], el lector de
+ * pantalla oye algo más preciso que el texto.
+ */
 @Composable
-fun BotonPrincipal(texto: String, alTocar: () -> Unit, modifier: Modifier = Modifier) {
+fun BotonPrincipal(
+    texto: String,
+    alTocar: () -> Unit,
+    modifier: Modifier = Modifier,
+    destructivo: Boolean = false,
+    descripcion: String? = null,
+) {
     val colores = Bolsillo.colores
+    val forma = if (destructivo) {
+        Modifier.background(colores.superficie).border(Medidas.borde * 2, colores.fallo, Formas.control)
+    } else {
+        Modifier.background(colores.accion)
+    }
     Box(
         modifier = modifier
             .fillMaxWidth()
             .heightIn(min = Medidas.accion)
             .anilloDeFoco(Medidas.radioControl)
             .clip(Formas.control)
-            .background(colores.accion)
+            .then(forma)
             .clickable(role = Role.Button, onClick = alTocar)
+            .then(if (descripcion != null) Modifier.semantics { contentDescription = descripcion } else Modifier)
             .padding(horizontal = Medidas.e4),
         contentAlignment = Alignment.Center,
     ) {
-        Text(texto, style = Bolsillo.tipografia.boton, color = colores.sobreAccion, textAlign = TextAlign.Center)
+        Text(
+            texto,
+            style = Bolsillo.tipografia.boton,
+            color = if (destructivo) colores.fallo else colores.sobreAccion,
+            textAlign = TextAlign.Center,
+        )
     }
 }
 
@@ -537,19 +559,30 @@ private fun PanelDelMes(panel: Panel, acomodo: Acomodo, modifier: Modifier) {
  * Un movimiento: el icono de su categoría, el nombre, "Gasto · 9:48" debajo y el monto a la
  * derecha con su signo. El ingreso va en verde con +; el gasto en tinta con −. El color nunca va
  * solo: el signo y la palabra dicen lo mismo.
+ *
+ * Con [alTocar] toda la fila (64 dp de alto) es un botón que abre el detalle del movimiento (HU-010); el
+ * lector de pantalla la lee entera y dice qué hace al tocarla.
  */
 @Composable
-fun FilaDeMovimiento(movimiento: Movimiento) {
+fun FilaDeMovimiento(movimiento: Movimiento, alTocar: (() -> Unit)? = null) {
     val colores = Bolsillo.colores
     val tipo = Bolsillo.tipografia
     val rotulo = (if (movimiento.esIngreso) "Ingreso" else "Gasto") + " · " + Formato.hora(movimiento.instante.enBogota())
+    val alTocarla = if (alTocar != null) {
+        Modifier
+            .anilloDeFoco(Medidas.radioControl)
+            .clip(Formas.control)
+            .clickable(role = Role.Button, onClickLabel = TextosDeMovimiento.VER_DETALLE, onClick = alTocar)
+    } else {
+        Modifier.semantics(mergeDescendants = true) {}
+    }
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .heightIn(min = Medidas.fila)
-            .padding(vertical = Medidas.e2)
             .testTag(MarcasDePiezas.fila(movimiento))
-            .semantics(mergeDescendants = true) {},
+            .then(alTocarla)
+            .padding(vertical = Medidas.e2),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Medidas.e3),
     ) {
@@ -574,9 +607,16 @@ fun FilaDeMovimiento(movimiento: Movimiento) {
  * Los movimientos agrupados por día de Bogotá, del más reciente al más antiguo (`agruparPorDia`):
  * la cabecera del día ("Hoy", "Ayer", "Martes 27") y una tarjeta con sus filas. Con [conTotal] la
  * cabecera lleva lo que entró y lo que salió ese día entre las filas que se ven, nunca el neto (D-35).
+ * Con [alTocar], tocar una fila abre el detalle de ese movimiento (HU-010).
  */
 @Composable
-fun MovimientosPorDia(movimientos: List<Movimiento>, hoy: LocalDate, conDiaDeLaSemana: Boolean = false, conTotal: Boolean = false) {
+fun MovimientosPorDia(
+    movimientos: List<Movimiento>,
+    hoy: LocalDate,
+    conDiaDeLaSemana: Boolean = false,
+    conTotal: Boolean = false,
+    alTocar: ((Movimiento) -> Unit)? = null,
+) {
     Column(verticalArrangement = Arrangement.spacedBy(Medidas.e4)) {
         agruparPorDia(movimientos).forEach { dia ->
             Column {
@@ -588,7 +628,7 @@ fun MovimientosPorDia(movimientos: List<Movimiento>, hoy: LocalDate, conDiaDeLaS
                 Tarjeta(relleno = PaddingValues(horizontal = Medidas.e4, vertical = Medidas.e1)) {
                     dia.movimientos.forEachIndexed { i, movimiento ->
                         if (i > 0) Divisor()
-                        FilaDeMovimiento(movimiento)
+                        FilaDeMovimiento(movimiento, alTocar?.let { { it(movimiento) } })
                     }
                 }
             }
@@ -888,18 +928,16 @@ fun EstadoVacio(titulo: String, texto: String, senalaRegistrar: Boolean = true, 
 }
 
 /**
- * La confirmación de un registro con "Deshacer" (D-06). No se va sola: queda hasta la siguiente
- * acción (D-23), para que nadie se quede sin tiempo de leerla. Si el gasto pasó el tope de su
- * categoría por primera vez en el mes, debajo va el aviso ("Mercado: llevas $ 642.300 de $ 600.000"):
- * el gasto ya está guardado, el aviso solo informa y no pide nada (I-04). Todo es una región viva, así
- * que el lector de pantalla dice las dos cosas.
+ * La confirmación con "Deshacer" de lo que se acaba de hacer: registrar (D-06), editar o borrar un
+ * movimiento (HU-010). No se va sola: queda hasta la siguiente acción (D-23), para que nadie se quede sin
+ * tiempo de leerla. Si un gasto pasó el tope de su categoría por primera vez en el mes, debajo va el
+ * [aviso] ("Mercado: llevas $ 642.300 de $ 600.000"): el gasto ya está guardado, el aviso solo informa y
+ * no pide nada (I-04). Todo es una región viva, así que el lector de pantalla dice las dos cosas; con
+ * [descripcionDeDeshacer] oye además qué deshace ("Deshacer el borrado").
  */
 @Composable
-fun ConfirmacionDeRegistro(registro: Registro, alDeshacer: () -> Unit) {
+fun ConfirmacionConDeshacer(texto: String, aviso: EstadoDelTope?, alDeshacer: () -> Unit, descripcionDeDeshacer: String? = null) {
     val colores = Bolsillo.colores
-    val movimiento = registro.movimiento
-    val texto = (if (movimiento.esIngreso) "Ingreso" else "Gasto") +
-        " de ${Formato.pesos(movimiento.monto.pesos)} en ${movimiento.categoria.nombre} guardado."
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -916,9 +954,8 @@ fun ConfirmacionDeRegistro(registro: Registro, alDeshacer: () -> Unit) {
         ) {
             Icon(Iconos.check, contentDescription = null, tint = colores.accion, modifier = Modifier.size(Medidas.iconoChico))
             Text(texto, style = Bolsillo.tipografia.cuerpo, color = colores.tinta, modifier = Modifier.weight(1f).padding(vertical = Medidas.e2))
-            BotonDeTexto("Deshacer", alDeshacer)
+            BotonDeTexto("Deshacer", alDeshacer, descripcion = descripcionDeDeshacer)
         }
-        val aviso = registro.aviso
         if (aviso != null) {
             AvisoDeTope(TextosDeTope.aviso(aviso), Modifier.padding(end = Medidas.e3, bottom = Medidas.e2))
         }

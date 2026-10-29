@@ -20,13 +20,16 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import com.owito.bolsillo.dominio.GastoAcumulado
+import com.owito.bolsillo.dominio.Movimiento
 import com.owito.bolsillo.dominio.ResumenDelMes
+import com.owito.bolsillo.ui.Confirmacion
 import com.owito.bolsillo.ui.Formato
 import com.owito.bolsillo.ui.Pantalla
 import com.owito.bolsillo.ui.componentes.AccionDelMuelle
 import com.owito.bolsillo.ui.componentes.BarraDeCategoria
 import com.owito.bolsillo.ui.componentes.BotonRegistrar
 import com.owito.bolsillo.ui.componentes.CabeceraDePantalla
+import com.owito.bolsillo.ui.componentes.ConfirmacionConDeshacer
 import com.owito.bolsillo.ui.componentes.EstadoVacio
 import com.owito.bolsillo.ui.componentes.FiltroEnChips
 import com.owito.bolsillo.ui.componentes.FranjaDeFlujo
@@ -41,7 +44,7 @@ import com.owito.bolsillo.ui.componentes.bordeSuperior
 import com.owito.bolsillo.ui.componentes.conTope
 import com.owito.bolsillo.ui.tema.Bolsillo
 import com.owito.bolsillo.ui.tema.Medidas
-import com.owito.bolsillo.ui.tema.Movimiento
+import com.owito.bolsillo.ui.tema.Movimiento as Mov
 import com.owito.bolsillo.ui.tema.TipografiaDeBolsillo
 import kotlinx.datetime.LocalDate
 
@@ -52,8 +55,20 @@ object MarcasDeSecciones {
     const val SIN_GASTOS = "resumen-sin-gastos"
 }
 
-/** El muelle de las secciones: Registrar anclado a la derecha y la barra de navegación. */
-internal fun MuelleDeSeccion(actual: Pantalla, alRegistrar: () -> Unit, alIr: (Pantalla) -> Unit): @Composable ColumnScope.() -> Unit = {
+/**
+ * El muelle de Inicio y de las secciones: la confirmación con Deshacer si hay una para esta pantalla,
+ * Registrar anclado a la derecha y la barra de navegación.
+ */
+internal fun MuelleDeSeccion(
+    actual: Pantalla,
+    alRegistrar: () -> Unit,
+    alIr: (Pantalla) -> Unit,
+    confirmacion: Confirmacion? = null,
+    alDeshacer: () -> Unit = {},
+): @Composable ColumnScope.() -> Unit = {
+    if (confirmacion != null) {
+        ConfirmacionConDeshacer(confirmacion.texto, confirmacion.aviso, alDeshacer, confirmacion.descripcionDeDeshacer)
+    }
     AccionDelMuelle { BotonRegistrar(alRegistrar) }
     BarraDeLaApp(actual, alIr)
 }
@@ -79,6 +94,9 @@ enum class FiltroDeHistorial(val rotulo: String) {
  * Ingresos y los movimientos del mes agrupados por día de Bogotá, del más reciente al más antiguo.
  * Cada día dice lo que entró y lo que salió entre las filas que se ven (D-35): con el filtro de
  * gastos, solo lo que salió. Un mes sin movimientos lo dice.
+ *
+ * Tocar un movimiento abre su hoja de detalle para editarlo o borrarlo (HU-010); después de editar o
+ * borrar se vuelve aquí, con la confirmación y Deshacer en el muelle.
  */
 @Composable
 fun HistorialPantalla(
@@ -87,9 +105,14 @@ fun HistorialPantalla(
     hoy: LocalDate,
     alRegistrar: () -> Unit,
     alIr: (Pantalla) -> Unit,
+    confirmacion: Confirmacion? = null,
+    alDeshacer: () -> Unit = {},
+    alEditar: (Movimiento) -> Unit = {},
+    alBorrar: (Movimiento) -> Unit = {},
 ) {
     var filtro by remember { mutableStateOf(FiltroDeHistorial.TODOS) }
-    MarcoDePantalla(muelle = MuelleDeSeccion(Pantalla.HISTORIAL, alRegistrar, alIr)) {
+    var detalleDe by remember { mutableStateOf<Movimiento?>(null) }
+    MarcoDePantalla(muelle = MuelleDeSeccion(Pantalla.HISTORIAL, alRegistrar, alIr, confirmacion, alDeshacer)) {
         val colores = Bolsillo.colores
         CabeceraDeSeccion("Historial", mes)
         Tarjeta {
@@ -109,8 +132,17 @@ fun HistorialPantalla(
             }
             Text("No hay $que en ${Formato.mesEnFrase(resumen.mes)}.", style = Bolsillo.tipografia.cuerpo, color = colores.tintaSuave)
         } else {
-            MovimientosPorDia(visibles, hoy, conDiaDeLaSemana = true, conTotal = true)
+            MovimientosPorDia(visibles, hoy, conDiaDeLaSemana = true, conTotal = true, alTocar = { detalleDe = it })
         }
+    }
+    detalleDe?.let { movimiento ->
+        HojaDelMovimiento(
+            movimiento = movimiento,
+            hoy = hoy,
+            alEditar = { alEditar(movimiento) },
+            alBorrar = { alBorrar(movimiento) },
+            alCerrar = { detalleDe = null },
+        )
     }
 }
 
@@ -135,7 +167,7 @@ fun ResumenPantalla(
 ) {
     val crecimiento = remember { Animatable(0f) }
     LaunchedEffect(Unit) {
-        crecimiento.animateTo(1f, tween(Movimiento.GRAFICO, easing = Movimiento.estandar))
+        crecimiento.animateTo(1f, tween(Mov.GRAFICO, easing = Mov.estandar))
     }
     MarcoDePantalla(muelle = MuelleDeSeccion(Pantalla.RESUMEN, alRegistrar, alIr)) {
         val colores = Bolsillo.colores

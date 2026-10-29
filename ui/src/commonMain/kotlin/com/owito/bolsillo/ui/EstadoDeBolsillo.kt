@@ -5,9 +5,12 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import com.owito.bolsillo.dominio.Borrado
 import com.owito.bolsillo.dominio.Categoria
 import com.owito.bolsillo.dominio.ConsultarMes
+import com.owito.bolsillo.dominio.CorregirMovimiento
 import com.owito.bolsillo.dominio.Dinero
+import com.owito.bolsillo.dominio.Edicion
 import com.owito.bolsillo.dominio.EstadoDelTope
 import com.owito.bolsillo.dominio.FijarTope
 import com.owito.bolsillo.dominio.GastoAcumulado
@@ -37,10 +40,43 @@ class DependenciasDeBolsillo(
 )
 
 /**
- * El estado de la app: registra, deshace, entrega el resumen de cualquier mes, fija y quita topes
- * (HU-006) y guarda el mes que se está mirando, uno solo para Inicio y las secciones (HU-004). Las
- * lecturas y escrituras son síncronas sobre los puertos (una base local pequeña); cada cambio sube
- * [version] para que las pantallas vuelvan a leer.
+ * Lo que se acaba de hacer y todavía se puede deshacer: registrar (D-06), editar o borrar un movimiento
+ * (HU-010). Se muestra en el muelle de la pantalla [en] (Inicio tras registrar; Inicio o Historial, de
+ * donde se abrió el movimiento, tras editar o borrar) y se descarta al ir a otra (D-23, D-57).
+ */
+sealed interface Confirmacion {
+    val en: Pantalla
+    val texto: String
+    val descripcionDeDeshacer: String
+
+    /** Si un gasto pasó el tope de su categoría por primera vez en el mes: el aviso que acompaña. */
+    val aviso: EstadoDelTope?
+
+    data class DeRegistro(val registro: Registro) : Confirmacion {
+        override val en: Pantalla get() = Pantalla.INICIO
+        override val texto: String get() = TextosDeMovimiento.guardado(registro.movimiento)
+        override val descripcionDeDeshacer: String get() = TextosDeMovimiento.DESHACER_REGISTRO
+        override val aviso: EstadoDelTope? get() = registro.aviso
+    }
+
+    data class DeEdicion(val edicion: Edicion, override val en: Pantalla) : Confirmacion {
+        override val texto: String get() = TextosDeMovimiento.editado(edicion.despues)
+        override val descripcionDeDeshacer: String get() = TextosDeMovimiento.DESHACER_CAMBIOS
+        override val aviso: EstadoDelTope? get() = edicion.aviso
+    }
+
+    data class DeBorrado(val borrado: Borrado, override val en: Pantalla) : Confirmacion {
+        override val texto: String get() = TextosDeMovimiento.borrado(borrado.antes)
+        override val descripcionDeDeshacer: String get() = TextosDeMovimiento.DESHACER_BORRADO
+        override val aviso: EstadoDelTope? get() = null
+    }
+}
+
+/**
+ * El estado de la app: registra, corrige (edita y borra, HU-010), deshace, entrega el resumen de
+ * cualquier mes, fija y quita topes (HU-006) y guarda el mes que se está mirando, uno solo para Inicio
+ * y las secciones (HU-004). Las lecturas y escrituras son síncronas sobre los puertos (una base local
+ * pequeña); cada cambio sube [version] para que las pantallas vuelvan a leer.
  *
  * El mes elegido vive en memoria, como la navegación: al abrir la app de nuevo se vuelve al mes
  * actual (D-36).
@@ -48,18 +84,20 @@ class DependenciasDeBolsillo(
 @Stable
 class EstadoDeBolsillo(private val dependencias: DependenciasDeBolsillo) {
     private val registrarMovimiento = RegistrarMovimiento(dependencias.repositorio, dependencias.topes, dependencias.reloj, dependencias.ids)
+    private val corregirMovimiento = CorregirMovimiento(dependencias.repositorio, dependencias.topes, dependencias.reloj)
     private val consultarMes = ConsultarMes(dependencias.repositorio)
     private val fijarTope = FijarTope(dependencias.topes)
 
-    /** Sube con cada registro, deshacer o cambio de tope. */
+    /** Sube con cada registro, corrección, deshacer o cambio de tope. */
     var version by mutableIntStateOf(0)
         private set
 
-    /**
-     * El registro recién hecho, mientras se ofrece "Deshacer": el movimiento y, si pasó el tope de su
-     * categoría por primera vez en el mes, el aviso que se muestra con la confirmación.
-     */
-    var confirmacion by mutableStateOf<Registro?>(null)
+    /** Lo recién hecho, mientras se ofrece "Deshacer", con el aviso del tope si lo hubo. */
+    var confirmacion by mutableStateOf<Confirmacion?>(null)
+        private set
+
+    /** El movimiento que Registro está editando; `null` cuando Registro es para uno nuevo. */
+    var editando by mutableStateOf<Movimiento?>(null)
         private set
 
     /** El mes anterior al actual que se eligió con las flechas; `null` es el mes actual. */
@@ -103,21 +141,48 @@ class EstadoDeBolsillo(private val dependencias: DependenciasDeBolsillo) {
     fun gastoAcumulado(resumen: ResumenDelMes): GastoAcumulado =
         GastoAcumulado.de(resumen.mes, resumen.movimientos, dependencias.reloj.ahora())
 
+    /** Prepara Registro: para un movimiento nuevo ([movimiento] `null`) o para editar [movimiento]. */
+    fun abrirRegistro(movimiento: Movimiento?) {
+        editando = movimiento
+    }
+
     /**
      * Registra con la hora del reloj, así que el movimiento cae en el mes actual: si se estaba
      * mirando un mes anterior, se vuelve al actual para que se vea lo que cambió (D-37).
      */
     fun registrar(tipo: TipoDeMovimiento, monto: Dinero, categoria: Categoria): Movimiento {
         val registro = registrarMovimiento.registrar(tipo, monto, categoria)
-        confirmacion = registro
+        confirmacion = Confirmacion.DeRegistro(registro)
         elegido = null
         version++
         return registro.movimiento
     }
 
+    /**
+     * Guarda la edición del movimiento que Registro tenía cargado (HU-010). El movimiento conserva su
+     * instante, así que sigue en su mes: el mes que se mira no cambia. La confirmación va en [en].
+     */
+    fun guardarEdicion(tipo: TipoDeMovimiento, monto: Dinero, categoria: Categoria, en: Pantalla) {
+        val original = editando ?: return
+        val edicion = corregirMovimiento.editar(original.id, tipo, monto, categoria)
+        editando = null
+        confirmacion = Confirmacion.DeEdicion(edicion, en)
+        version++
+    }
+
+    /** Borra [movimiento] sin pedir confirmación (D-28) y ofrece Deshacer en el muelle de [en]. */
+    fun borrar(movimiento: Movimiento, en: Pantalla) {
+        confirmacion = Confirmacion.DeBorrado(corregirMovimiento.borrar(movimiento.id), en)
+        version++
+    }
+
+    /** Deshace lo recién hecho: quita el registro, devuelve el movimiento editado o el borrado, idéntico. */
     fun deshacer() {
-        val recien = confirmacion ?: return
-        registrarMovimiento.deshacer(recien.movimiento)
+        when (val hecha = confirmacion ?: return) {
+            is Confirmacion.DeRegistro -> registrarMovimiento.deshacer(hecha.registro.movimiento)
+            is Confirmacion.DeEdicion -> corregirMovimiento.deshacer(hecha.edicion)
+            is Confirmacion.DeBorrado -> corregirMovimiento.deshacer(hecha.borrado)
+        }
         confirmacion = null
         version++
     }

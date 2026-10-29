@@ -51,6 +51,39 @@ class LogicaDeInterfazTest {
     }
 
     @Test
+    fun unMontoCargadoSeReemplazaConLaPrimeraTeclaYBorrarLoVacia() {
+        // HU-010 y la hoja del tope (D-48, D-58): 18.500 cargado y luego 1, 5, 8, 0, 0 da 15.800, no 1.850.015.800.
+        val cargado = MontoEnEdicion.cargado(Dinero(18_500))
+        assertEquals(Dinero(18_500), cargado.dinero, "Sin tocar, guarda el de antes")
+        var monto = cargado
+        listOf("1", "5", "8", "0", "0").forEach { monto = monto.tecla(it) }
+        assertEquals(MontoEnEdicion("15800"), monto)
+        assertTrue(cargado.borrar().vacio)
+        assertNull(cargado.borrar().dinero)
+        assertTrue(cargado.tecla("0").vacio, "Un cero sobre el cargado lo deja vacío")
+        assertEquals("2000", cargado.insertar("2000").digitos, "Escribir de una vez también lo reemplaza")
+        assertEquals("185002", MontoEnEdicion("18500").insertar("2").digitos)
+        assertEquals("1850", cargado.tecla("9").borrar().tecla("1850").digitos)
+    }
+
+    @Test
+    fun cuandoDiceHoyAyerOLaFechaYElAnioSiNoEsEste() {
+        val hoy = LocalDate(2026, 10, 29)
+        fun en(anio: Int, mes: Int, dia: Int, hora: Int, minuto: Int) = Movimiento(
+            "m", TipoDeMovimiento.GASTO, Dinero(18_500), Categoria.TRANSPORTE, LocalDateTime(anio, mes, dia, hora, minuto).toInstant(ZONA_BOGOTA),
+        )
+        assertEquals("Gasto · hoy, jueves 29 de octubre, 9:48", TextosDeMovimiento.cuando(en(2026, 10, 29, 9, 48), hoy))
+        assertEquals("Gasto · ayer, miércoles 28 de octubre, 23:30", TextosDeMovimiento.cuando(en(2026, 10, 28, 23, 30), hoy))
+        assertEquals("Gasto · martes 27 de octubre, 8:15", TextosDeMovimiento.cuando(en(2026, 10, 27, 8, 15), hoy))
+        assertEquals("Gasto · miércoles 31 de diciembre de 2025, 23:59", TextosDeMovimiento.cuando(en(2025, 12, 31, 23, 59), hoy))
+        assertEquals("Hoy, 29 oct · 9:48", TextosDeMovimiento.fechaCorta(en(2026, 10, 29, 9, 48), hoy))
+        assertEquals("31 dic 2025 · 23:59", TextosDeMovimiento.fechaCorta(en(2025, 12, 31, 23, 59), hoy))
+        assertEquals("Editar gasto", TextosDeMovimiento.tituloDeEdicion(TipoDeMovimiento.GASTO))
+        assertEquals("Editar ingreso", TextosDeMovimiento.tituloDeEdicion(TipoDeMovimiento.INGRESO))
+        assertEquals("Movimiento borrado: gasto de ${Formato.pesos(18_500)} en Transporte.", TextosDeMovimiento.borrado(en(2026, 10, 29, 9, 48)))
+    }
+
+    @Test
     fun elMontoEscritoDeUnaVezSeQuedaConLosDigitos() {
         assertEquals("18500", MontoEnEdicion.desdeTexto("$ 18.500").digitos)
         assertEquals("", MontoEnEdicion.desdeTexto("0,00").digitos)

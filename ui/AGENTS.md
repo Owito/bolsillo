@@ -36,6 +36,15 @@ Historial, Categorías, Resumen).
   naranja con su marca y el lenguaje) y los pares nuevos de `ContrasteTest`.
 - D-41 y D-42: al recrear la actividad (cambio del tamaño de letra) ninguna pantalla abre desplazada: el
   desplazamiento del marco vive en memoria, como la navegación. Prueba: `RecrearLaActividadTest`.
+- HU-010 (RF-09, D-53 a D-58): tocar una fila de movimiento (en Historial o en Inicio, la misma pieza)
+  abre la hoja de detalle, una hoja modal como la del tope, con "Editar" y, al final y separado por 24 dp
+  o más, "Borrar" con contorno en `fallo`. Editar abre Registro en modo edición ("Editar gasto", tipo y
+  monto cargados, el monto seleccionado, la fecha que no cambia y la categoría actual marcada); tocar una
+  categoría guarda, como al registrar (D-06), y vuelve a la pantalla de origen. Borrar no pide
+  confirmación. Las dos dejan en el muelle de esa pantalla la confirmación con Deshacer, que devuelve el
+  movimiento idéntico. Los textos viven en `TextosDeMovimiento`. Pruebas: `EditarYBorrarTest` (un caso por
+  escenario de HU-010, Inicio, cerrar sin guardar, el aviso del tope, objetivos de 48 dp y letra al 130 %
+  a 360 dp sin recortes) y los pares nuevos de `ContrasteTest`.
 
 ## Qué hay
 
@@ -45,16 +54,18 @@ Historial, Categorías, Resumen).
   `Movimiento` y `TemaDeBolsillo`.
 - `AppBolsillo` (raíz), `Navegacion` (pila propia, sin librería), `EstadoDeBolsillo` y
   `DependenciasDeBolsillo` (lo que las apps inyectan: movimientos, topes, reloj e identificadores),
-  `MontoEnEdicion`, `Formato` y `TextosDeTope`.
-- `pantallas/`: Inicio (con su estado vacío), Registro, Historial, Categorías (con la hoja del tope, una
-  hoja modal de Material 3) y Resumen.
+  `Confirmacion` (lo que se puede deshacer y en qué pantalla se muestra), `MontoEnEdicion` (con el monto
+  cargado como seleccionado), `Formato`, `TextosDeTope` y `TextosDeMovimiento`.
+- `pantallas/`: Inicio (con su estado vacío), Registro (también en modo edición), Historial, Categorías
+  (con la hoja del tope, una hoja modal de Material 3), Resumen y `HojaDelMovimiento`.
 - `componentes/`: iconos propios (de `docs/diseno/mockups/cuenta-clara/iconos.svg`, prueba
   `IconosTest`), `MarcoDePantalla`, `BotonRegistrar`, `BarraDeNavegacion` y las piezas: tarjeta del
   mes, selector de mes (`SelectorDeMes` con `MesDePantalla`), chip de categoría, fila de movimiento,
   movimientos por día, barra de categoría (con su crecimiento), franja de Entró y Salió, selector
-  Gasto o Ingreso, filtro en chips, teclado numérico, estado vacío, la confirmación con Deshacer y el
-  gasto día a día (`GastoDiaADia`, dibujado con `Canvas`). Para los topes: `BarraDelTope`, `AvisoDeTope`,
-  `BotonPrincipal`, y en `Monto.kt` la línea del monto y su aviso, que comparten Registro y la hoja.
+  Gasto o Ingreso, filtro en chips, teclado numérico, estado vacío, la confirmación con Deshacer
+  (`ConfirmacionConDeshacer`) y el gasto día a día (`GastoDiaADia`, dibujado con `Canvas`). Para los topes:
+  `BarraDelTope`, `AvisoDeTope`, `BotonPrincipal` (también destructivo, para Borrar), y en `Monto.kt` la
+  línea del monto y su aviso, que comparten Registro y la hoja.
 
 ## Qué no se hace aquí
 
