@@ -28,7 +28,7 @@ no, ¿qué estorba?
 
 | Componente | Veredicto | Capa | Obstáculos propios |
 |---|---|---|---|
-| `dominio` | **Reemplazable**, por demostrar con el borrado real del paso 6 | rápida en código; sus reglas son lentas porque cambian por intención, no por implementación | 3 |
+| `dominio` | **Reemplazable**, por demostrar con el borrado real del paso 6 | rápida en código; sus reglas son lentas porque cambian por intención, no por implementación | 3 (O-01 resuelto) |
 | `datos` | **Reemplazable si se conserva `datos/schemas/`**; el esquema exportado es capa lenta | lenta: el esquema y el archivo viven en los teléfonos instalados | 2 |
 | `ui` (pantallas) | **Parece reemplazable** | rápida | 6 |
 | tema y tokens (`ui/.../tema`) | **Reemplazable** | rápida: la fuente es `docs/diseno/tokens/cuenta-clara.json` | 1 |
@@ -65,7 +65,7 @@ obstáculo O-02: su contrato público escrito fuera del código.
 | Intención | ✅ | `intencion.md:13-40` (I-01 a I-04) e I-06 (`:51-56`); `dominio/AGENTS.md:6-29` ancla cada invariante a su prueba |
 | Compilación | ✅ | `dominio/build.gradle.kts:29-34`: el módulo no declara Room, Compose ni corrutinas; solo `kotlinx-datetime` como `api` (D-13) |
 | Evaluaciones | ✅ | 94 casos en `dominio/src/commonTest`, en verde hoy; escenarios de HU uno por prueba (D-40, D-51, D-60) y propiedades con semilla 20261029 contra reglas escritas aparte (`PropiedadesDeLosTopesTest`, `PropiedadesDeLasCorreccionesTest`); corren también en el simulador de iOS (run 40945814306). Mutaciones comprobadas a mano en D-45 y D-53 |
-| Procedencia | ⚠️ | cada número tiene su porqué (D-07 doce dígitos, D-10 restos mayores, D-43 cruce estricto, D-46 porcentaje entero), pero el código cita RF-05, RF-07, RF-08 y RF-09 (`dominio/AGENTS.md:14`, `:17`; `Tope.kt:6`; `PorDia.kt:8`, `:30`; `Correcciones.kt:41`) y ningún archivo los define (`git log --all -S "RF-01"` vacío) |
+| Procedencia | ✅ | cada número tiene su porqué (D-07 doce dígitos, D-10 restos mayores, D-43 cruce estricto, D-46 porcentaje entero); las citas RF-05, RF-07, RF-08 y RF-09 del código (`dominio/AGENTS.md:14`, `:17`; `Tope.kt:6`; `PorDia.kt:8`, `:30`; `Correcciones.kt:41`) son las de la Tabla 3 del documento de diseño de la Entrega 1, fuera del repositorio, y `spec.md` las traza a sus FR (O-01, resuelto) |
 | Ritmo | ✅ | capa rápida: sin datos propios; lo lento son sus reglas, que entran por `intencion.md` (AGENTS.md:9-10) |
 | Borrado | ✅ | los dependientes son `datos` (5 archivos) y `ui` (25 archivos); una dependencia rota se ve al compilar porque son tipos de Kotlin |
 | Compactación | ✅ | no arrastra formatos viejos; `ConsultarMes` y los repositorios en memoria se usan en pruebas y en `ui` |
@@ -88,9 +88,12 @@ obstáculo O-02: su contrato público escrito fuera del código.
 
 ### Obstáculos
 
-1. **O-01** · procedencia · RF-05, RF-07, RF-08 y RF-09 se citan sin definición versionada → la spec define los
-   FR y deja una tabla de equivalencia (🟡 inferida de dónde aparece cada cita); después, reemplazar las citas
-   en comentarios y guías. Dueño: Carlos.
+1. **O-01** · procedencia · ✅ resuelto el 2026-10-29. RF-05, RF-07, RF-08 y RF-09 son los de la Tabla 3
+   ("Requerimientos Funcionales", RF-01 a RF-11) del documento de diseño de la Entrega 1
+   (`C:/Users/fgogu/poli-pm-proyecto1/Bolsillo_Proyecto1_Documento_de_diseno.docx`, generado por
+   `build_proyecto1.py`, `TABLA_RF` en sus líneas 488 a 513). Como ese documento vive fuera del repositorio, la
+   sección "Trazabilidad con el documento de diseño" de `spec.md` es su copia versionada: RF, FR, historia y HU.
+   Dueño: Carlos.
 2. **O-02** · frontera · el contrato público (29 símbolos que importan `datos` y `ui`) solo existe en el código →
    escribir `contracts/dominio.md` antes del paso 6; sin eso, regenerar obliga a adivinar nombres y firmas.
    Dueño: Carlos.
@@ -261,7 +264,7 @@ obstáculo O-02: su contrato público escrito fuera del código.
   `cuenta-clara/inicio-texto-130-claro.png`, `cuenta-clara/historial-texto-130-claro.png`,
   `topes/categorias-texto-130-claro.png`, `historias/resumen-octubre-texto-130-claro.png`); de las demás se usa lo
   que anota la bitácora.
-- No se encontró dónde se definieron RF-05, RF-07, RF-08 y RF-09: ni en el repositorio (`git grep -n "RF-0"`) ni
-  en el historial (`git log --all -S "RF-01"`) ni en el espacio de gestión; 🟡 probablemente en el documento de
-  diseño del Proyecto 1, que no se localizó.
+- Durante la auditoría no se encontró dónde se definieron RF-05, RF-07, RF-08 y RF-09 (ni en el repositorio ni en
+  su historial). ✅ Resuelto después: son los de la Tabla 3 del documento de diseño de la Entrega 1, leídos en
+  `build_proyecto1.py:488-513` (O-01).
 - Qué hace Android con el respaldo por defecto (O-13) no se verificó en esta sesión.

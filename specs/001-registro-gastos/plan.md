@@ -83,7 +83,7 @@ hojas modales.
 | F-11 | Escenarios de HU-002 y HU-005 con sus cifras | `descubrimiento.md:986`, `:989`; spec US2 escenario 2 y US5 escenario 2 | nada | casos con 1.054.700 + 500.000 = 1.554.700 y 84.500 + 120.000 = 204.500, en verde |
 | F-12 | Umbral de I-08 | spec SC-007 (`NEEDS CLARIFICATION`); O-18 | teléfono de pruebas | medición con `am start -W` en el teléfono, umbral escrito en `intencion.md` y en SC-007 |
 | F-13 | Pesos sin centavos | spec FR-004 (`NEEDS CLARIFICATION`); O-19 | Grupo 7 | respuesta del grupo anotada en `intencion.md` (I-03) y en la bitácora |
-| F-14 | Documentos que ya no dicen la verdad y citas RF sin definir | O-01, O-17 | nada | `README.md`, `docs/PLAN.md`, `docs/PLAN-PASO2-construir.md` y `settings.gradle.kts:30` al día; capturas viejas del Historial marcadas como históricas; citas RF-0X cambiadas por FR-0XX |
+| F-14 | Documentos que ya no dicen la verdad | O-17 (O-01 resuelto) | nada | `README.md`, `docs/PLAN.md`, `docs/PLAN-PASO2-construir.md` y `settings.gradle.kts:30` al día; capturas viejas del Historial marcadas como históricas; las citas RF-NN del código coinciden con la trazabilidad de `spec.md` |
 | F-15 | API obsoleta en las pruebas de `ui` | O-10 | nada | 0 avisos de obsolescencia al compilar las pruebas y las 88 de `ui` en verde |
 | F-16 | Huella de las fuentes empaquetadas | O-12 | nada | una prueba compara el SHA-256 de los cuatro `.ttf` con D-30 |
 | F-17 | Pasos manuales de `app/android` como evaluaciones repetibles | O-16 | emulador | Atrás del sistema, iconos de las barras al cambiar de tema y una sola apertura de la base, con sus pasos de `adb` y su resultado en `evals.md` |

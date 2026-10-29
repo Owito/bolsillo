@@ -126,7 +126,7 @@ escribe código hasta tenerlas.
 
 - [ ] T025 [P] Aplicar la política de T004 en `app/android/build.gradle.kts:41` y dejar el APK de la entrega instalable encima de la anterior (F-04; depende de T004)
 - [ ] T026 [P] Poner al día `README.md:10-13`, `docs/PLAN.md:20-21`, `docs/PLAN-PASO2-construir.md:5` y el comentario de `settings.gradle.kts:30`; marcar como históricas las capturas `specs/001-registro-gastos/capturas/cuenta-clara/historial-*.png` (F-14, O-17)
-- [ ] T027 [P] Cambiar las citas RF-05, RF-07, RF-08 y RF-09 por los FR de `spec.md` en comentarios de `dominio/` y `ui/` y en `dominio/AGENTS.md` y `ui/AGENTS.md` (F-14, O-01)
+- [ ] T027 [P] Comprobar que cada cita RF-NN de los comentarios de `dominio/` y `ui/` y de `dominio/AGENTS.md` y `ui/AGENTS.md` coincide con la sección "Trazabilidad con el documento de diseño" de `spec.md` (F-14, O-01 resuelto)
 - [ ] T028 [P] Migrar las pruebas de `ui/src/jvmTest` a `androidx.compose.ui.test.v2.runComposeUiTest` archivo por archivo, con `--rerun-tasks` en cada paso, hasta 0 avisos de obsolescencia (F-15, O-10)
 - [ ] T029 [P] Prueba que compare el SHA-256 de los cuatro `.ttf` de `ui/src/commonMain/composeResources/font/` con los de D-30 (F-16, O-12)
 - [ ] T030 [P] Escribir en `evals.md` los pasos de `adb` para Atrás del sistema, iconos de las barras al cambiar de tema y apertura única de la base, correrlos en el emulador y anotar el resultado (F-17, O-16)

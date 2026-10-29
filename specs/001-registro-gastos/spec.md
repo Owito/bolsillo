@@ -552,17 +552,28 @@ Las del stack, la estructura y los errores están en `specs/constitucion.md` (bl
 funcionalidad: sin red (I-02), pesos enteros en `Long` (I-03), mes de Bogotá (I-06), al menos 85 % de código común
 (I-07) y entregas del 10-nov, 24-nov y 8-dic (`intencion.md:86-87`).
 
-### Equivalencia con los RF citados en el código
+### Trazabilidad con el documento de diseño
 
-El código y las guías citan RF-05, RF-07, RF-08 y RF-09 sin que el repositorio los defina (`prueba-del-viernes.md`,
-O-01). 🟡 Equivalencia inferida de dónde aparece cada cita; la confirmaría el documento donde se definieron.
+Fuente: Tabla 3, "Requerimientos Funcionales", del documento de diseño de la Entrega 1
+(`C:/Users/fgogu/poli-pm-proyecto1/Bolsillo_Proyecto1_Documento_de_diseno.docx`, fuera del repositorio). La tabla la
+genera `build_proyecto1.py` en esa misma carpeta: `TABLA_RF` en sus líneas 488 a 513 y `tabla_apa(doc, 3, ...)` en la
+846. Los RF-NN que citan el código y las guías del repositorio son los de esa tabla; esta es su copia versionada.
 
-| Cita | Dónde aparece | Requisitos de esta spec |
-|---|---|---|
-| RF-05 | `PorDia.kt:8`, `Secciones.kt:93` (Historial) | FR-014, FR-015 |
-| RF-07 | `Tope.kt:6`, `:72`; `Categorias.kt:69`; `dominio/AGENTS.md:17` | FR-021 a FR-028 |
-| RF-08 | `PorDia.kt:30`, `GastoDiaADia.kt:71`, `Secciones.kt:150` (Resumen) | FR-029 a FR-032 |
-| RF-09 | `Correcciones.kt:41`, `HojaDelMovimiento.kt:50` | FR-037 a FR-041 |
+| RF | Requerimiento (Tabla 3, resumido) | Origen en la Tabla 3 | FR de esta spec | Historia | HU |
+|---|---|---|---|---|---|
+| RF-01 | registrar un gasto en pesos enteros con una categoría, en máximo tres interacciones desde Inicio | HU-001; I-05; D-06 | FR-001, FR-003, FR-004, FR-005, FR-008 | US1 | HU-001 |
+| RF-02 | registrar un ingreso desde la misma pantalla, con el selector Gasto o Ingreso | HU-002; D-08 | FR-002, FR-046 | US2 | HU-002 |
+| RF-03 | deshacer el último registro desde el aviso de guardado, que se mantiene hasta la siguiente acción | D-06; D-23 | FR-006, FR-007 | US1 | HU-001 |
+| RF-04 | ver el saldo del mes al abrir, con ingresos y gastos; un mes sin movimientos en cero, con invitación a registrar | HU-003; I-08 | FR-009 a FR-013 | US3 | HU-003 |
+| RF-05 | revisar el historial del mes agrupado por día, con el total de cada día, el filtro y el cambio de mes | HU-004; I-06 | FR-014 a FR-017 | US4 | HU-004 |
+| RF-06 | clasificar cada movimiento en una de seis categorías fijas, cada una con icono, nombre y color | HU-005; D-09; D-28 | FR-018 a FR-020 | US5 | HU-005 |
+| RF-07 | fijar, ajustar y quitar un tope mensual por categoría que avisa una vez y nunca impide registrar | HU-006; I-04 | FR-021 a FR-028 | US6 | HU-006 |
+| RF-08 | ver el resumen del mes: entró y salió, barras por categoría con monto y porcentaje, gasto día a día | HU-007; I-03 | FR-029 a FR-032 | US7 | HU-007 |
+| RF-09 | editar monto, tipo o categoría de un movimiento, o borrarlo, con Deshacer | HU-010; D-28 | FR-037 a FR-041 | US10 | HU-010 |
+| RF-10 | guardar movimientos y topes solo en el teléfono, sin cuentas ni conexión | HU-008; I-01; I-02 | FR-033 a FR-036 | US8 | HU-008 |
+| RF-11 | estructura de app de finanzas personales, en tema claro y oscuro | HU-009; I-09 | FR-042 a FR-045, FR-047 | US9 | HU-009 |
+
+Los 47 FR de esta spec quedan en algún RF; ninguno de los once RF queda sin FR.
 
 ### Entidades clave
 
