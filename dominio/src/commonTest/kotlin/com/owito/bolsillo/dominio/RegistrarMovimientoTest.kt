@@ -13,11 +13,11 @@ class RegistrarMovimientoTest {
     private val ahora = LocalDateTime(2026, 10, 28, 10, 22).toInstant(ZONA_BOGOTA)
     private val repositorio = RepositorioDeMovimientosEnMemoria()
     private var contador = 0
-    private val registrar = RegistrarMovimiento(repositorio, Reloj { ahora }, GeneradorDeIds { "id-${++contador}" })
+    private val registrar = RegistrarMovimiento(repositorio, RepositorioDeTopesEnMemoria(), Reloj { ahora }, GeneradorDeIds { "id-${++contador}" })
 
     @Test
     fun registraUnGastoConElInstanteDelRelojYLoGuarda() {
-        val movimiento = registrar.registrar(TipoDeMovimiento.GASTO, Dinero(18_500), Categoria.TRANSPORTE)
+        val movimiento = registrar.registrar(TipoDeMovimiento.GASTO, Dinero(18_500), Categoria.TRANSPORTE).movimiento
         assertEquals(Movimiento("id-1", TipoDeMovimiento.GASTO, Dinero(18_500), Categoria.TRANSPORTE, ahora), movimiento)
         assertEquals(listOf(movimiento), repositorio.todos())
     }
@@ -32,7 +32,7 @@ class RegistrarMovimientoTest {
 
     @Test
     fun deshacerBorraElMovimientoRecienRegistrado() {
-        val movimiento = registrar.registrar(TipoDeMovimiento.INGRESO, Dinero(3_200_000), Categoria.OTROS)
+        val movimiento = registrar.registrar(TipoDeMovimiento.INGRESO, Dinero(3_200_000), Categoria.OTROS).movimiento
         registrar.deshacer(movimiento)
         assertTrue(repositorio.todos().isEmpty())
         assertNull(repositorio.masReciente())
@@ -40,7 +40,7 @@ class RegistrarMovimientoTest {
 
     @Test
     fun unIdentificadorRepetidoEsUnError() {
-        val repetido = RegistrarMovimiento(repositorio, Reloj { ahora }, GeneradorDeIds { "mismo" })
+        val repetido = RegistrarMovimiento(repositorio, RepositorioDeTopesEnMemoria(), Reloj { ahora }, GeneradorDeIds { "mismo" })
         repetido.registrar(TipoDeMovimiento.GASTO, Dinero(1), Categoria.OTROS)
         assertFailsWith<IllegalArgumentException> {
             repetido.registrar(TipoDeMovimiento.GASTO, Dinero(2), Categoria.OTROS)

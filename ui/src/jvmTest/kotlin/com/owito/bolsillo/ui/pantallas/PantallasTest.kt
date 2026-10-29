@@ -179,9 +179,9 @@ class PantallasTest {
         onNodeWithText("Salió").assertIsDisplayed()
         onNodeWithContentDescription("Mes siguiente: noviembre de 2026, todavía no empieza").assertIsNotEnabled()
         onNodeWithText("Ayer · martes 27").assertIsDisplayed()
-        onNodeWithContentDescription("Total del día: 3.200.000 pesos").assertIsDisplayed()
+        onNodeWithContentDescription("Ingresos del día: 3.200.000 pesos").assertIsDisplayed()
         onNodeWithText("Domingo 25").performScrollTo().assertIsDisplayed()
-        onNodeWithContentDescription("Total del día: menos 236.000 pesos").performScrollTo().assertIsDisplayed()
+        onNodeWithContentDescription("Gastos del día: 236.000 pesos").performScrollTo().assertIsDisplayed()
 
         onNodeWithText("Todos").assertIsSelected()
         onNodeWithText("Gastos").performClick()
@@ -207,7 +207,8 @@ class PantallasTest {
     }
 
     @Test
-    fun categoriasMuestraCadaUnaSinTopeConLoQueLleva(): Unit = runComposeUiTest {
+    fun categoriasMuestraCadaUnaSinTopeConLoQueLlevaYComoFijarlo(): Unit = runComposeUiTest {
+        // Una instalación nueva no trae topes: cada categoría dice lo que lleva y ofrece fijar el suyo.
         val (dependencias, _) = Datos.dependencias()
         setContent { Box(Modifier.size(412.dp, 915.dp)) { AppBolsillo(dependencias, oscuro = false) } }
 
@@ -215,7 +216,8 @@ class PantallasTest {
         onNode(hasText("Categorías") and isHeading()).assertIsDisplayed()
         onNodeWithText("Sin tope · ${Formato.pesos(812_400)} este mes").assertIsDisplayed()
         onNodeWithText("Sin tope · ${Formato.pesos(142_000)} este mes").performScrollTo().assertIsDisplayed()
-        assertEquals(0, onAllNodesWithText("Fijar tope").fetchSemanticsNodes().size, "Sin topes no hay botón para fijarlos")
+        assertEquals(6, onAllNodesWithText("Fijar tope").fetchSemanticsNodes().size, "Una por categoría")
+        onNodeWithContentDescription("Fijar tope de Salud").performScrollTo().assertIsDisplayed()
     }
 
     @Test

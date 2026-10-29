@@ -3,24 +3,27 @@ package com.owito.bolsillo.ui.pantallas
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import com.owito.bolsillo.dominio.Movimiento
 import com.owito.bolsillo.dominio.ResumenDelMes
+import com.owito.bolsillo.ui.Confirmacion
 import com.owito.bolsillo.ui.Formato
 import com.owito.bolsillo.ui.Pantalla
-import com.owito.bolsillo.ui.componentes.AccionDelMuelle
 import com.owito.bolsillo.ui.componentes.BarraDeCategoria
 import com.owito.bolsillo.ui.componentes.BarraDeNavegacion
-import com.owito.bolsillo.ui.componentes.BotonRegistrar
 import com.owito.bolsillo.ui.componentes.CabeceraDeBloque
-import com.owito.bolsillo.ui.componentes.CabeceraDeMes
-import com.owito.bolsillo.ui.componentes.ConfirmacionDeRegistro
 import com.owito.bolsillo.ui.componentes.DestinoDeBarra
 import com.owito.bolsillo.ui.componentes.Divisor
 import com.owito.bolsillo.ui.componentes.EstadoVacio
 import com.owito.bolsillo.ui.componentes.Iconos
 import com.owito.bolsillo.ui.componentes.MarcasDePiezas
 import com.owito.bolsillo.ui.componentes.MarcoDePantalla
+import com.owito.bolsillo.ui.componentes.MesDePantalla
 import com.owito.bolsillo.ui.componentes.MovimientosPorDia
+import com.owito.bolsillo.ui.componentes.SelectorDeMes
 import com.owito.bolsillo.ui.componentes.Tarjeta
 import com.owito.bolsillo.ui.componentes.TarjetaDelMes
 import com.owito.bolsillo.ui.tema.Medidas
@@ -38,45 +41,59 @@ private const val ULTIMOS = 5
 private const val MAYORES = 3
 
 /**
- * Inicio (HU-003 y HU-009): el mes, la tarjeta del mes con el saldo, en qué se te va (las tres
- * categorías mayores) y los últimos movimientos agrupados por día. Si el mes no tiene movimientos,
- * la tarjeta en cero y el estado vacío que señala Registrar.
+ * Inicio (HU-003, HU-004 y HU-009): el mes con sus flechas (‹ Octubre 2026 ›), la tarjeta del mes con
+ * el saldo, en qué se te va (las tres categorías mayores) y los últimos movimientos agrupados por día.
+ * Si el mes no tiene movimientos, la tarjeta en cero y un estado vacío: en el mes actual señala
+ * Registrar; en uno anterior dice que ese mes quedó sin movimientos y que lo de hoy va al actual.
  *
- * El mes va sin flechas: cambiar de mes desde Inicio es de HU-004 y todavía no existe.
+ * Tocar uno de los últimos movimientos abre su hoja de detalle para editarlo o borrarlo (HU-010), la
+ * misma que en el Historial; la confirmación con Deshacer queda aquí, en el muelle.
  */
 @Composable
 fun InicioPantalla(
     resumen: ResumenDelMes,
+    mes: MesDePantalla,
     hoy: LocalDate,
-    confirmacion: Movimiento?,
+    confirmacion: Confirmacion?,
     alRegistrar: () -> Unit,
     alDeshacer: () -> Unit,
     alIr: (Pantalla) -> Unit,
+    alEditar: (Movimiento) -> Unit = {},
+    alBorrar: (Movimiento) -> Unit = {},
 ) {
+    var detalleDe by remember { mutableStateOf<Movimiento?>(null) }
     val vacio = resumen.movimientos.isEmpty()
-    val mes = resumen.mes
-    val nombreDelMes = Formato.nombreDelMes(mes)
-    MarcoDePantalla(
-        muelle = {
-            if (confirmacion != null) ConfirmacionDeRegistro(confirmacion, alDeshacer)
-            AccionDelMuelle { BotonRegistrar(alRegistrar) }
-            BarraDeLaApp(Pantalla.INICIO, alIr)
-        },
-    ) {
-        CabeceraDeMes(Formato.mesYAnio(mes))
+    val elMes = resumen.mes
+    val nombreDelMes = Formato.nombreDelMes(elMes)
+    val conMayuscula = nombreDelMes.replaceFirstChar { it.uppercase() }
+    val dias = elMes.dias()
+    MarcoDePantalla(muelle = MuelleDeSeccion(Pantalla.INICIO, alRegistrar, alIr, confirmacion, alDeshacer)) {
+        SelectorDeMes(mes, destacado = true)
         TarjetaDelMes(
             rotulo = "Saldo de $nombreDelMes",
             saldo = resumen.balance.saldo,
             ingresos = resumen.balance.ingresos,
             gastos = resumen.balance.gastos,
-            dia = hoy.day,
-            diasDelMes = Formato.diasDelMes(mes),
-            frase = if (vacio) "${nombreDelMes.replaceFirstChar { it.uppercase() }} empieza en limpio" else null,
+            // Un mes anterior ya terminó: la cinta va llena y lo dice con la fecha.
+            avance = if (mes.esElActual) "Día ${hoy.day} de $dias" else "Terminó el $dias de $nombreDelMes",
+            fraccionDelMes = if (mes.esElActual) hoy.day.toFloat() / dias else 1f,
+            frase = when {
+                !vacio -> null
+                mes.esElActual -> "$conMayuscula empieza en limpio"
+                else -> "$conMayuscula no tuvo movimientos"
+            },
         )
-        if (vacio) {
+        if (vacio && mes.esElActual) {
             EstadoVacio(
                 titulo = "Todavía no hay movimientos",
                 texto = "Toca Registrar, abajo a la derecha, para anotar tu primer gasto o ingreso: el monto, la categoría y queda guardado.",
+            )
+        } else if (vacio) {
+            EstadoVacio(
+                titulo = "Sin movimientos en ${Formato.mesEnFrase(elMes)}",
+                texto = "Lo que registres hoy queda en ${Formato.mesEnFrase(mes.actual)}. " +
+                    "Con la flecha de la derecha, junto al mes, vuelves a ${Formato.nombreDelMes(mes.actual)}.",
+                senalaRegistrar = false,
             )
         } else {
             val conGastos = resumen.porCategoria.filter { it.total > 0 }.take(MAYORES)
@@ -94,9 +111,18 @@ fun InicioPantalla(
             }
             Column {
                 CabeceraDeBloque("Movimientos", "Ver todo") { alIr(Pantalla.HISTORIAL) }
-                MovimientosPorDia(resumen.movimientos.take(ULTIMOS), hoy)
+                MovimientosPorDia(resumen.movimientos.take(ULTIMOS), hoy, alTocar = { detalleDe = it })
             }
         }
+    }
+    detalleDe?.let { movimiento ->
+        HojaDelMovimiento(
+            movimiento = movimiento,
+            hoy = hoy,
+            alEditar = { alEditar(movimiento) },
+            alBorrar = { alBorrar(movimiento) },
+            alCerrar = { detalleDe = null },
+        )
     }
 }
 

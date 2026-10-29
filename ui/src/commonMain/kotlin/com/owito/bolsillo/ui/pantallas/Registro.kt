@@ -5,7 +5,6 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.focusable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
@@ -36,46 +35,37 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.input.key.Key
-import androidx.compose.ui.input.key.KeyEventType
-import androidx.compose.ui.input.key.key
-import androidx.compose.ui.input.key.onKeyEvent
-import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.insertTextAtCursor
-import androidx.compose.ui.semantics.liveRegion
-import androidx.compose.ui.semantics.requestFocus
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.setText
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.owito.bolsillo.dominio.Categoria
 import com.owito.bolsillo.dominio.Dinero
+import com.owito.bolsillo.dominio.Movimiento
 import com.owito.bolsillo.dominio.TipoDeMovimiento
 import com.owito.bolsillo.ui.Formato
 import com.owito.bolsillo.ui.MontoEnEdicion
+import com.owito.bolsillo.ui.TextosDeMovimiento
 import com.owito.bolsillo.ui.componentes.ArribaYCentro
+import com.owito.bolsillo.ui.componentes.AvisoDeMontoInvalido
 import com.owito.bolsillo.ui.componentes.BotonIcono
 import com.owito.bolsillo.ui.componentes.ChipDeCategoria
 import com.owito.bolsillo.ui.componentes.Iconos
+import com.owito.bolsillo.ui.componentes.LineaDelMonto
 import com.owito.bolsillo.ui.componentes.MarcoDePantalla
 import com.owito.bolsillo.ui.componentes.SelectorDeTipo
 import com.owito.bolsillo.ui.componentes.TecladoNumerico
 import com.owito.bolsillo.ui.componentes.anilloDeFoco
-import com.owito.bolsillo.ui.componentes.conTope
 import com.owito.bolsillo.ui.tema.Bolsillo
 import com.owito.bolsillo.ui.tema.Formas
 import com.owito.bolsillo.ui.tema.Medidas
-import com.owito.bolsillo.ui.tema.Movimiento
-import com.owito.bolsillo.ui.tema.TipografiaDeBolsillo
+import com.owito.bolsillo.ui.tema.Movimiento as Mov
 import kotlinx.datetime.LocalDate
 
 /** Etiquetas de prueba de Registro. */
@@ -83,6 +73,8 @@ object MarcasDeRegistro {
     const val MONTO = "monto"
     const val AVISO = "aviso-monto"
     const val CATEGORIAS = "categorias-registro"
+    const val FECHA = "fecha-registro"
+    fun categoria(categoria: Categoria) = "categoria-registro-${categoria.slug}"
 }
 
 /** Lo que se dice cuando se toca una categoría sin un monto válido (HU-001). */
@@ -98,22 +90,33 @@ const val AYUDA_CATEGORIA = "Toca la categoría y queda guardado"
  *
  * Arriba van el cierre, el selector Gasto o Ingreso, el monto y la fecha (hoy); abajo, fijos, las
  * seis categorías y el teclado propio, así que lo que se toca siempre está a la vista.
+ *
+ * Con [editando], la misma pantalla corrige ese movimiento (HU-010, D-54): "Editar gasto" o "Editar
+ * ingreso", el tipo y el monto cargados (el monto seleccionado: la primera tecla lo reemplaza), la fecha
+ * y la hora del movimiento, que no cambian, y su categoría marcada como "Actual". Tocar una categoría
+ * guarda igual que al registrar: la marcada si solo cambió el monto o el tipo, otra para cambiarla.
  */
 @Composable
 fun RegistroPantalla(
     hoy: LocalDate,
     alGuardar: (TipoDeMovimiento, Dinero, Categoria) -> Unit,
     alCancelar: () -> Unit,
+    editando: Movimiento? = null,
 ) {
-    var tipo by remember { mutableStateOf(TipoDeMovimiento.GASTO) }
-    var monto by remember { mutableStateOf(MontoEnEdicion()) }
-    var aviso by remember { mutableStateOf(false) }
+    var tipo by remember(editando) { mutableStateOf(editando?.tipo ?: TipoDeMovimiento.GASTO) }
+    var monto by remember(editando) { mutableStateOf(editando?.let { MontoEnEdicion.cargado(it.monto) } ?: MontoEnEdicion()) }
+    var aviso by remember(editando) { mutableStateOf(false) }
     // Cada cambio parte del monto vigente, no del que había al componer: dos acciones seguidas
     // (borrar y escribir de una vez) no se pisan.
     val actualizarMonto: ((MontoEnEdicion) -> MontoEnEdicion) -> Unit = { cambio ->
         val nuevo = cambio(monto)
         monto = nuevo
         if (nuevo.dinero != null) aviso = false
+    }
+    val titulo = when {
+        editando != null -> TextosDeMovimiento.tituloDeEdicion(tipo)
+        tipo == TipoDeMovimiento.GASTO -> "Nuevo gasto"
+        else -> "Nuevo ingreso"
     }
 
     BoxWithConstraints(Modifier.fillMaxSize()) {
@@ -129,8 +132,12 @@ fun RegistroPantalla(
                         .windowInsetsPadding(WindowInsets.navigationBars)
                         .padding(start = Medidas.margen, end = Medidas.margen, top = Medidas.e2, bottom = Medidas.e4),
                 ) {
-                    if (aviso) AvisoDeMonto() else AyudaDeCategoria()
-                    CategoriasDeRegistro(anchoDelMuelle) { categoria ->
+                    if (aviso) {
+                        AvisoDeMontoInvalido(AVISO_MONTO, MarcasDeRegistro.AVISO)
+                    } else {
+                        AyudaDeCategoria(if (editando != null) TextosDeMovimiento.AYUDA_EDICION else AYUDA_CATEGORIA)
+                    }
+                    CategoriasDeRegistro(anchoDelMuelle, actual = editando?.categoria) { categoria ->
                         val dinero = monto.dinero
                         if (dinero == null) aviso = true else alGuardar(tipo, dinero, categoria)
                     }
@@ -151,22 +158,29 @@ fun RegistroPantalla(
                 // El cierre se alinea ópticamente con el margen: el icono queda donde empieza el texto.
                 Box(Modifier.offset(x = (-12).dp)) { BotonIcono(Iconos.cerrar, "Cerrar sin guardar", alCancelar) }
                 Text(
-                    if (tipo == TipoDeMovimiento.GASTO) "Nuevo gasto" else "Nuevo ingreso",
+                    titulo,
                     style = Bolsillo.tipografia.titular,
                     modifier = Modifier.offset(x = (-12).dp).semantics { heading() },
                 )
             }
             SelectorDeTipo(tipo) { tipo = it }
-            LineaDelMonto(monto, actualizarMonto)
-            FechaDelRegistro(hoy)
+            LineaDelMonto(monto, rotulo = "Monto", marca = MarcasDeRegistro.MONTO, alActualizar = actualizarMonto)
+            if (editando != null) {
+                FechaDelRegistro(
+                    texto = TextosDeMovimiento.fechaCorta(editando, hoy),
+                    descripcion = "Fecha: ${TextosDeMovimiento.fechaYHora(editando, hoy)}; no cambia al editar",
+                )
+            } else {
+                FechaDelRegistro(texto = "Hoy, ${Formato.diaYMesCorto(hoy)}", descripcion = "Fecha: hoy, ${Formato.fechaLarga(hoy)}")
+            }
         }
     }
 }
 
 @Composable
-private fun AyudaDeCategoria() {
+private fun AyudaDeCategoria(texto: String) {
     Text(
-        AYUDA_CATEGORIA,
+        texto,
         style = Bolsillo.tipografia.nota,
         color = Bolsillo.colores.tintaSuave,
         textAlign = TextAlign.Center,
@@ -174,114 +188,35 @@ private fun AyudaDeCategoria() {
     )
 }
 
-/** El aviso de monto inválido: en el lugar de la indicación, con icono y texto, no solo color. */
-@Composable
-private fun AvisoDeMonto() {
-    val colores = Bolsillo.colores
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(bottom = Medidas.e3)
-            .testTag(MarcasDeRegistro.AVISO)
-            .semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Assertive },
-        horizontalArrangement = Arrangement.spacedBy(Medidas.e2, Alignment.CenterHorizontally),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Icon(Iconos.aviso, contentDescription = null, tint = colores.fallo, modifier = Modifier.size(Medidas.iconoChico))
-        Text(AVISO_MONTO, style = Bolsillo.tipografia.nota, color = colores.fallo)
-    }
-}
-
 /**
- * El monto que se escribe, centrado y con el cursor fijo (D-23: no parpadea). Acepta además que
- * se escriba de una vez (teclado físico, lector de pantalla o pegar): eso es una sola interacción.
+ * La fecha del movimiento, como dato: hoy al registrar, la del movimiento al editar (no cambia). En el
+ * mockup es un botón para cambiarla, pero esa función no existe todavía; aquí se muestra sin forma de
+ * botón para no prometer un control que no hace nada.
  */
 @Composable
-private fun LineaDelMonto(monto: MontoEnEdicion, alActualizar: ((MontoEnEdicion) -> MontoEnEdicion) -> Unit) {
-    val colores = Bolsillo.colores
-    val foco = remember { FocusRequester() }
-    val estilo = conTope(Bolsillo.tipografia.cifraGrande, TipografiaDeBolsillo.TOPE_CIFRA_GRANDE)
-    val altoDelCursor = with(LocalDensity.current) { estilo.fontSize.toDp() }
-    Box(Modifier.fillMaxWidth().heightIn(min = 64.dp), contentAlignment = Alignment.Center) {
-        Row(
-            modifier = Modifier
-                .testTag(MarcasDeRegistro.MONTO)
-                .focusRequester(foco)
-                .onKeyEvent { evento ->
-                    if (evento.type != KeyEventType.KeyDown) return@onKeyEvent false
-                    val digito = DIGITOS[evento.key]
-                    when {
-                        digito != null -> { alActualizar { it.tecla(digito) }; true }
-                        evento.key == Key.Backspace -> { alActualizar { it.borrar() }; true }
-                        else -> false
-                    }
-                }
-                .anilloDeFoco(Medidas.radioControl)
-                .focusable()
-                .semantics(mergeDescendants = true) {
-                    contentDescription = if (monto.vacio) "Monto: sin escribir" else "Monto: ${Formato.miles(monto.pesos)} pesos"
-                    liveRegion = LiveRegionMode.Polite
-                    setText { texto ->
-                        alActualizar { MontoEnEdicion.desdeTexto(texto.text) }
-                        true
-                    }
-                    insertTextAtCursor { texto ->
-                        alActualizar { MontoEnEdicion.desdeTexto(it.digitos + texto.text) }
-                        true
-                    }
-                    requestFocus {
-                        foco.requestFocus()
-                        true
-                    }
-                },
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(4.dp),
-        ) {
-            Text(
-                Formato.pesos(monto.pesos),
-                style = estilo,
-                color = if (monto.vacio) colores.tintaSuave else colores.tinta,
-                maxLines = 1,
-                softWrap = false,
-            )
-            Box(Modifier.size(width = 3.dp, height = altoDelCursor).clip(Formas.control).background(colores.accion))
-        }
-    }
-}
-
-private val DIGITOS = mapOf(
-    Key.Zero to "0", Key.One to "1", Key.Two to "2", Key.Three to "3", Key.Four to "4",
-    Key.Five to "5", Key.Six to "6", Key.Seven to "7", Key.Eight to "8", Key.Nine to "9",
-    Key.NumPad0 to "0", Key.NumPad1 to "1", Key.NumPad2 to "2", Key.NumPad3 to "3", Key.NumPad4 to "4",
-    Key.NumPad5 to "5", Key.NumPad6 to "6", Key.NumPad7 to "7", Key.NumPad8 to "8", Key.NumPad9 to "9",
-)
-
-/**
- * La fecha del movimiento: hoy, como dato. En el mockup es un botón para cambiarla, pero esa función
- * no existe todavía; aquí se muestra sin forma de botón para no prometer un control que no hace nada.
- */
-@Composable
-private fun FechaDelRegistro(hoy: LocalDate) {
+private fun FechaDelRegistro(texto: String, descripcion: String) {
     val colores = Bolsillo.colores
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .heightIn(min = Medidas.objetivoTactil)
-            .semantics(mergeDescendants = true) { contentDescription = "Fecha: hoy, ${Formato.fechaLarga(hoy)}" },
+            .testTag(MarcasDeRegistro.FECHA)
+            .semantics(mergeDescendants = true) { contentDescription = descripcion },
         horizontalArrangement = Arrangement.spacedBy(Medidas.e2, Alignment.CenterHorizontally),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(Iconos.calendario, contentDescription = null, tint = colores.tintaSuave, modifier = Modifier.size(Medidas.iconoChico))
-        Text("Hoy, ${Formato.diaYMesCorto(hoy)}", style = Bolsillo.tipografia.boton, color = colores.tintaSuave)
+        Text(texto, style = Bolsillo.tipografia.boton, color = colores.tintaSuave)
     }
 }
 
 /**
  * Las seis categorías: tres columnas con el icono arriba; si el texto crece y no caben (menos de
- * 20 rem de ancho), dos columnas con el icono al lado. Tocar una guarda el movimiento.
+ * 20 rem de ancho), dos columnas con el icono al lado. Tocar una guarda el movimiento. Al editar, la
+ * categoría [actual] del movimiento va marcada.
  */
 @Composable
-private fun CategoriasDeRegistro(anchoDelMuelle: Dp, alTocar: (Categoria) -> Unit) {
+private fun CategoriasDeRegistro(anchoDelMuelle: Dp, actual: Categoria?, alTocar: (Categoria) -> Unit) {
     val rem = 16f * LocalDensity.current.fontScale
     val tresColumnas = anchoDelMuelle.value / rem >= 20f
     val columnas = if (tresColumnas) 3 else 2
@@ -289,7 +224,7 @@ private fun CategoriasDeRegistro(anchoDelMuelle: Dp, alTocar: (Categoria) -> Uni
         Categoria.entries.chunked(columnas).forEach { fila ->
             Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(Medidas.e2)) {
                 fila.forEach { categoria ->
-                    BotonDeCategoria(categoria, tresColumnas, Modifier.weight(1f).fillMaxHeight()) { alTocar(categoria) }
+                    BotonDeCategoria(categoria, tresColumnas, categoria == actual, Modifier.weight(1f).fillMaxHeight()) { alTocar(categoria) }
                 }
                 repeat(columnas - fila.size) { Spacer(Modifier.weight(1f)) }
             }
@@ -297,19 +232,36 @@ private fun CategoriasDeRegistro(anchoDelMuelle: Dp, alTocar: (Categoria) -> Uni
     }
 }
 
+/**
+ * Una categoría de Registro. La [actual] (al editar) lleva contorno de 2 dp en el verde de la acción y
+ * la palabra "Actual": no depende solo del color, y el lector de pantalla la oye seleccionada.
+ */
 @Composable
-private fun BotonDeCategoria(categoria: Categoria, iconoArriba: Boolean, modifier: Modifier, alTocar: () -> Unit) {
+private fun BotonDeCategoria(categoria: Categoria, iconoArriba: Boolean, actual: Boolean, modifier: Modifier, alTocar: () -> Unit) {
     val colores = Bolsillo.colores
     val interaccion = remember { MutableInteractionSource() }
     val presionado by interaccion.collectIsPressedAsState()
-    val fondo by animateColorAsState(if (presionado) colores.superficieAlta else colores.superficie, tween(Movimiento.TOQUE, easing = Movimiento.estandar))
+    val fondo by animateColorAsState(if (presionado) colores.superficieAlta else colores.superficie, tween(Mov.TOQUE, easing = Mov.estandar))
+    val contorno = if (actual) {
+        Modifier.border(Medidas.borde * 2, colores.accion, Formas.control)
+    } else {
+        Modifier.border(Medidas.borde, colores.bordeDeTarjeta, Formas.control)
+    }
     val base = modifier
         .heightIn(min = 56.dp)
+        .testTag(MarcasDeRegistro.categoria(categoria))
         .anilloDeFoco(Medidas.radioControl)
         .clip(Formas.control)
         .background(fondo)
-        .border(Medidas.borde, colores.bordeDeTarjeta, Formas.control)
+        .then(contorno)
         .clickable(interactionSource = interaccion, indication = null, role = Role.Button, onClick = alTocar)
+        .semantics { if (actual) selected = true }
+    val nombre: @Composable () -> Unit = {
+        Column(horizontalAlignment = if (iconoArriba) Alignment.CenterHorizontally else Alignment.Start) {
+            Text(categoria.nombre, style = Bolsillo.tipografia.opcion, color = colores.tinta, textAlign = if (iconoArriba) TextAlign.Center else TextAlign.Start)
+            if (actual) Text(TextosDeMovimiento.ACTUAL, style = Bolsillo.tipografia.etiqueta, color = colores.accion)
+        }
+    }
     if (iconoArriba) {
         Column(
             modifier = base.padding(horizontal = Medidas.e1, vertical = 10.dp),
@@ -317,7 +269,7 @@ private fun BotonDeCategoria(categoria: Categoria, iconoArriba: Boolean, modifie
             verticalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterVertically),
         ) {
             ChipDeCategoria(categoria)
-            Text(categoria.nombre, style = Bolsillo.tipografia.opcion, color = colores.tinta, textAlign = TextAlign.Center)
+            nombre()
         }
     } else {
         Row(
@@ -326,7 +278,7 @@ private fun BotonDeCategoria(categoria: Categoria, iconoArriba: Boolean, modifie
             horizontalArrangement = Arrangement.spacedBy(Medidas.e2),
         ) {
             ChipDeCategoria(categoria, Medidas.chipChico, Medidas.iconoChico)
-            Text(categoria.nombre, style = Bolsillo.tipografia.opcion, color = colores.tinta)
+            nombre()
         }
     }
 }

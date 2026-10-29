@@ -1,12 +1,19 @@
 package com.owito.bolsillo.datos
 
+import com.owito.bolsillo.dominio.AvisoDado
 import com.owito.bolsillo.dominio.Categoria
 import com.owito.bolsillo.dominio.ConsultarMes
 import com.owito.bolsillo.dominio.Dinero
+import com.owito.bolsillo.dominio.FijarTope
+import com.owito.bolsillo.dominio.GeneradorDeIds
 import com.owito.bolsillo.dominio.Mes
 import com.owito.bolsillo.dominio.Movimiento
+import com.owito.bolsillo.dominio.RegistrarMovimiento
+import com.owito.bolsillo.dominio.Reloj
 import com.owito.bolsillo.dominio.RepositorioDeMovimientosEnMemoria
+import com.owito.bolsillo.dominio.RepositorioDeTopesEnMemoria
 import com.owito.bolsillo.dominio.TipoDeMovimiento
+import com.owito.bolsillo.dominio.Tope
 import com.owito.bolsillo.dominio.ZONA_BOGOTA
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.toInstant
@@ -17,6 +24,7 @@ import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFails
+import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import kotlin.time.Instant
@@ -147,5 +155,76 @@ class PersistenciaTest {
         val repositorio = RepositorioDeMovimientosRoom(abrir())
         assertTrue(repositorio.todos().isEmpty())
         assertNull(repositorio.masReciente())
+    }
+
+    // ---------- Topes (HU-006) ----------
+
+    @Test
+    fun unaBaseNuevaNoTraeTopes() {
+        val topes = RepositorioDeTopesRoom(abrir())
+        assertTrue(topes.todos().isEmpty())
+        Categoria.entries.forEach {
+            assertNull(topes.de(it))
+            assertNull(topes.avisoDe(it))
+        }
+    }
+
+    @Test
+    fun losTopesYSuConstanciaSobrevivenAlCierre() {
+        val primera = abrir()
+        val topes = RepositorioDeTopesRoom(primera)
+        topes.guardar(Tope(Categoria.OCIO, Dinero(200_000)), AvisoDado(Mes(2026, 10), "a9"))
+        topes.guardar(Tope(Categoria.MERCADO, Dinero(Dinero.MAXIMO)), null)
+        primera.close()
+
+        val segunda = RepositorioDeTopesRoom(abrir())
+        assertEquals(listOf(Tope(Categoria.MERCADO, Dinero(Dinero.MAXIMO)), Tope(Categoria.OCIO, Dinero(200_000))), segunda.todos())
+        assertEquals(AvisoDado(Mes(2026, 10), "a9"), segunda.avisoDe(Categoria.OCIO))
+        assertNull(segunda.avisoDe(Categoria.MERCADO))
+    }
+
+    @Test
+    fun losTopesSeComportanComoLosDeMemoria() {
+        // Contrato del puerto: las mismas operaciones dan lo mismo en Room y en memoria.
+        val room = RepositorioDeTopesRoom(abrir())
+        val memoria = RepositorioDeTopesEnMemoria()
+        val pasos: List<(com.owito.bolsillo.dominio.RepositorioDeTopes) -> Unit> = listOf(
+            { it.guardar(Tope(Categoria.SALUD, Dinero(90_000)), null) },
+            { it.guardar(Tope(Categoria.MERCADO, Dinero(600_000)), AvisoDado(Mes(2026, 10), "x")) },
+            { it.guardar(Tope(Categoria.MERCADO, Dinero(650_000)), null) },
+            { it.guardar(Tope(Categoria.OCIO, Dinero(1)), AvisoDado(Mes(2026, 11), "y")) },
+            { it.quitar(Categoria.SALUD) },
+            { it.quitar(Categoria.TRANSPORTE) },
+        )
+        pasos.forEach { paso ->
+            paso(room)
+            paso(memoria)
+            assertEquals(memoria.todos(), room.todos())
+            Categoria.entries.forEach {
+                assertEquals(memoria.de(it), room.de(it))
+                assertEquals(memoria.avisoDe(it), room.avisoDe(it))
+            }
+        }
+    }
+
+    @Test
+    fun elAvisoDelMesNoSeRepiteDespuesDeCerrarYReabrir() {
+        // La constancia de "ya avisé" es persistente: cerrar la app no hace que el siguiente gasto
+        // del mismo mes vuelva a avisar.
+        val ahora = bogota(10, 29, 9, 48)
+        var n = 0
+        val ids = GeneradorDeIds { "r${++n}" }
+        val primera = abrir()
+        FijarTope(RepositorioDeTopesRoom(primera)).fijar(Categoria.SERVICIOS, Dinero(100_000))
+        val registrar = RegistrarMovimiento(RepositorioDeMovimientosRoom(primera), RepositorioDeTopesRoom(primera), Reloj { ahora }, ids)
+        assertNull(registrar.registrar(TipoDeMovimiento.GASTO, Dinero(98_000), Categoria.SERVICIOS).aviso)
+        val aviso = assertNotNull(registrar.registrar(TipoDeMovimiento.GASTO, Dinero(5_000), Categoria.SERVICIOS).aviso)
+        assertEquals(103_000L, aviso.gastado)
+        primera.close()
+
+        val segunda = abrir()
+        val otraVez = RegistrarMovimiento(RepositorioDeMovimientosRoom(segunda), RepositorioDeTopesRoom(segunda), Reloj { ahora }, ids)
+        assertNull(otraVez.registrar(TipoDeMovimiento.GASTO, Dinero(2_000), Categoria.SERVICIOS).aviso, "Ya se avisó en octubre")
+        assertEquals(3, RepositorioDeMovimientosRoom(segunda).todos().size)
     }
 }

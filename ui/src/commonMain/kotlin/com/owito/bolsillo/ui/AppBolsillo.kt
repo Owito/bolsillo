@@ -3,10 +3,9 @@ package com.owito.bolsillo.ui
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
+import com.owito.bolsillo.dominio.Movimiento
+import com.owito.bolsillo.ui.componentes.MesDePantalla
 import com.owito.bolsillo.ui.pantallas.CategoriasPantalla
 import com.owito.bolsillo.ui.pantallas.HistorialPantalla
 import com.owito.bolsillo.ui.pantallas.InicioPantalla
@@ -17,6 +16,13 @@ import com.owito.bolsillo.ui.tema.TemaDeBolsillo
 /**
  * Raíz de la interfaz compartida por Android, iOS y escritorio. Recibe sus dependencias ya armadas
  * (las apps cablean la base) y la navegación, para que Android conecte el Atrás del sistema.
+ *
+ * Inicio, Historial, Resumen y Categorías miran el mismo mes (HU-004): el que se elige con las flechas
+ * en cualquiera de ellas se conserva al cambiar de sección.
+ *
+ * Editar o borrar un movimiento (HU-010) empieza en su hoja de detalle, desde Inicio o el Historial.
+ * Editar abre Registro con el movimiento cargado y, al guardar, vuelve a esa pantalla; borrar se queda
+ * en ella. En las dos, la confirmación con Deshacer va en el muelle de esa pantalla.
  */
 @Composable
 fun AppBolsillo(
@@ -29,46 +35,83 @@ fun AppBolsillo(
     val version = estado.version
     val mesActual = remember(version, actual) { estado.mesActual() }
     val hoy = remember(version, actual) { estado.ahora().date }
-    var mesDelHistorial by remember { mutableStateOf(mesActual) }
-    val irA: (Pantalla) -> Unit = { destino ->
-        if (destino == Pantalla.HISTORIAL) mesDelHistorial = mesActual
-        navegacion.ir(destino)
+    val mes = estado.mesElegido(mesActual)
+    val mesDePantalla = MesDePantalla(mes, mesActual, estado::elegirMes)
+    val resumen = remember(version, mes) { estado.resumen(mes) }
+    val irA: (Pantalla) -> Unit = { navegacion.ir(it) }
+    val registrar = {
+        estado.abrirRegistro(null)
+        irA(Pantalla.REGISTRO)
     }
-    val registrar = { irA(Pantalla.REGISTRO) }
+    val editar: (Movimiento) -> Unit = {
+        estado.abrirRegistro(it)
+        irA(Pantalla.REGISTRO)
+    }
+    val borrar: (Movimiento) -> Unit = { estado.borrar(it, en = navegacion.actual) }
+    // La confirmación con "Deshacer" solo acompaña a la pantalla donde se hizo lo que deshace.
+    val confirmacion = estado.confirmacion?.takeIf { it.en == actual }
 
-    // La confirmación con "Deshacer" acompaña solo al Inicio al que se vuelve después de guardar.
     LaunchedEffect(actual) {
-        if (actual != Pantalla.INICIO) estado.descartarConfirmacion()
+        if (estado.confirmacion?.en != actual) estado.descartarConfirmacion()
     }
 
     TemaDeBolsillo(oscuro = oscuro) {
         when (actual) {
             Pantalla.INICIO -> InicioPantalla(
-                resumen = remember(version, mesActual) { estado.resumen(mesActual) },
+                resumen = resumen,
+                mes = mesDePantalla,
                 hoy = hoy,
-                confirmacion = estado.confirmacion,
+                confirmacion = confirmacion,
                 alRegistrar = registrar,
                 alDeshacer = estado::deshacer,
                 alIr = irA,
+                alEditar = editar,
+                alBorrar = borrar,
             )
             Pantalla.REGISTRO -> RegistroPantalla(
                 hoy = hoy,
+                editando = estado.editando,
                 alGuardar = { tipo, monto, categoria ->
-                    estado.registrar(tipo, monto, categoria)
-                    navegacion.ir(Pantalla.INICIO)
+                    if (estado.editando != null) {
+                        // Vuelve a donde se abrió el movimiento y deja ahí la confirmación.
+                        navegacion.volver()
+                        estado.guardarEdicion(tipo, monto, categoria, en = navegacion.actual)
+                    } else {
+                        estado.registrar(tipo, monto, categoria)
+                        navegacion.ir(Pantalla.INICIO)
+                    }
                 },
                 alCancelar = { navegacion.volver() },
             )
             Pantalla.HISTORIAL -> HistorialPantalla(
-                resumen = remember(version, mesDelHistorial) { estado.resumen(mesDelHistorial) },
-                mesActual = mesActual,
+                resumen = resumen,
+                mes = mesDePantalla,
                 hoy = hoy,
-                alCambiarMes = { mesDelHistorial = it },
+                alRegistrar = registrar,
+                alIr = irA,
+                confirmacion = confirmacion,
+                alDeshacer = estado::deshacer,
+                alEditar = editar,
+                alBorrar = borrar,
+            )
+            Pantalla.RESUMEN -> ResumenPantalla(
+                resumen = resumen,
+                serie = remember(resumen, hoy) { estado.gastoAcumulado(resumen) },
+                mes = mesDePantalla,
                 alRegistrar = registrar,
                 alIr = irA,
             )
-            Pantalla.RESUMEN -> ResumenPantalla(remember(version, mesActual) { estado.resumen(mesActual) }, registrar, irA)
-            Pantalla.CATEGORIAS -> CategoriasPantalla(remember(version, mesActual) { estado.resumen(mesActual) }, registrar, irA)
+            Pantalla.CATEGORIAS -> CategoriasPantalla(
+                resumen = resumen,
+                // La versión va en la llave: cambiar un tope no cambia los movimientos, así que el
+                // resumen sale igual (data class) y sin ella quedarían los estados de antes.
+                topes = remember(version, resumen) { estado.estadosDeTopes(resumen) },
+                mes = mesDePantalla,
+                alFijarTope = { categoria, monto -> estado.fijarTope(categoria, monto) },
+                alQuitarTope = estado::quitarTope,
+                alRegistrar = registrar,
+                alIr = irA,
+            )
         }
     }
 }

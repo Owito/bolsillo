@@ -48,6 +48,9 @@ object Formas {
     val tarjeta = RoundedCornerShape(Medidas.radioTarjeta)
     val control = RoundedCornerShape(Medidas.radioControl)
     val pildora = CircleShape
+
+    /** El aviso de tope: 12 dp, un paso de espaciado (en el mockup es `border-radius: 12px`, no un token). */
+    val aviso = RoundedCornerShape(Medidas.e3)
 }
 
 /**

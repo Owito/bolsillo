@@ -25,7 +25,6 @@ import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.verticalScroll
@@ -35,10 +34,10 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
@@ -81,11 +80,15 @@ object Marcas {
  *
  * El lienzo mide al menos el alto disponible, para que [disposicion] pueda repartir el sobrante
  * (Registro centra el monto); si el contenido no cabe, se desplaza.
+ *
+ * El desplazamiento vive en memoria y no se guarda al recrear la actividad (D-41, D-42): la
+ * navegación tampoco se guarda y vuelve a Inicio, así que un desplazamiento guardado terminaba
+ * aplicado a otra apertura (el Resumen abría ya desplazado tras cambiar el tamaño de letra).
  */
 @Composable
 fun MarcoDePantalla(
     muelle: @Composable ColumnScope.() -> Unit,
-    desplazamiento: ScrollState = rememberScrollState(),
+    desplazamiento: ScrollState = remember { ScrollState(0) },
     disposicion: Arrangement.Vertical = Arrangement.spacedBy(Medidas.e5),
     rellenoInferior: Dp = Medidas.e5,
     contenido: @Composable ColumnScope.() -> Unit,

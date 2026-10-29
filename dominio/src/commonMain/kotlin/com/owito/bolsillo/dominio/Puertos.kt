@@ -16,6 +16,15 @@ interface RepositorioDeMovimientos {
     /** Borra el movimiento con ese identificador; si no existe, no hace nada. */
     fun borrar(id: String)
 
+    /**
+     * Reemplaza el movimiento guardado que tiene el mismo identificador (HU-010). Si no existe, es un
+     * error: corregir nunca crea un movimiento.
+     */
+    fun actualizar(movimiento: Movimiento)
+
+    /** El movimiento con ese identificador, o `null` si no existe. */
+    fun deId(id: String): Movimiento?
+
     /** Los movimientos con instante en `[desde, hasta)`, del más reciente al más antiguo. */
     fun entre(desde: Instant, hasta: Instant): List<Movimiento>
 
@@ -24,6 +33,28 @@ interface RepositorioDeMovimientos {
 
     /** El último movimiento guardado (el de instante más reciente), o `null` si no hay ninguno. */
     fun masReciente(): Movimiento?
+}
+
+/**
+ * Dónde viven los topes mensuales (HU-006) y la constancia de su aviso. Lo implementa `datos` con
+ * Room. Es almacenamiento sin reglas: cuándo se avisa y qué reinicia el aviso lo deciden
+ * [RegistrarMovimiento] y [FijarTope]. Una instalación nueva no trae topes.
+ */
+interface RepositorioDeTopes {
+    /** Guarda el tope de su categoría con su constancia de aviso; reemplaza lo que hubiera. */
+    fun guardar(tope: Tope, aviso: AvisoDado?)
+
+    /** Quita el tope de esa categoría y su constancia; si no tenía, no hace nada. */
+    fun quitar(categoria: Categoria)
+
+    /** Todos los topes, en el orden del sistema de las categorías. */
+    fun todos(): List<Tope>
+
+    /** El tope de esa categoría, o `null` si no tiene. */
+    fun de(categoria: Categoria): Tope?
+
+    /** La constancia de aviso del tope de esa categoría, o `null` si no se ha avisado o no tiene tope. */
+    fun avisoDe(categoria: Categoria): AvisoDado?
 }
 
 /** La hora actual. Es un puerto para que las pruebas fijen el reloj. */
