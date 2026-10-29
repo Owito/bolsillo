@@ -791,3 +791,205 @@ fecha: 2026-10-29
   automática activa, `adb unroot` y el emulador apagado con `adb emu kill` (`adb devices` quedó vacío). En su base
   quedan los topes de Servicios (100.000) y Mercado (150.000) y el gasto de Servicios por 5.000.
 
+## 2026-10-29 · S11, editar o borrar un movimiento (HU-010, RF-09)
+
+### D-53 · El aviso del tope al editar o borrar: se reinicia si la categoría vuelve a quedar dentro
+
+```yaml
+decision: topes/aviso-al-corregir
+valor: una corrección (editar o borrar) que deja una categoría en su tope o por debajo, en el mes del movimiento, retira la constancia de aviso de ese mes; si sigue por encima, la constancia se queda y no se repite el aviso. Editar aplica la regla de D-43 al movimiento corregido (un gasto que deja su categoría por encima del tope en un mes sin aviso avisa una vez), pero solo si el movimiento es del mes actual de Bogotá. Borrar nunca avisa. Deshacer una edición o un borrado devuelve el movimiento y las constancias de las categorías tocadas como estaban
+detonante: la orden de S11 ("define con argumento qué pasa con el aviso del tope al editar o borrar un gasto, coherente con D-43")
+alternativas:
+  - retirar la constancia solo si se borra o se edita el gasto que la dio (como el Deshacer de D-43)   # descartado: con 190.000 + 46.000 (avisó el de 46.000), borrar el de 190.000 deja 46.000 de 200.000 y la constancia seguía; el gasto que de verdad pasara el tope ese mes ya no avisaría
+  - no tocar la constancia al corregir   # descartado: el mismo caso; el aviso se basó en un dato que la persona acaba de corregir
+  - avisar también al corregir un mes que ya terminó   # descartado: el aviso dice "llevas" (mes en curso) y la constancia es una por tope (D-44), así que avisar por septiembre borraría la de octubre y octubre avisaría dos veces
+  - avisar solo si la edición sube lo gastado   # descartado: una regla aparte para editar; con la misma regla de registrar, subir un gasto que cruza el tope avisa una vez y bajar uno que sigue por encima no repite (ya hay constancia)
+evidencia: TopesTest de D-43 sigue igual (registrar y su Deshacer no cambian); la regla vive una sola vez en AvisosDeTope (dominio) para registrar y corregir
+invariante: I-04 (corregir nunca se bloquea: el movimiento se guarda antes de mirar el tope) y RF-07 (una vez por tope y por mes, mientras la categoría siga por encima)
+verificacion: TopesAlCorregirTest (11 casos), PropiedadesDeLasCorreccionesTest.elAvisoDelTopeSigueLaReglaAlCorregir (300 secuencias al azar con semilla 20261029 contra la regla escrita aparte con un mapa; en la corrida final 162 avisos al editar, 184 reinicios y 170 ediciones por encima del tope sin aviso, 56 de ellas de meses terminados) y EditarYBorrarTest.subirUnGastoQueCruzaElTopeAvisaYBorrarUnoReiniciaElAviso
+fecha: 2026-10-29
+```
+
+- Las pruebas se comprobaron con dos mutaciones que se revirtieron sin versionarse. Quitar la condición del mes
+  actual hizo fallar `TopesAlCorregirTest.corregirUnMesQueYaTerminoNoAvisaNiTocaLaConstanciaDelActual`; la propiedad
+  no la detectó en su primera versión, porque el reloj al azar casi nunca salía de septiembre (avanzaba hasta 3 días
+  por paso desde el 1). Ahora empieza en cualquier día de septiembre y avanza hasta 12 días por paso, cuenta las
+  ediciones de meses terminados y exige que haya alguna; con eso la misma mutación también la hace fallar. Quitar el
+  reinicio al editar hizo fallar cinco pruebas (la propiedad y cuatro de `TopesAlCorregirTest`).
+- 🟡 Revisable con el grupo: corregir un gasto de un mes que ya terminó no avisa aunque ese mes pase su tope;
+  Categorías de ese mes sí muestra la barra en naranja y lo que va por encima (D-47).
+
+### D-54 · Al editar, tocar la categoría guarda, como al registrar; la actual va marcada
+
+```yaml
+decision: registro/modo-edicion
+valor: Editar abre la misma pantalla de Registro con "Editar gasto" o "Editar ingreso", el tipo y el monto cargados (el monto seleccionado, D-58), la fecha y la hora del movimiento como dato que no cambia ("Hoy, 29 oct · 11:11") y la categoría actual con contorno de 2 dp en acción y la palabra "Actual". Tocar una categoría guarda (D-06): la marcada si solo cambió el monto o el tipo, otra para cambiarla. La indicación dice "Toca una categoría y queda guardado; la marcada es la de ahora". Al guardar vuelve a la pantalla de donde se abrió el movimiento (Historial o Inicio) con "Cambios guardados: ..." y Deshacer
+detonante: la orden pide decidir entre que tocar la categoría guarde (D-06) o un botón Guardar si tocar la categoría no basta para distinguir el cambio de monto
+alternativas:
+  - un botón Guardar solo en modo edición   # descartado: dos maneras de guardar en la misma pantalla según de dónde se llegó (modelo mental partido, Norman), y el flujo entregado en el documento de diseño (tabla de transiciones) ya dice "Registro, tocar una categoría con monto mayor que cero: guarda; si se estaba editando, vuelve a Historial"
+  - editar dentro de la hoja de detalle   # descartado: copiaría el selector, el monto y el teclado de Registro (una sola implementación por pieza) y el wireframe manda Editar a Registro
+  - guardar en cada tecla   # descartado: guardaría montos a medias y no habría una unidad que deshacer
+evidencia: el problema de "cambiar solo el monto" se resuelve con la marca: la categoría que se toca para conservarla está a la vista y dicha en texto; el riesgo de tocar la equivocada lo cubre Deshacer, como en el registro (D-06, D-23)
+invariante: I-05 no aplica a editar (cuenta registrar desde Inicio), pero el mismo gesto mantiene un solo modelo; RegistroEnTresPasosTest pasa sin cambios
+verificacion: EditarYBorrarTest.corregirElMontoDeUnGasto y cambiarLaCategoriaOElTipo (la categoría actual dice "Actual" y está seleccionada para el lector), y en el emulador el paso de Transporte de 12.000 a 15.800 y de Otros a Mercado
+fecha: 2026-10-29
+```
+
+- La fecha no se puede cambiar al editar (D-28 dice monto, tipo y categoría; cambiar la fecha sigue fuera, D-34).
+- Registrar después de cerrar una edición sin guardar abre un registro nuevo: Registrar limpia lo que se estaba
+  editando (`EditarYBorrarTest.cerrarLaHojaORegistroSinGuardarNoCambiaNada`).
+
+### D-55 · Actualizar por identificador, sin cambiar el esquema
+
+- El puerto de movimientos suma `actualizar(movimiento)` (reemplaza el que tiene el mismo id; si no existe es un
+  error, corregir nunca crea) y `deId(id)`. Room los implementa con `@Update` (un `UPDATE ... WHERE id = ?` que
+  devuelve las filas cambiadas; el repositorio exige 1) y una consulta por la clave primaria. La base sigue en la
+  versión 2: `git diff -- datos/schemas` quedó vacío después de compilar y `EsquemaTest` y `MigracionTest` pasan sin
+  cambios.
+- El identificador y el instante los conserva el dominio (`copy` de tipo, monto y categoría) y `Edicion` exige que
+  sean iguales antes y después.
+- Descartado: `@Upsert` (corregir un movimiento que no existe lo crearía en silencio) y un `UPDATE` de tres columnas
+  (protegería el instante también en la capa de datos, pero el puerto tendría una forma distinta a la de guardar
+  para algo que el dominio ya garantiza y prueba).
+- Verificación: `CorreccionesEnLaBaseTest` (SQLite real en disco: lo editado se lee igual al reabrir con los
+  nanosegundos 123.456.789 y 999.999.999, borrar y deshacer devuelve la fila idéntica aunque se cierre la base en
+  medio, Room igual que el repositorio en memoria, y la constancia retirada por una corrección sigue retirada al
+  reabrir).
+
+### D-56 · La hoja del movimiento: Editar arriba, Borrar al final y separado
+
+- Es una hoja modal de Material 3, como la del tope (D-48): Atrás y tocar fuera la cierran sin cambiar nada y el
+  lector de pantalla queda dentro. Sigue el wireframe de detalle del documento de diseño: "Movimiento" con el
+  cierre, la categoría con su icono, "Gasto · hoy, jueves 29 de octubre, 9:48", el monto, "Se puede cambiar el
+  monto, el tipo o la categoría; la fecha se conserva.", Editar (el botón principal en verde) y Borrar.
+- Fitts: Borrar va al final, con 24 dp de espacio además de los 12 dp entre elementos (48 dp entre los dos botones:
+  127 px en el emulador a densidad 420), con contorno de 2 dp y texto en `fallo` (el rol `error` de Material).
+  Cada botón mide 56 dp de alto y el lector oye qué hace: "Borrar el gasto de 12.000 pesos en Transporte".
+- Desde Inicio es la misma pieza (`FilaDeMovimiento` en `MovimientosPorDia`), así que tocar una de las cinco filas
+  de "Movimientos" abre la misma hoja; la confirmación queda en Inicio. La fila es un botón de 64 dp de alto con la
+  acción "ver el detalle".
+- Descartado: la nota punteada del wireframe ("Borrar no pide confirmación...") como texto de la app (es una
+  anotación del wireframe), un diálogo de confirmación (D-28), Borrar lleno en rojo (competiría con Editar) e
+  icono de papelera (no está en `iconos.svg`).
+- Contraste desde el tema (`ContrasteTest`, pares nuevos con nombre propio; los valores ya estaban medidos): `fallo`
+  sobre `superficie` 6,57:1 en claro y 7,44:1 en oscuro (D-49), y el contorno de la categoría actual en `acción`.
+  Los mínimos de la app no cambian.
+
+### D-57 · La confirmación con Deshacer va en la pantalla donde se hizo
+
+- `ConfirmacionDeRegistro` pasa a `ConfirmacionConDeshacer` (texto, aviso del tope y Deshacer), y el estado guarda
+  una `Confirmacion` con la pantalla en la que se muestra: Inicio tras registrar (como antes) e Inicio o Historial,
+  de donde se abrió el movimiento, tras editar o borrar. Ir a otra pantalla la descarta (D-23 sin cambios).
+- Textos: "Cambios guardados: gasto de $ 15.800 en Transporte." y "Movimiento borrado: gasto de $ 23.700 en
+  Mercado." (empieza con el "Movimiento borrado" del documento de diseño y dice qué se borró). El lector oye "Deshacer
+  los cambios" o "Deshacer el borrado".
+- Deshacer de un registro sigue igual (D-43); el de una edición o un borrado devuelve el movimiento idéntico (mismo
+  id, tipo, monto, categoría e instante) y las constancias del tope de antes.
+
+### D-58 · El monto cargado como seleccionado vive en MontoEnEdicion
+
+- La hoja del tope guardaba en un estado local si el monto seguía "intacto" (D-48). Editar necesita lo mismo
+  (18.500 cargado y 1, 5, 8, 0, 0 debe dar 15.800, no 1.850.015.800), así que `MontoEnEdicion` sabe estar
+  seleccionado: la primera tecla lo reemplaza, borrar lo vacía y escribir de una vez también lo reemplaza. Una sola
+  implementación para las dos (commit aparte, `refactor(ui)`); las pruebas de la hoja del tope pasan sin cambios.
+
+### D-59 · Lo que salió al probar
+
+- `hasVisualOverflow` del resultado de texto que entrega la semántica no sirve para buscar recortes: compara con el
+  ancho máximo que se le ofreció al texto, no con el que ocupa, y marcó "Transporte" como recortado (103 px de
+  ancho, máximo 556 px). La prueba de letra al 130 % mira en cambio si el texto cabe en el ancho de su nodo o bajó de
+  línea, si se corta por abajo y si termina en puntos suspensivos; se comprobó que detecta un recorte forzando la
+  explicación de la hoja a una línea (falló con "no cabe en 328 px y no bajó de línea") y se revirtió.
+- La hoja modal es una ventana emergente del tamaño de la ventana de la prueba, no de la caja de 360 dp: con la
+  ventana por defecto el título de la hoja ocupó 560 px, más que la caja entera. La prueba de 130 % corre con
+  `runDesktopComposeUiTest(360, 800)` y comprueba que la hoja mida 360 dp o menos.
+- En el volcado de `uiautomator`, el botón clicable es el nodo padre y la descripción y el rol salen como hijos sin
+  clic: son los nodos que Compose agrega para el lector cuando un nodo que fusiona a sus hijos tiene descripción y
+  rol. No es un defecto; tocar por coordenadas funciona. ❓ Cómo lo lee TalkBack no se oyó (D-34).
+
+### D-60 · Los escenarios de HU-010, uno por prueba
+
+| Escenario | Dominio y datos | Pantalla |
+|---|---|---|
+| corregir el monto de un gasto | `CorregirMovimientoTest.corregirElMontoDeUnGasto` | `EditarYBorrarTest.corregirElMontoDeUnGasto` (Historial, hoja, Editar, 1-5-8-0-0, Transporte; saldo de Inicio de 1.036.200 a 1.038.900) |
+| cambiar la categoría o el tipo | `CorregirMovimientoTest.cambiarLaCategoriaOElTipo` | `EditarYBorrarTest.cambiarLaCategoriaOElTipo` (de Otros a Mercado con su fecha y su monto, y de gasto a ingreso) |
+| borrar sin confirmación y con deshacer | `CorregirMovimientoTest.borrarSinConfirmacionYConDeshacer` | `EditarYBorrarTest.borrarSinConfirmacionYConDeshacer` (un toque, sin otra hoja ni diálogo, Salió de 2.163.800 a 2.145.300 y el aviso con Deshacer) |
+| deshacer un borrado | `CorregirMovimientoTest.deshacerUnBorrado` (con nanosegundos) y `CorreccionesEnLaBaseTest.borrarYDeshacerDevuelveLaFilaIdenticaAunqueSeReabraEnMedio` | `EditarYBorrarTest.deshacerUnBorrado` (el movimiento igual al original) |
+| la edición respeta las reglas del dinero | `CorregirMovimientoTest.laEdicionRespetaLasReglasDelDinero` (`Dinero(0)` no se puede construir) | `EditarYBorrarTest.laEdicionRespetaLasReglasDelDinero` (borrar vacía el monto, tocar la categoría no guarda y dice "El monto debe ser mayor que cero...") |
+
+- Propiedades (`PropiedadesDeLasCorreccionesTest`, 300 casos cada una, semilla 20261029): editar y volver a los
+  valores originales deja movimientos y meses iguales, y cada edición mueve el saldo de su mes exactamente lo que
+  cambió el movimiento; editar y deshacer, y borrar y deshacer, dejan movimientos, meses y constancias iguales.
+
+### D-61 · Lo que queda
+
+- El archivo de la historia (`D:\gestion\poli-pm-bolsillo\backlog\historias\HU-010-editar-o-borrar-movimiento.md`)
+  está fuera de este repositorio y no se actualizó (estado, fechas reales, subtareas).
+- ❓ TalkBack sigue sin correrse (D-34): la fila, la hoja y las confirmaciones están probadas en la semántica.
+- Cambiar la fecha de un movimiento sigue fuera (D-34). Corregir un mes terminado no avisa (D-53, revisable).
+- 🟡 `versionCode` sigue en 1 (D-52).
+
+### S11 · Verificación (29-oct)
+
+- Pruebas: `./gradlew :dominio:jvmTest :datos:jvmTest :ui:jvmTest --rerun-tasks --no-daemon --console=plain` da
+  `BUILD SUCCESSFUL`: 203 pruebas, 0 fallos (dominio 94, datos 21, ui 88; eran 69, 15 y 76 al empezar, contadas de
+  los XML de resultados). `RegistroEnTresPasosTest` pasa (2 casos) sin cambios. Nuevas: `CorregirMovimientoTest` 10,
+  `TopesAlCorregirTest` 11, `PropiedadesDeLasCorreccionesTest` 4, `CorreccionesEnLaBaseTest` 6, `EditarYBorrarTest`
+  10 y 2 más en `LogicaDeInterfazTest`.
+- `./gradlew :app:android:assembleDebug :app:android:verificarSinInternetDebug :app:escritorio:compileKotlinJvm --no-daemon --console=plain`:
+  `BUILD SUCCESSFUL`. `aapt2 dump permissions` (build-tools 36.0.0) sobre `android-debug.apk` no muestra `INTERNET`
+  (solo `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`).
+- I-07: `scripts/metrica-codigo-comun.sh` da 4.594 de 4.695 líneas en código común, 97,8 %.
+- Emulador `Pixel_6_API_35` (1080 x 2400, densidad 420). Estado al arrancar: `font_scale` 1.0, modo noche "no",
+  `animator_duration_scale` sin fijar, hora automática activa, zona America/Bogota, sin root; instalada la app de S10.
+- Instalar encima (I-01): con la versión de S10, Inicio decía saldo $ 3.120.300, ingresos + $ 3.450.000 y gastos
+  − $ 329.700. Después de `adb install -r` del APK nuevo, sin borrar datos, el volcado de Inicio salió idéntico
+  (`diff` sin diferencias).
+- Editar un monto: en el Historial, Transporte de las 11:11 (12.000) abrió la hoja; Editar abrió "Editar gasto" con
+  $ 12.000, "Hoy, 29 oct · 11:11" y Transporte "Actual"; 1-5-8-0-0 dejó "Monto: 15.800 pesos" y tocar Transporte
+  volvió al Historial con la fila en − $ 15.800, Salió de − $ 329.700 a − $ 333.500, el día de − $ 311.200 a
+  − $ 315.000 y "Cambios guardados: gasto de $ 15.800 en Transporte." con Deshacer. Inicio: saldo de $ 3.120.300 a
+  $ 3.116.500 (−3.800).
+- Cambiar la categoría: el gasto de Otros de las 11:12 (41.200) pasó a Mercado con la misma hora; Salió siguió en
+  − $ 333.500 y en Inicio Mercado pasó de 78.000 a 119.200 con el saldo igual.
+- Borrar y deshacer: Mercado de las 11:11 (23.700) se borró con un toque en Borrar: la fila desapareció, Salió bajó a
+  − $ 309.800 y el día a − $ 291.300, con "Movimiento borrado: gasto de $ 23.700 en Mercado." y Deshacer. Con el
+  sistema en oscuro el aviso siguió ahí; Deshacer devolvió la fila (Mercado, Gasto · 11:11, − $ 23.700) y Salió a
+  − $ 333.500.
+- Para dejar los datos como estaban, Transporte se editó de vuelta a 12.000 (desde la hoja con la letra al 130 %) y
+  el gasto de 41.200 volvió a Otros: el volcado de Inicio salió idéntico al de antes de instalar y Salió − $ 329.700.
+- Arranque, dato para I-08 y no umbral: `am start -W` dio `TotalTime` 2.580 ms con la versión de S10 en el primer
+  arranque tras encender y 1.768 ms en el primero tras instalar. 🟡 Es el emulador, no el teléfono de pruebas.
+- Capturas en `capturas/editar-borrar/` (6, de 1080 x 2400), revisadas una por una:
+
+| Captura | Qué se revisó |
+|---|---|
+| `hoja-detalle-transporte-claro.png` | la hoja sobre el Historial oscurecido: "Movimiento" y el cierre, el icono de Transporte, "Gasto · hoy, jueves 29 de octubre, 11:11", $ 12.000, la explicación, Editar en verde y, más abajo y separado, Borrar con contorno y texto en rojo |
+| `registro-modo-edicion-claro.png` | "Editar gasto", Gasto elegido, $ 12.000 con el cursor, "Hoy, 29 oct · 11:11", la indicación de edición y Transporte con contorno verde y "Actual" |
+| `historial-tras-editar-claro.png` | Salió − $ 333.500, la fila de Transporte en − $ 15.800 y "Cambios guardados: gasto de $ 15.800 en Transporte." con Deshacer sobre Registrar |
+| `aviso-borrado-deshacer-claro.png`, `aviso-borrado-deshacer-oscuro.png` | sin la fila de 23.700, Salió − $ 309.800 y "Movimiento borrado: gasto de $ 23.700 en Mercado." con Deshacer, en claro y en oscuro |
+| `hoja-detalle-texto-130-claro.png` | con `font_scale` 1.3: la franja en filas detrás, la línea de la fecha baja la hora a otro renglón, el monto, la explicación en dos líneas y Editar y Borrar completos, sin recortes y sin desplazar la hoja |
+
+- Al terminar: `font_scale` 1.0, modo noche "no" (como al arrancar), `animator_duration_scale` sin tocar, hora
+  automática activa, sin root (no se usó), y el emulador apagado con `adb emu kill` (`adb devices` quedó vacío).
+- 🟡 En el emulador no se sacó la base para comparar las filas columna por columna (se usó la pantalla); que el
+  instante se conserve hasta el nanosegundo lo prueba `CorreccionesEnLaBaseTest` sobre SQLite real.
+
+## Estado de las historias al cerrar S11
+
+Leído del código, de las pruebas y de las capturas de este repositorio; el estado del backlog en `D:\gestion` no
+se tocó.
+
+| Historia | Estado | Lo que lo respalda |
+|---|---|---|
+| HU-001 Registrar un gasto | hecho | `RegistroEnTresPasosTest` (tres interacciones y el total de gastos de 2.145.300 a 2.163.800), `PantallasTest.sinMontoTocarUnaCategoriaNoGuardaYLoDice`, `LogicaDeInterfazTest.elTecladoSoloAceptaPesosEnterosSinCerosALaIzquierda`; captura `02-registro.png` |
+| HU-002 Registrar un ingreso | hecho en el código (en el backlog sigue en borrador) | `RegistroEnTresPasosTest.conElTecladoPropioTambienBastaElegirLaCategoriaParaGuardar` (guarda como ingreso y el saldo sube), `PantallasTest.elSelectorCambiaElTituloYMarcaLaOpcionElegida`, `HistorialPorMesTest.listaLosMovimientosDelMesDelMasRecienteAlMasAntiguo` ("Ingreso · 8:15" con +); 🟡 ninguna prueba usa las cifras del escenario 2 (1.054.700 + 500.000) |
+| HU-003 Balance del mes | hecho | `BalanceDelMesTest`, `MesDeBogotaTest.elGastoDeLaUltimaNocheDelMesCuentaEnEseMesYNoEnElSiguiente`, `PantallasTest.unMesSinMovimientosMuestraSaldoCeroYElEstadoVacio` y `unSaldoNegativoSeMuestraConSuSigno`; captura `03-inicio.png` |
+| HU-004 Historial por mes | hecho | `HistorialPorMesTest` (un caso por escenario, D-40); capturas `historias/historial-*` |
+| HU-005 Clasificar por categoría | hecho en el código, con las seis categorías fijas de D-28 (en el backlog sigue en borrador) | `RegistrarMovimientoTest.losSlugsDeLasCategoriasSonEstablesYUnicos`, `PropiedadesDelDineroTest.laSumaPorCategoriaEsElTotalDeGastos`, `BalanceDelMesTest.lasCategoriasSinGastosAparecenEnCeroYLosIngresosNoCuentan`; captura `cuenta-clara/categorias-claro.png`; 🟡 ninguna prueba usa las cifras del escenario 2 (84.500 + 120.000) |
+| HU-006 Tope mensual | hecho | `TopesTest`, `PropiedadesDeLosTopesTest`, `TopesEnPantallaTest` (D-51); capturas `topes/` |
+| HU-007 Gráfico del mes | hecho | `GraficoDelMesTest` (un caso por escenario, D-40); capturas `historias/resumen-*` |
+| HU-008 Datos solo en el teléfono | parcial | `PersistenciaTest` (diez movimientos tras cerrar), `MigracionTest` e instalar encima en el emulador en S5, S10 y S11, `verificarSinInternetDebug` y `aapt2` sin `INTERNET`; ❓ el escenario "funciona igual sin conexión" (modo avión) nunca se corrió: se averigua con `adb shell cmd connectivity airplane-mode enable`, registrar un gasto y ver el balance |
+| HU-009 Apariencia de app de finanzas | parcial | `ContrasteTest`, `TokensTest`, `CategoriaEnLaFilaTest`, `GraficoDelMesTest.elGraficoSeEntiendeSinDistinguirColores`, `RegistroEnTresPasosTest`, `MarcoTest.registrarYCadaDestinoMidenAlMenosCuarentaYOcho`; capturas al 130 % de las cinco pantallas (`cuenta-clara/`, `historias/`, `topes/`); ❓ "el saldo se ve primero, sin desplazar" en 360 dp no tiene prueba ni captura (las capturas son a 411 dp): lo resolvería una prueba en `runDesktopComposeUiTest(360, 640)` que mire que el saldo y los paneles están dentro del lienzo sin desplazar |
+| HU-010 Editar o borrar un movimiento | hecho | `CorregirMovimientoTest`, `TopesAlCorregirTest`, `PropiedadesDeLasCorreccionesTest`, `CorreccionesEnLaBaseTest`, `EditarYBorrarTest` (D-60); capturas `editar-borrar/` |
+
