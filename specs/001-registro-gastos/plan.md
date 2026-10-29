@@ -103,6 +103,25 @@ hojas modales.
   se corrige ese artefacto (nunca las pruebas) y se repite.
 - **Límite:** es un experimento; el dominio regenerado no se integra a `main` sin que Carlos lo decida.
 
+## Detalle de diseño que sostiene FR-027, FR-042 y FR-043
+
+La spec dice el comportamiento; aquí queda cómo se ve hoy, para que un cambio de diseño no obligue a tocar los FR.
+
+- **FR-027 (topes en Categorías):** con tope, "Llevas $ X de $ Y", el porcentaje y una barra hacia el tope en el color
+  de la categoría; pasado el tope, la barra va en el rol `alerta` (naranja) con la marca del tope en `tinta`, y
+  "$ N por encima del tope" en el contenedor de alerta; nunca en `fallo` (D-49, `ui/AGENTS.md:29-36`). Piezas:
+  `BarraDelTope` y `AvisoDeTope` (`ui/AGENTS.md:67`).
+- **FR-042 (estructura de app de finanzas):** Inicio con la tarjeta del mes arriba (saldo, ingresos, gastos, cinta del
+  avance del mes y candado "Guardado solo en este teléfono"), "Movimientos" agrupado por día con el icono de la
+  categoría en un círculo de su tinte, la barra de navegación inferior con Inicio, Historial, Resumen y Categorías, y
+  Registrar con la forma del botón flotante extendido anclado en el muelle de `MarcoDePantalla` (un `Scaffold` con el
+  muelle como barra inferior), así que el contenido termina encima (D-32, `ui/AGENTS.md:12-15`,
+  `docs/diseno/cuenta-clara.md:65`).
+- **FR-043 (una sola definición del tema):** la definición es `docs/diseno/tokens/cuenta-clara.json`, de la dirección
+  "Cuenta clara" (`docs/diseno/cuenta-clara.md`); el tema de Compose (`ColoresDeBolsillo`, `TipografiaDeBolsillo` con
+  Manrope, `Medidas`, `Formas`, `Movimiento` y `TemaDeBolsillo`, `ui/AGENTS.md:51-54`) la copia, y `TokensTest` la
+  compara (D-30, D-31).
+
 ## Estructura del proyecto
 
 ### Documentación (esta funcionalidad)

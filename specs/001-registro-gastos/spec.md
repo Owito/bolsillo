@@ -55,8 +55,10 @@ máximo tres pasos, **para** no olvidarlo y saber de verdad en qué se me va la 
 **Escenarios de aceptación**:
 
 1. **Dado** que estoy en Inicio con las seis categorías disponibles, **Cuando** toco Registrar, escribo 18.500 y toco
-   "Transporte", **Entonces** el gasto queda guardado sin pedirme más datos.
-   Evaluación: `ui/pantallas/RegistroEnTresPasosTest.kt`, `unGastoSeRegistraEnTresInteraccionesYElBalanceCambia`.
+   "Transporte", **Entonces** el gasto queda guardado en tres interacciones, sin pedirme más datos. Escribir el monto
+   cuenta como una sola interacción, aunque con el teclado propio sean varias teclas: es la decisión D-19 de la
+   bitácora, no una regla nueva.
+   Evaluación: `ui/pantallas/RegistroEnTresPasosTest.kt`, `unGastoSeRegistraEnTresInteraccionesYElBalanceCambia`, que cuenta así las tres interacciones (`RegistroEnTresPasosTest.kt:50-52`: tocar Registrar, escribir "18500" de una vez y tocar Transporte).
 2. **Dado** que el total de gastos de octubre de 2026 es 2.145.300 pesos, **Cuando** registro un gasto de 18.500 el
    28 de octubre, **Entonces** el total de gastos de octubre pasa a 2.163.800 pesos.
    Evaluación: `dominio/BalanceDelMesTest.kt`, `unGastoSumaAlTotalDeGastosDelMes`; `ui/pantallas/RegistroEnTresPasosTest.kt`, `unGastoSeRegistraEnTresInteraccionesYElBalanceCambia`.
@@ -72,6 +74,15 @@ máximo tres pasos, **para** no olvidarlo y saber de verdad en qué se me va la 
 6. (descubierto, D-06) **Dado** que abrí Registro, **Cuando** lo cierro sin tocar una categoría, **Entonces** vuelvo
    a Inicio sin que se guarde nada.
    Evaluación: `ui/pantallas/PantallasTest.kt`, `cerrarElRegistroVuelveSinGuardar`.
+7. (FR-003) **Dado** un reloj fijo y un generador de identificadores, **Cuando** registro un gasto, **Entonces** el
+   movimiento guardado lleva el instante del reloj y el identificador nuevo.
+   Evaluación: `dominio/RegistrarMovimientoTest.kt`, `registraUnGastoConElInstanteDelRelojYLoGuarda` y `elRelojDelSistemaVaAlMilisegundo`.
+8. (FR-008, D-19) **Dado** que estoy en Registro, **Cuando** escribo el monto de una vez con la acción de accesibilidad
+   de texto, **Entonces** el monto queda con sus dígitos y cuenta como una sola interacción.
+   Evaluación: `ui/pantallas/RegistroEnTresPasosTest.kt`, `unGastoSeRegistraEnTresInteraccionesYElBalanceCambia` (`RegistroEnTresPasosTest.kt:51`); `ui/LogicaDeInterfazTest.kt`, `elMontoEscritoDeUnaVezSeQuedaConLosDigitos`.
+9. (FR-008, D-19) **Dado** que estoy en Registro con un teclado físico, **Cuando** tecleo el monto, **Entonces** el monto
+   queda con sus dígitos.
+   Evaluación: ❓ falta (el código lo atiende en `Monto.kt:65`, pero ninguna prueba lo ejercita; T034).
 
 ---
 
@@ -88,7 +99,7 @@ balance del mes muestre lo que de verdad me queda.
 
 1. **Dado** que estoy en Registro, **Cuando** elijo "Ingreso", escribo el monto y toco una categoría, **Entonces** el
    movimiento queda guardado como ingreso y no como gasto.
-   Evaluación: `ui/pantallas/RegistroEnTresPasosTest.kt`, `conElTecladoPropioTambienBastaElegirLaCategoriaParaGuardar`; `ui/pantallas/PantallasTest.kt`, `elSelectorCambiaElTituloYMarcaLaOpcionElegida`.
+   Evaluación: `ui/pantallas/RegistroEnTresPasosTest.kt`, `conElTecladoPropioTambienBastaElegirLaCategoriaParaGuardar` (guarda y comprueba que el tipo es ingreso). Complementaria: `ui/pantallas/PantallasTest.kt`, `elSelectorCambiaElTituloYMarcaLaOpcionElegida` (solo el selector).
 2. **Dado** que el saldo de octubre de 2026 es 1.054.700 pesos, **Cuando** registro un ingreso de 500.000 el 28 de
    octubre, **Entonces** el saldo de octubre pasa a 1.554.700 pesos.
    Evaluación: ❓ falta un caso con estas cifras; la regla la cubre `dominio/PropiedadesDelDineroTest.kt`, `elBalanceEsIngresosMenosGastos`.
@@ -162,6 +173,13 @@ al más antiguo, **para** encontrar en qué gasté.
 8. (descubierto, D-37) **Dado** que miro un mes anterior, **Cuando** registro un movimiento, **Entonces** la app vuelve
    al mes actual y muestra el cambio.
    Evaluación: `ui/pantallas/HistorialPorMesTest.kt`, `registrarDesdeUnMesAnteriorVuelveAlActualYMuestraElCambio`; `ui/LogicaDeInterfazTest.kt`, `registrarDesdeUnMesAnteriorVuelveAlActual`.
+9. (FR-014) **Dado** que tengo movimientos en varios días de octubre de 2026, **Cuando** abro el Historial, **Entonces**
+   los veo agrupados por día de Bogotá, del más reciente al más antiguo, cada fila con su categoría, la palabra Gasto o
+   Ingreso con la hora y el monto con signo.
+   Evaluación: `ui/pantallas/PantallasTest.kt`, `elHistorialAgrupaPorDiaConSuTotalYFiltra`; `dominio/PorDiaTest.kt`, `agrupaDelDiaMasRecienteAlMasAntiguoYDentroDelDiaTambien`; `ui/componentes/CategoriaEnLaFilaTest.kt`, `cadaCategoriaLlevaIconoNombreYColorEnClaro`.
+10. (FR-016) **Dado** que el mes tiene ingresos y gastos, **Cuando** elijo el filtro Gastos y después Ingresos,
+    **Entonces** el Historial muestra solo los movimientos de ese tipo.
+    Evaluación: `ui/pantallas/PantallasTest.kt`, `elHistorialAgrupaPorDiaConSuTotalYFiltra`.
 
 ---
 
@@ -178,7 +196,7 @@ cada una, **para** saber en qué se me va la plata.
 
 1. **Dado** que acabo de instalar la app, **Cuando** registro mi primer gasto, **Entonces** puedo elegir entre Mercado,
    Transporte, Servicios, Salud, Ocio y Otros.
-   Evaluación: `dominio/RegistrarMovimientoTest.kt`, `losSlugsDeLasCategoriasSonEstablesYUnicos`; captura `capturas/cuenta-clara/registro-claro.png`.
+   Evaluación: captura `capturas/cuenta-clara/registro-claro.png` (Registro con las seis, cada una con icono y nombre). Ninguna prueba de interfaz las enumera en Registro.
 2. **Dado** que en octubre de 2026 registré dos gastos de Mercado por 84.500 y 120.000 pesos, **Cuando** veo las
    categorías de octubre, **Entonces** Mercado suma 204.500 pesos.
    Evaluación: ❓ falta un caso con estas cifras; la regla la cubre `dominio/PropiedadesDelDineroTest.kt`, `laSumaPorCategoriaEsElTotalDeGastos`.
@@ -240,6 +258,12 @@ lo paso, **para** corregir a tiempo sin que la app me impida anotar.
 12. (descubierto, D-47) **Dado** que miro Categorías de un mes ya terminado, **Cuando** veo una tarjeta con tope,
     **Entonces** compara con el tope de hoy y lo dice.
     Evaluación: `ui/pantallas/TopesEnPantallaTest.kt`, `enUnMesAnteriorSeComparaConElTopeDeHoyYLoDice`.
+13. (FR-021) **Dado** que Servicios no tiene tope, **Cuando** abro su hoja, escribo 500.000 con el teclado propio y toco
+    "Guardar tope", **Entonces** Servicios queda con un tope de 500.000.
+    Evaluación: `ui/pantallas/TopesEnPantallaTest.kt`, `fijarUnTopeDesdeLaHojaConElTecladoPropio`.
+14. (FR-021) **Dado** que Mercado tiene un tope de 600.000, **Cuando** lo ajusto a 900.000 y después lo quito,
+    **Entonces** primero queda en 900.000 y después vuelve a "Sin tope".
+    Evaluación: `ui/pantallas/TopesEnPantallaTest.kt`, `ajustarEmpiezaConElTopeDeHoyYQuitarloVuelveASinTope`.
 
 ---
 
@@ -293,7 +317,7 @@ lo paso, **para** corregir a tiempo sin que la app me impida anotar.
    Evaluación: `datos/PersistenciaTest.kt`, `loGuardadoSeLeeIgualDespuesDeCerrarYReabrirLaBase` y `cientosDeMovimientosGeneradosSobrevivenAlCierre`.
 2. **Dado** que tengo movimientos registrados, **Cuando** instalo una versión nueva encima de la anterior,
    **Entonces** conservo todos los movimientos.
-   Evaluación: `datos/MigracionTest.kt`, `conElAyudanteDeRoomLaV1MigraALaV2YValidaElEsquema` y `unaBaseArmadaConElSqlDelEsquema1SeAbreConLaVersion2SinPerderNada`.
+   Evaluación: migración de la base, no instalación real en un teléfono: `datos/MigracionTest.kt`, `conElAyudanteDeRoomLaV1MigraALaV2YValidaElEsquema` y `unaBaseArmadaConElSqlDelEsquema1SeAbreConLaVersion2SinPerderNada`. La instalación encima en un teléfono queda ❓ (E-048 de `evals.md`).
 3. **Dado** que el teléfono está en modo avión, **Cuando** registro un gasto y consulto el balance, **Entonces** todo
    funciona igual que con conexión.
    Evaluación: ❓ falta (nunca se corrió; `descubrimiento.md:228-229`).
@@ -344,8 +368,8 @@ finanzas personales, **para** entenderla sin aprender un estilo nuevo.
 8. (descubierto, D-42) **Dado** que cambio el tamaño de letra con la app abierta, **Cuando** la actividad se recrea,
    **Entonces** ninguna pantalla abre desplazada.
    Evaluación: `ui/pantallas/RecrearLaActividadTest.kt`, `despuesDeRecrearNingunaPantallaAbreDesplazada`.
-9. (descubierto, D-31) **Dado** los tokens de `docs/diseno/tokens/cuenta-clara.json`, **Cuando** se compara el tema,
-   **Entonces** colores, roles, tipografía, medidas y movimiento son iguales al JSON.
+9. (descubierto, D-31) **Dado** la definición única del tema (ver `plan.md`), **Cuando** se compara con el tema de la
+   app, **Entonces** colores, roles, tipografía, medidas y movimiento son iguales.
    Evaluación: `ui/tema/TokensTest.kt` (6 métodos); `ui/componentes/IconosTest.kt`, `cadaSimboloDelSvgEstaEnLaAppConSusTrazos`.
 10. (intención I-09) **Dado** que TalkBack está activo, **Cuando** recorro las cinco pantallas, **Entonces** cada
     control, monto y gráfico se anuncia con su texto.
@@ -388,12 +412,18 @@ finanzas personales, **para** entenderla sin aprender un estilo nuevo.
 8. (descubierto, D-53) **Dado** un tope de Ocio sin aviso este mes, **Cuando** subo un gasto de Ocio de este mes y
    la categoría pasa el tope, **Entonces** avisa una sola vez.
    Evaluación: `dominio/TopesAlCorregirTest.kt`, `subirUnGastoDelMesQuePasaElTopeAvisaUnaSolaVez`; `ui/pantallas/EditarYBorrarTest.kt`, `subirUnGastoQueCruzaElTopeAvisaYBorrarUnoReiniciaElAviso`.
-9. (descubierto, D-53) **Dado** un gasto de un mes ya terminado, **Cuando** lo corrijo, **Entonces** no avisa ni toca
+9. (descubierto, D-53; FR-041) **Dado** un gasto de un mes ya terminado, **Cuando** lo corrijo, **Entonces** no avisa ni toca
    la constancia del mes actual.
    Evaluación: `dominio/TopesAlCorregirTest.kt`, `corregirUnMesQueYaTerminoNoAvisaNiTocaLaConstanciaDelActual`.
 10. (descubierto, D-55) **Dado** un movimiento editado, **Cuando** cierro y reabro la base, **Entonces** se lee igual,
     con el mismo identificador y el mismo instante hasta el nanosegundo.
     Evaluación: `datos/CorreccionesEnLaBaseTest.kt`, `loEditadoSeLeeIgualDespuesDeCerrarYReabrir`; `dominio/CorregirMovimientoTest.kt`, `editarConservaElIdentificadorYElInstanteExacto`.
+11. (FR-040) **Dado** que corregí el gasto de Ocio que había dado el aviso del mes, **Cuando** toco Deshacer tras la
+    edición o tras el borrado, **Entonces** el movimiento vuelve idéntico y la constancia del aviso queda como estaba.
+    Evaluación: `dominio/TopesAlCorregirTest.kt`, `deshacerLaEdicionODelBorradoDejaLaConstanciaComoEstaba`; `dominio/CorregirMovimientoTest.kt`, `deshacerUnaEdicionDevuelveElMovimientoIdentico`; `dominio/PropiedadesDeLasCorreccionesTest.kt`, `editarYDeshacerDejaTodoIgualConLasConstancias` y `borrarYDeshacerDejaLaListaIgual`; `datos/CorreccionesEnLaBaseTest.kt`, `deshacerUnaEdicionDejaLaFilaComoEstaba`.
+12. (FR-041) **Dado** que Ocio pasó su tope este mes, **Cuando** borro un gasto de Ocio, **Entonces** no aparece ningún
+    aviso de tope.
+    Evaluación: `ui/pantallas/EditarYBorrarTest.kt`, `subirUnGastoQueCruzaElTopeAvisaYBorrarUnoReiniciaElAviso` (ningún aviso después de borrar); `dominio/TopesAlCorregirTest.kt`, `borrarUnGastoSinVolverAlTopeConservaLaConstancia`.
 
 ### Casos de borde
 
@@ -425,7 +455,8 @@ finanzas personales, **para** entenderla sin aprender un estilo nuevo.
 Registro (US1, US2):
 
 - **FR-001**: El sistema debe guardar un gasto cuando, desde Inicio, la persona toca Registrar, escribe un monto
-  válido y toca una categoría, sin pedir otro dato ni otra confirmación. (I-05; HU-001; D-06)
+  válido y toca una categoría, sin pedir otro dato ni otra confirmación. Escribir el monto cuenta como una sola
+  interacción, sea de una vez o tecla por tecla. (I-05; HU-001; D-06, D-19)
 - **FR-002**: El sistema debe registrar un ingreso por el mismo flujo cuando la persona elige "Ingreso" antes de tocar
   la categoría. (I-03; HU-002; D-08)
 - **FR-003**: El sistema debe asignar a cada movimiento nuevo el instante del reloj del teléfono y un identificador
@@ -487,8 +518,8 @@ Topes (US6):
 - **FR-026**: El sistema debe contar cada tope por mes calendario de Bogotá y, en un mes ya terminado, comparar con el
   tope de hoy y decirlo. (I-06; HU-006; D-47)
 - **FR-027**: El sistema debe mostrar en Categorías, por cada tope, lo gastado frente al tope y un porcentaje entero que
-  no llega a 100 antes de alcanzarlo; si se pasó, cuánto va por encima, con la barra en el color de alerta y la marca
-  del tope. (HU-006; D-46, D-49)
+  no llega a 100 antes de alcanzarlo; si se pasó, debe decir en texto cuánto va por encima y marcar en la barra dónde
+  está el tope. Cómo se ve, en `plan.md`. (HU-006; D-46, D-49)
 - **FR-028**: El sistema debe redactar los textos de los topes sin culpa: nunca "te pasaste", "fallaste", "cuidado",
   "mal", "excediste" ni "alerta", y sin exclamaciones. (HU-006; D-49)
 
@@ -534,11 +565,13 @@ Edición (US10):
 
 Apariencia y accesibilidad (US9):
 
-- **FR-042**: El sistema debe seguir la estructura de app de finanzas personales: tarjeta del saldo del mes arriba,
-  movimientos por día con el icono de su categoría, barra inferior con Inicio, Historial, Resumen y Categorías, y
-  Registrar siempre a la vista sin tapar contenido. (I-09; HU-009; D-29, D-32)
-- **FR-043**: El sistema debe tomar colores, tipografía, medidas y movimiento de `docs/diseno/tokens/cuenta-clara.json`,
-  en tema claro y oscuro. (I-09; HU-009; D-31)
+- **FR-042**: El sistema debe seguir la estructura de una app de finanzas personales: el saldo del mes es lo primero
+  de Inicio, los movimientos van agrupados por día con su categoría reconocible, las cuatro secciones están siempre a
+  un toque y la acción de registrar está siempre a la vista sin tapar contenido. Cómo se ve, en `plan.md`. (I-09;
+  HU-009; D-29, D-32)
+- **FR-043**: El sistema debe ofrecer tema claro y tema oscuro, según el ajuste del teléfono, con una sola definición
+  de colores, tipografía, medidas y movimiento para toda la app. De dónde sale esa definición, en `plan.md`. (I-09;
+  HU-009; D-31)
 - **FR-044**: El sistema debe mantener un contraste de al menos 4,5:1 en todo texto y 3:1 en todo elemento gráfico
   necesario, en claro y en oscuro. (I-09; HU-009; D-32)
 - **FR-045**: Con la letra del sistema al 130 %, el sistema debe mostrar todo texto sin recortes ni tapado y todo
@@ -593,10 +626,14 @@ Los 47 FR de esta spec quedan en algún RF; ninguno de los once RF queda sin FR.
 
 ### Resultados medibles
 
-- **SC-001**: Un gasto queda guardado en máximo 3 interacciones desde Inicio. (I-05)
+- **SC-001**: Un gasto queda guardado en máximo 3 interacciones desde Inicio: tocar Registrar, escribir el monto y
+  tocar la categoría. Escribir el monto cuenta como una interacción aunque sean varias teclas (D-19), y así lo mide
+  `RegistroEnTresPasosTest.kt:50-52`. (I-05)
 - **SC-002**: El 100 % de los movimientos guardados se lee idéntico (monto, tipo, categoría e instante) después de
   cerrar y reabrir, de migrar de versión y de instalar encima. (I-01)
-- **SC-003**: El manifiesto final de Android declara 0 permisos `INTERNET` y la app hace 0 peticiones de red. (I-02)
+- **SC-003**: La app no declara el permiso de red: el manifiesto final de Android tiene 0 permisos `INTERNET`, y lo
+  sostiene la tarea `verificarSinInternet` con cada compilación. Que haga 0 peticiones de red no tiene un mecanismo
+  propio que lo mida: queda ❓ hasta la prueba en modo avión (T009, E-049). (I-02)
 - **SC-004**: El saldo mostrado difiere en 0 pesos de la suma de ingresos menos gastos del mes, y los porcentajes del
   Resumen suman exactamente 100,0 %. (I-03)
 - **SC-005**: Superar un tope bloquea 0 registros y 0 correcciones; el aviso sale a lo sumo 1 vez por tope y por mes.

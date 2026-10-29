@@ -91,10 +91,11 @@ escribe código hasta tenerlas.
 
 ---
 
-## Fase 6: Historias 2 y 5, cifras de sus escenarios (Prioridad: P2)
+## Fase 6: Historias 1, 2 y 5, evaluaciones que faltan (Prioridad: P1 y P2)
 
 - [ ] T016 [P] [US2] Caso con saldo 1.054.700 más un ingreso de 500.000 el 28 de octubre que da 1.554.700 en `dominio/src/commonTest/kotlin/com/owito/bolsillo/dominio/BalanceDelMesTest.kt` (F-11)
 - [ ] T017 [P] [US5] Caso con Mercado 84.500 más 120.000 que da 204.500 en `dominio/src/commonTest/kotlin/com/owito/bolsillo/dominio/BalanceDelMesTest.kt` (F-11)
+- [ ] T034 [P] [US1] Prueba que teclee el monto con un teclado físico (eventos de tecla sobre la línea del monto, `ui/src/commonMain/kotlin/com/owito/bolsillo/ui/componentes/Monto.kt:65`) y compruebe los dígitos, en `ui/src/jvmTest/kotlin/com/owito/bolsillo/ui/pantallas/PantallasTest.kt` (FR-008, spec US1 escenario 9)
 
 ---
 
