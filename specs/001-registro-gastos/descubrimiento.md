@@ -993,3 +993,36 @@ se tocó.
 | HU-009 Apariencia de app de finanzas | parcial | `ContrasteTest`, `TokensTest`, `CategoriaEnLaFilaTest`, `GraficoDelMesTest.elGraficoSeEntiendeSinDistinguirColores`, `RegistroEnTresPasosTest`, `MarcoTest.registrarYCadaDestinoMidenAlMenosCuarentaYOcho`; capturas al 130 % de las cinco pantallas (`cuenta-clara/`, `historias/`, `topes/`); ❓ "el saldo se ve primero, sin desplazar" en 360 dp no tiene prueba ni captura (las capturas son a 411 dp): lo resolvería una prueba en `runDesktopComposeUiTest(360, 640)` que mire que el saldo y los paneles están dentro del lienzo sin desplazar |
 | HU-010 Editar o borrar un movimiento | hecho | `CorregirMovimientoTest`, `TopesAlCorregirTest`, `PropiedadesDeLasCorreccionesTest`, `CorreccionesEnLaBaseTest`, `EditarYBorrarTest` (D-60); capturas `editar-borrar/` |
 
+
+## 2026-11-17 · S12, registro del primer uso (HU-011, RF-USU-01)
+
+### D-62 · Registro local del primer uso: un nombre o alias que no sale del teléfono
+
+```yaml
+decision: usuario/registro-primer-uso
+valor: la primera vez que se abre la app sin perfil, la pantalla Bienvenida pide un nombre o alias (1 a 30 caracteres, sin espacios a los lados) y lo guarda en la tabla perfil de la base local (una sola fila); con perfil, la app abre en Inicio, que saluda "Hola, <nombre>". Sin contraseña ni PIN, sin servidor y sin permiso INTERNET
+detonante: retroalimentación de la Entrega 1 (docente, 12-nov-2026): "cuando se ingresa a un aplicativo, el sistema pide que se registre si es la primera vez que entra" y "No veo los requerimientos de USUARIO"; opción A recomendada en C:\Users\fgogu\poli-pm-proyecto1\RETRO_P1_2026-11-12.md §3.1 (D1)
+alternativas:
+  - B, no registrar y justificarlo en el documento   # descartada: contradice una instrucción explícita de la docente
+  - cuenta con usuario y contraseña en un servidor   # prohibida por I-02 y por la arquitectura standalone del enunciado
+  - registro local con PIN para entrar (RF-USU-02 de la propuesta)   # no se adoptó: sin servidor, un PIN olvidado no se recupera sin borrar los datos; queda como decisión del grupo
+  - guardar el nombre en preferencias del sistema y no en Room   # descartada: una sola fuente de verdad local y la misma regla de migraciones que los movimientos (I-01)
+evidencia: la propuesta de la retroalimentación (§3.1, opción A y D2) y las restricciones de intencion.md (sin servidor, sin cuentas en un servidor)
+invariante: I-01 (migrar a la versión 3 no toca movimiento ni tope), I-02 (nada sale del teléfono; el manifiesto sigue sin INTERNET)
+verificacion: RegistrarPerfilTest (6), PerfilEnLaBaseTest (4, SQLite real en disco), EsquemaTest.elEsquemaV3AgregaLaTablaDelPerfilYDejaIgualesLasOtras, MigracionTest.conElAyudanteDeRoomLaV2MigraALaV3SinTocarMovimientosNiTopes, BienvenidaTest (7)
+aprobado_por: supuesto pendiente de confirmar con Carlos y el grupo (la retroalimentación lo deja abierto en D1)
+fecha: 2026-11-17
+```
+
+- Actor (D2 de la propuesta): un solo actor humano, el usuario. "Usuario nuevo" es quien abre la app por primera vez
+  en ese teléfono y solo ve Bienvenida; "usuario registrado", todo lo demás. No hay administrador porque no hay
+  servidor ni cuentas compartidas.
+- "Registro" ya es el nombre de la pantalla para anotar movimientos: la nueva se llama Bienvenida para no
+  confundirlas.
+- Base de datos versión 3: `MIGRACION_2_A_3` solo crea `perfil` con el `createSql` del esquema 3 exportado. Quien
+  actualiza desde la versión 2 conserva movimientos y topes, no tiene perfil y ve la bienvenida una vez.
+- El aviso de nombre en blanco reutiliza `AvisoDeMontoInvalido` (icono y texto en `fallo`, región viva): una sola
+  implementación por pieza.
+- Empezar va en el muelle con el margen de la barra de gestos unido al del teclado (`navigationBars.union(ime)`): en el emulador, sin él, la línea de inicio caía sobre el botón.
+- Fuera del repositorio y sin tocar: la historia HU-011 en `D:\gestion\poli-pm-bolsillo\backlog\historias\` y el
+  "para" de HU-008 ("sin crear cuentas" debería decir "sin crear cuentas en internet"). Lo decide el grupo.

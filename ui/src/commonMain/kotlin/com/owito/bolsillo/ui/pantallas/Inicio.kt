@@ -2,11 +2,14 @@ package com.owito.bolsillo.ui.pantallas
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import com.owito.bolsillo.dominio.Movimiento
 import com.owito.bolsillo.dominio.ResumenDelMes
 import com.owito.bolsillo.ui.Confirmacion
@@ -26,12 +29,14 @@ import com.owito.bolsillo.ui.componentes.MovimientosPorDia
 import com.owito.bolsillo.ui.componentes.SelectorDeMes
 import com.owito.bolsillo.ui.componentes.Tarjeta
 import com.owito.bolsillo.ui.componentes.TarjetaDelMes
+import com.owito.bolsillo.ui.tema.Bolsillo
 import com.owito.bolsillo.ui.tema.Medidas
 import kotlinx.datetime.LocalDate
 
 /** Etiquetas de prueba de Inicio. */
 object MarcasDeInicio {
     const val SALDO = MarcasDePiezas.SALDO
+    const val SALUDO = "inicio-saludo"
 }
 
 /** Cuántos movimientos recientes se ven en Inicio. */
@@ -48,6 +53,8 @@ private const val MAYORES = 3
  *
  * Tocar uno de los últimos movimientos abre su hoja de detalle para editarlo o borrarlo (HU-010), la
  * misma que en el Historial; la confirmación con Deshacer queda aquí, en el muelle.
+ *
+ * Arriba de todo, el [saludo] con el nombre del perfil del primer uso (HU-011), si lo hay.
  */
 @Composable
 fun InicioPantalla(
@@ -60,6 +67,7 @@ fun InicioPantalla(
     alIr: (Pantalla) -> Unit,
     alEditar: (Movimiento) -> Unit = {},
     alBorrar: (Movimiento) -> Unit = {},
+    saludo: String? = null,
 ) {
     var detalleDe by remember { mutableStateOf<Movimiento?>(null) }
     val vacio = resumen.movimientos.isEmpty()
@@ -68,6 +76,9 @@ fun InicioPantalla(
     val conMayuscula = nombreDelMes.replaceFirstChar { it.uppercase() }
     val dias = elMes.dias()
     MarcoDePantalla(muelle = MuelleDeSeccion(Pantalla.INICIO, alRegistrar, alIr, confirmacion, alDeshacer)) {
+        if (saludo != null) {
+            Text(saludo, style = Bolsillo.tipografia.seccion, color = Bolsillo.colores.tinta, modifier = Modifier.testTag(MarcasDeInicio.SALUDO))
+        }
         SelectorDeMes(mes, destacado = true)
         TarjetaDelMes(
             rotulo = "Saldo de $nombreDelMes",

@@ -17,10 +17,13 @@ import com.owito.bolsillo.dominio.GastoAcumulado
 import com.owito.bolsillo.dominio.GeneradorDeIds
 import com.owito.bolsillo.dominio.Mes
 import com.owito.bolsillo.dominio.Movimiento
+import com.owito.bolsillo.dominio.Perfil
+import com.owito.bolsillo.dominio.RegistrarPerfil
 import com.owito.bolsillo.dominio.RegistrarMovimiento
 import com.owito.bolsillo.dominio.Registro
 import com.owito.bolsillo.dominio.Reloj
 import com.owito.bolsillo.dominio.RepositorioDeMovimientos
+import com.owito.bolsillo.dominio.RepositorioDePerfil
 import com.owito.bolsillo.dominio.RepositorioDeTopes
 import com.owito.bolsillo.dominio.ResumenDelMes
 import com.owito.bolsillo.dominio.TipoDeMovimiento
@@ -29,12 +32,14 @@ import com.owito.bolsillo.dominio.enBogota
 import kotlinx.datetime.LocalDateTime
 
 /**
- * Lo que la interfaz necesita de afuera. Las apps lo arman (inyección manual). Los topes no tienen
- * valor por defecto a propósito: si una app olvidara pasar los de la base, se perderían al cerrarla.
+ * Lo que la interfaz necesita de afuera. Las apps lo arman (inyección manual). Los topes y el perfil no
+ * tienen valor por defecto a propósito: si una app olvidara pasar los de la base, se perderían al
+ * cerrarla (y la bienvenida saldría cada vez que se abre).
  */
 class DependenciasDeBolsillo(
     val repositorio: RepositorioDeMovimientos,
     val topes: RepositorioDeTopes,
+    val perfil: RepositorioDePerfil,
     val reloj: Reloj = Reloj.SISTEMA,
     val ids: GeneradorDeIds = GeneradorDeIds.ALEATORIO,
 )
@@ -87,6 +92,11 @@ class EstadoDeBolsillo(private val dependencias: DependenciasDeBolsillo) {
     private val corregirMovimiento = CorregirMovimiento(dependencias.repositorio, dependencias.topes, dependencias.reloj)
     private val consultarMes = ConsultarMes(dependencias.repositorio)
     private val fijarTope = FijarTope(dependencias.topes)
+    private val registrarPerfil = RegistrarPerfil(dependencias.perfil)
+
+    /** Quien usa la app (HU-011); `null` mientras no se haya registrado: la app muestra la bienvenida. */
+    var perfil by mutableStateOf(registrarPerfil.actual())
+        private set
 
     /** Sube con cada registro, corrección, deshacer o cambio de tope. */
     var version by mutableIntStateOf(0)
@@ -189,5 +199,15 @@ class EstadoDeBolsillo(private val dependencias: DependenciasDeBolsillo) {
 
     fun descartarConfirmacion() {
         confirmacion = null
+    }
+
+    /**
+     * Registra a quien usa la app con lo que escribió en la bienvenida (RF-USU-01). Devuelve `false` si
+     * no queda un nombre válido: no se guarda nada y la bienvenida sigue ahí.
+     */
+    fun registrarPerfil(texto: String): Boolean {
+        val nuevo: Perfil = registrarPerfil.registrar(texto) ?: return false
+        perfil = nuevo
+        return true
     }
 }

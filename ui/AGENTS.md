@@ -46,6 +46,11 @@ Historial, Categorías, Resumen).
   escenario de HU-010, Inicio, cerrar sin guardar, el aviso del tope, objetivos de 48 dp y letra al 130 %
   a 360 dp sin recortes) y los pares nuevos de `ContrasteTest`.
 
+- HU-011 (RF-USU-01, D-62): sin perfil, la app muestra Bienvenida antes de todo; pide un nombre o alias de 1 a 30
+  caracteres, no deja pasar de 30, un nombre en blanco no se guarda y lo dice en `fallo`; con perfil abre en
+  Inicio, que saluda "Hola, <nombre>". Empezar mide 48 dp o más y va sobre la barra de gestos y el teclado. Los textos
+  viven en `TextosDePerfil` y dicen que no es una cuenta ni sale a internet. Pruebas: `BienvenidaTest`.
+
 ## Qué hay
 
 - `tema/`: `ColoresDeBolsillo` (claro y oscuro, con los doce colores de categoría),
@@ -56,7 +61,7 @@ Historial, Categorías, Resumen).
   `DependenciasDeBolsillo` (lo que las apps inyectan: movimientos, topes, reloj e identificadores),
   `Confirmacion` (lo que se puede deshacer y en qué pantalla se muestra), `MontoEnEdicion` (con el monto
   cargado como seleccionado), `Formato`, `TextosDeTope` y `TextosDeMovimiento`.
-- `pantallas/`: Inicio (con su estado vacío), Registro (también en modo edición), Historial, Categorías
+- `pantallas/`: Bienvenida (registro del primer uso), Inicio (con su estado vacío), Registro (también en modo edición), Historial, Categorías
   (con la hoja del tope, una hoja modal de Material 3), Resumen y `HojaDelMovimiento`.
 - `componentes/`: iconos propios (de `docs/diseno/mockups/cuenta-clara/iconos.svg`, prueba
   `IconosTest`), `MarcoDePantalla`, `BotonRegistrar`, `BarraDeNavegacion` y las piezas: tarjeta del

@@ -23,11 +23,17 @@ Implementa los puertos del dominio con Room KMP y SQLite empaquetado. Es dueño 
   instante hasta el nanosegundo; lo borrado y deshecho vuelve idéntico. Prueba: `CorreccionesEnLaBaseTest`
   (SQLite real en disco, y el contrato contra el repositorio en memoria).
 
+- HU-011 (D-62): el perfil del primer uso vive en la tabla `perfil` (una sola fila, solo el nombre: ni claves ni
+  nada que sirva para entrar a otro lado) y sobrevive a cerrar y reabrir. La versión 2 pasa a la 3 con
+  `MIGRACION_2_A_3`, que solo crea esa tabla: movimientos y topes quedan idénticos. Pruebas: `PerfilEnLaBaseTest`,
+  `EsquemaTest` y `MigracionTest.conElAyudanteDeRoomLaV2MigraALaV3SinTocarMovimientosNiTopes`.
+
 ## Qué hay
 
-- `BaseDeBolsillo` (Room, versión 2: `movimiento` y `tope`), con las entidades, los DAO y la migración
-  `MIGRACION_1_A_2` `internal`.
-- `RepositorioDeMovimientosRoom` y `RepositorioDeTopesRoom`, que implementan los puertos del dominio.
+- `BaseDeBolsillo` (Room, versión 3: `movimiento`, `tope` y `perfil`), con las entidades, los DAO y las migraciones
+  `MIGRACION_1_A_2` y `MIGRACION_2_A_3` `internal`.
+- `RepositorioDeMovimientosRoom`, `RepositorioDeTopesRoom` y `RepositorioDePerfilRoom`, que implementan los puertos
+  del dominio.
 - `abrirBaseDeBolsillo(contexto)` en Android y `abrirBaseDeBolsillo(archivo)` en JVM.
 
 ## Qué no se hace aquí
