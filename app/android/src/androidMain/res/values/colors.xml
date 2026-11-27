@@ -2,4 +2,6 @@
 <resources>
     <!-- Fondo claro de docs/diseno/tokens/cuenta-clara.json. -->
     <color name="fondo">#F2F5F3</color>
+    <!-- Fondo del ícono: `marca` (claro), el verde de la tarjeta del mes. No cambia con el tema oscuro. -->
+    <color name="icono_fondo">#0F4A38</color>
 </resources>

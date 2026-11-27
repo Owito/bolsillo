@@ -1026,3 +1026,28 @@ fecha: 2026-11-17
 - Empezar va en el muelle con el margen de la barra de gestos unido al del teclado (`navigationBars.union(ime)`): en el emulador, sin él, la línea de inicio caía sobre el botón.
 - Fuera del repositorio y sin tocar: la historia HU-011 en `D:\gestion\poli-pm-bolsillo\backlog\historias\` y el
   "para" de HU-008 ("sin crear cuentas" debería decir "sin crear cuentas en internet"). Lo decide el grupo.
+
+
+## 2026-11-26 · Entrega final: ícono y versión 1.0.0
+
+### D-63 · Ícono adaptable propio y versión 1.0.0 para el APK de la entrega final
+
+```yaml
+decision: app/icono-y-version
+valor: ícono adaptable (mipmap-anydpi-v26) con fondo `marca` claro (#0F4A38), primer plano vectorial de un bolsillo blanco con una moneda en `accion` oscuro (#4CC994) y capa monocroma para los íconos con tema; versionName 1.0.0 y versionCode 2. Fuente del dibujo en docs/diseno/marca/icono.svg y versión de 512 x 512 para la ficha de la tienda en docs/diseno/marca/icono-play-512.png
+detonante: el enunciado de la entrega final pide implementar la aplicación "teniendo en cuenta aspectos de diseño que no la hagan ver como un prototipo sino como un producto"; el APK de la Entrega 2 no declaraba ícono (aapt2: icon='') y salía como 0.1.0
+alternativas:
+  - íconos PNG por densidad (mdpi a xxxhdpi)   # innecesarios: minSdk 26, todos los teléfonos soportan el ícono adaptable
+  - conservar versionCode 1   # adb install -r lo acepta, pero la versión final debe poder distinguirse de la de avance
+  - firma de lanzamiento con llave propia   # fuera de esta decisión: la llave no puede ir en el repositorio y el enunciado pide un APK funcional, no publicado
+  - pantalla de privacidad o "Acerca de"   # la exige Google Play para publicar, no el enunciado; queda en el análisis de publicación
+evidencia: aapt2 dump badging del APK nuevo (icon='res/mipmap-anydpi-v26/ic_launcher.xml', versionCode='2', versionName='1.0.0'); vista previa del dibujo a 512 y 144 px
+invariante: I-02 (el manifiesto final sigue sin INTERNET: verificarSinInternetDebug pasa)
+verificacion: :dominio:jvmTest :datos:jvmTest :ui:jvmTest con --rerun-tasks, 222 pruebas sin fallas; :app:android:assembleDebug
+aprobado_por: supuesto pendiente de confirmar con Carlos y el grupo
+fecha: 2026-11-26
+```
+
+- Todo el dibujo cabe en el círculo de 66 dp del centro del lienzo de 108 dp, que ninguna máscara recorta.
+- El fondo del ícono no cambia con el tema oscuro: `icono_fondo` solo existe en `values/`.
+- La moneda y el bolsillo están separados 2 unidades para que la capa monocroma se lea como dos formas.
