@@ -26,9 +26,9 @@ Requisitos: JDK 17 y el SDK de Android, con la variable `ANDROID_HOME` apuntando
 descarga sus dependencias, así que el computador necesita internet (el teléfono no).
 
 ```bash
-# Windows
-gradlew.bat :dominio:jvmTest :datos:jvmTest :ui:jvmTest --rerun-tasks --no-daemon --console=plain
-gradlew.bat :app:android:assembleDebug --no-daemon --console=plain
+# Windows (cmd o PowerShell, dentro de la carpeta del proyecto)
+.\gradlew.bat :dominio:jvmTest :datos:jvmTest :ui:jvmTest --rerun-tasks --no-daemon --console=plain
+.\gradlew.bat :app:android:assembleDebug --no-daemon --console=plain
 
 # macOS o Linux
 ./gradlew :dominio:jvmTest :datos:jvmTest :ui:jvmTest --rerun-tasks --no-daemon --console=plain
