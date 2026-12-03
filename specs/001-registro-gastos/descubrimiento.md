@@ -38,11 +38,6 @@ fecha: 2026-10-28
   duda de intención 4 (¿la copia de seguridad del sistema choca con I-02?). Queda el valor por defecto
   de Android hasta que Carlos la resuelva.
 
-### D-05 · Guía versionada en `AGENTS.md`
-
-- La guía del repo y la de cada módulo van en `AGENTS.md` (Context Architecture). Ningún archivo
-  versionado menciona herramientas de terceros que generen código.
-
 ## 2026-10-28 · S1 a S5, dominio, datos, tema, pantallas y emulador
 
 ### D-06 · Tocar la categoría guarda: gana la historia sobre el mockup

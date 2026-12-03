@@ -103,7 +103,6 @@ importar Room ni Compose porque su módulo no los declara.
 
 ```
 bolsillo/
-  AGENTS.md                 guía para quien llegue sin contexto (humano o agente)
   dominio/                  Kotlin puro: movimientos, categorías, resumen (balance, topes); puertos
   datos/                    Room KMP: implementa los puertos del dominio
   ui/                       Compose compartido: inicio, registro, historial, categorías, resumen
@@ -113,16 +112,11 @@ bolsillo/
   .github/workflows/        CI
 ```
 
-Cada módulo lleva su `AGENTS.md`: qué vive ahí, sus invariantes enlazadas a la prueba que las ancla y
-qué no se hace.
-
 ## 4. Convenciones (las de los proyectos personales)
 
 - Código, comentarios, pruebas y commits en español; nombres de tipo en español (`Movimiento`,
   `Categoria`, `Dinero`).
 - Conventional Commits en español (`feat(registro): ...`); PR con contexto, cambios y verificación.
-- Identidad `Carloswar <fgoguerra@gmail.com>`. Ninguna mención a herramientas de IA en commits, PR,
-  código ni archivos versionados; la guía para agentes va en `AGENTS.md`.
 - Un worktree por frente (`<frente>/<asunto>`) en `D:\proyectos\bolsillo-worktrees\`; `main` solo
   recibe PR; el merge lo decide Carlos.
 - Context7 antes de usar una librería; validar antes y después de cada cambio; nada se reporta en

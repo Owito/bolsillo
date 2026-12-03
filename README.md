@@ -45,4 +45,3 @@ descarga sus dependencias, así que el computador necesita internet (el teléfon
 - Qué garantiza la app y qué nunca debe pasar: [`specs/001-registro-gastos/intencion.md`](specs/001-registro-gastos/intencion.md).
 - Decisiones con su porqué: [`specs/001-registro-gastos/descubrimiento.md`](specs/001-registro-gastos/descubrimiento.md).
 - Diseño (dirección Cuenta clara, tokens, mockups e ícono): [`docs/diseno/`](docs/diseno/).
-- Guía de los módulos y comandos: [`AGENTS.md`](AGENTS.md).

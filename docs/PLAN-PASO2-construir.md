@@ -40,7 +40,7 @@ sin correr su prueba.
 
 | | Qué | Evaluación | Sale cuando |
 |---|---|---|---|
-| S0 | Esqueleto Gradle: módulos `dominio`, `datos`, `ui`, `app/android`, `app/escritorio`; targets de iOS declarados solo si el host es macOS; `.gitattributes` con `gradlew` en LF y bit de ejecución; `AGENTS.md` en la raíz y por módulo; CI en Ubuntu (pruebas JVM + APK de depuración como artefacto) | el CI corre | CI en verde en el PR |
+| S0 | Esqueleto Gradle: módulos `dominio`, `datos`, `ui`, `app/android`, `app/escritorio`; targets de iOS declarados solo si el host es macOS; `.gitattributes` con `gradlew` en LF y bit de ejecución; CI en Ubuntu (pruebas JVM + APK de depuración como artefacto) | el CI corre | CI en verde en el PR |
 | S1 | Dominio en Kotlin puro: `Dinero` (pesos enteros, mayor que cero), `Movimiento` (gasto o ingreso, categoría, instante), `Categoria` (las seis del sistema), `Mes` en America/Bogota, `BalanceDelMes`; puertos síncronos | I-03 y I-06: propiedades (balance = ingresos menos gastos con datos generados; el 31 a las 11:30 p. m. de Bogotá cae en su mes) | pruebas en verde |
 | S2 | Datos con Room KMP y SQLite empaquetado: esquema v1 exportado, repositorio que implementa el puerto, siembra de categorías idempotente | I-01: lo guardado se lee igual tras cerrar y reabrir la base; I-02: prueba que falla si el manifiesto final de Android declara `INTERNET` | pruebas en verde |
 | S3 | Tema desde `final.json`: colores por rol en claro y oscuro (pliego, imprenta, señal, verde-alza, minio), Newsreader y JetBrains Mono en `.ttf` (los `.woff2` del diseño no sirven para Compose en Android 🟡), formas; la zona fija inferior (acción principal y navegación) como `Scaffold` | contraste de los pares del tema calculado en una prueba con la fórmula WCAG | prueba en verde |
@@ -69,8 +69,6 @@ Ionic):
 - `dominio` no declara Room, Compose ni corrutinas: si alguien los importa, no compila.
 - `datos` depende de `dominio`; `ui` depende de `dominio` y del puerto, no de Room; las apps cablean todo
   con inyección manual.
-- Cada `AGENTS.md` dice qué vive en el módulo, sus invariantes con el enlace a la prueba que las ancla y
-  qué no se hace ahí.
 
 ## 6. Ramas, PR y gestión
 
