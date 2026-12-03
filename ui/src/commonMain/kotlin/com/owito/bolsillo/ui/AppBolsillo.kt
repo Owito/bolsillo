@@ -6,6 +6,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import com.owito.bolsillo.dominio.Movimiento
 import com.owito.bolsillo.ui.componentes.MesDePantalla
+import com.owito.bolsillo.ui.pantallas.BienvenidaPantalla
 import com.owito.bolsillo.ui.pantallas.CategoriasPantalla
 import com.owito.bolsillo.ui.pantallas.HistorialPantalla
 import com.owito.bolsillo.ui.pantallas.InicioPantalla
@@ -23,6 +24,10 @@ import com.owito.bolsillo.ui.tema.TemaDeBolsillo
  * Editar o borrar un movimiento (HU-010) empieza en su hoja de detalle, desde Inicio o el Historial.
  * Editar abre Registro con el movimiento cargado y, al guardar, vuelve a esa pantalla; borrar se queda
  * en ella. En las dos, la confirmación con Deshacer va en el muelle de esa pantalla.
+ *
+ * La primera vez que se abre en un teléfono no hay perfil: antes de todo va la bienvenida, que pide un
+ * nombre o alias y lo guarda solo en el teléfono (HU-011, D-62). Con el perfil guardado se sigue a
+ * Inicio, que lo saluda; las siguientes veces la app abre directo en Inicio.
  */
 @Composable
 fun AppBolsillo(
@@ -56,9 +61,11 @@ fun AppBolsillo(
     }
 
     TemaDeBolsillo(oscuro = oscuro) {
-        when (actual) {
+        val perfil = estado.perfil
+        if (perfil == null) BienvenidaPantalla(alRegistrar = estado::registrarPerfil) else when (actual) {
             Pantalla.INICIO -> InicioPantalla(
                 resumen = resumen,
+                saludo = TextosDePerfil.saludo(perfil),
                 mes = mesDePantalla,
                 hoy = hoy,
                 confirmacion = confirmacion,

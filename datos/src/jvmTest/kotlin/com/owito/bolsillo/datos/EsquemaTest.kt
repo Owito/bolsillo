@@ -40,4 +40,27 @@ class EsquemaTest {
         fun crearMovimiento(esquema: String) = esquema.lines().single { "createSql" in it && "`id` TEXT NOT NULL" in it }.trim()
         assertEquals(crearMovimiento(v1), crearMovimiento(texto))
     }
+
+    @Test
+    fun elEsquemaV3AgregaLaTablaDelPerfilYDejaIgualesLasOtras() {
+        val v2 = File(carpeta, "2.json").readText()
+        val v3 = File(carpeta, "3.json")
+        assertTrue(v3.isFile, "Falta el esquema exportado en ${v3.absolutePath}")
+        val texto = v3.readText()
+        assertTrue("\"version\": 3" in texto)
+        assertTrue("\"tableName\": \"perfil\"" in texto)
+        listOf("id", "nombre").forEach {
+            assertTrue("\"columnName\": \"$it\"" in texto, "Falta la columna $it en el esquema v3")
+        }
+        // El perfil es solo un nombre (D-62): ninguna columna para claves ni nada que sirva para entrar a otro lado.
+        val crearPerfil = texto.lines().single { "createSql" in it && "`nombre` TEXT NOT NULL" in it }
+        listOf("clave", "contrasena", "pin", "correo", "token").forEach {
+            assertTrue("`$it`" !in crearPerfil, "La tabla del perfil no guarda $it")
+        }
+        // Movimientos y topes son los mismos en las dos versiones: la migración no los toca.
+        // En el esquema exportado el nombre de la tabla va como ${TABLE_NAME}: cada una se ubica por una columna suya.
+        fun crear(esquema: String, columna: String) = esquema.lines().single { "createSql" in it && "CREATE TABLE" in it && columna in it }.trim()
+        assertEquals(crear(v2, "`instante_nanos`"), crear(texto, "`instante_nanos`"))
+        assertEquals(crear(v2, "`aviso_movimiento`"), crear(texto, "`aviso_movimiento`"))
+    }
 }

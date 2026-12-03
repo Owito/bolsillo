@@ -12,6 +12,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
 import com.owito.bolsillo.datos.RepositorioDeMovimientosRoom
+import com.owito.bolsillo.datos.RepositorioDePerfilRoom
 import com.owito.bolsillo.datos.RepositorioDeTopesRoom
 import com.owito.bolsillo.datos.abrirBaseDeBolsillo
 import com.owito.bolsillo.ui.AppBolsillo
@@ -22,7 +23,11 @@ import com.owito.bolsillo.ui.Navegacion
 class AplicacionBolsillo : Application() {
     val dependencias: DependenciasDeBolsillo by lazy {
         val base = abrirBaseDeBolsillo(this)
-        DependenciasDeBolsillo(repositorio = RepositorioDeMovimientosRoom(base), topes = RepositorioDeTopesRoom(base))
+        DependenciasDeBolsillo(
+            repositorio = RepositorioDeMovimientosRoom(base),
+            topes = RepositorioDeTopesRoom(base),
+            perfil = RepositorioDePerfilRoom(base),
+        )
     }
 }
 

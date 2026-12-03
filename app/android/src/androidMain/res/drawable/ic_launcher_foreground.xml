@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Primer plano del ícono: un bolsillo con una moneda que entra. Lienzo de 108 dp del ícono adaptable;
+     todo cabe en el círculo de 66 dp del centro, que es lo que ninguna máscara recorta. Colores de
+     docs/diseno/tokens/cuenta-clara.json: moneda en `accion` (oscuro) y costura en `marca`. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#4CC994"
+        android:pathData="M43.753,44 A11,11 0 1,1 64.247,44 Z" />
+    <path
+        android:strokeColor="#0F4A38"
+        android:strokeWidth="1.6"
+        android:pathData="M47.32,44 A7,7 0 1,1 60.68,44" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M32,46 H76 V64 Q76,70 71,73 L57.6,79.4 Q54,81.1 50.4,79.4 L37,73 Q32,70 32,64 Z" />
+    <path
+        android:fillColor="#0F4A38"
+        android:pathData="M36,51.2 H72 V53 H36 Z" />
+</vector>
