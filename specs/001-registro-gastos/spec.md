@@ -666,8 +666,8 @@ En esta funcionalidad y en las entregas del curso, Bolsillo **no** tendrá:
 - Cambiar la fecha de un movimiento, al registrar o al editar (D-33, D-54, D-61).
 - Historia de los topes por mes: un mes terminado se compara con el tope de hoy (D-47).
 - Una app de iOS que se entregue: el código común se compila para iOS y el dominio se prueba en el simulador en CI,
-  pero no hay módulo `app/ios` ni interfaz probada en iOS (`AGENTS.md:46-47`, backlog: alcance).
-- La app de escritorio como entregable: es solo para desarrollar (`AGENTS.md:44`).
+  pero no hay módulo `app/ios` ni interfaz probada en iOS (D-25, backlog: alcance).
+- La app de escritorio como entregable: es solo para desarrollar (`docs/PLAN.md:92`).
 
 ## Supuestos
 

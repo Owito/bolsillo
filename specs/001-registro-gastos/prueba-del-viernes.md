@@ -47,7 +47,8 @@ obstáculo O-02: su contrato público escrito fuera del código.
   `EstadoDelTope`, `Registro`, `Edicion`, `Borrado`, `BalanceDelMes`, `TotalPorCategoria`, `ResumenDelMes`,
   `MovimientosDelDia`, `GastoAcumulado`; casos de uso `RegistrarMovimiento`, `ConsultarMes`, `FijarTope`,
   `CorregirMovimiento`; puertos `RepositorioDeMovimientos`, `RepositorioDeTopes`, `Reloj`, `GeneradorDeIds`
-  (`dominio/AGENTS.md:33-43`). `datos` y `ui` importan 29 símbolos distintos del paquete
+  (`dominio/src/commonMain/kotlin/com/owito/bolsillo/dominio/`). `datos` y `ui` importan 29 símbolos distintos del
+  paquete
   (`grep -rh "import com.owito.bolsillo.dominio" datos/src ui/src | sort -u`).
 - ✅ Invariantes: monto entero de 1 a 999.999.999.999 (`Dinero.kt:17-18`, `:25`); mes y día siempre en
   America/Bogota, sin zona como parámetro (`Mes.kt:19-22`, D-11); registrar guarda antes de mirar el tope
@@ -62,11 +63,11 @@ obstáculo O-02: su contrato público escrito fuera del código.
 
 | Primitivo | Estado | Evidencia |
 |---|---|---|
-| Intención | ✅ | `intencion.md:13-40` (I-01 a I-04) e I-06 (`:51-56`); `dominio/AGENTS.md:6-29` ancla cada invariante a su prueba |
+| Intención | ✅ | `intencion.md:13-40` (I-01 a I-04) e I-06 (`:51-56`); las pruebas de `dominio/src/commonTest` anclan cada invariante |
 | Compilación | ✅ | `dominio/build.gradle.kts:29-34`: el módulo no declara Room, Compose ni corrutinas; solo `kotlinx-datetime` como `api` (D-13) |
 | Evaluaciones | ✅ | 94 casos en `dominio/src/commonTest`, en verde hoy; escenarios de HU uno por prueba (D-40, D-51, D-60) y propiedades con semilla 20261029 contra reglas escritas aparte (`PropiedadesDeLosTopesTest`, `PropiedadesDeLasCorreccionesTest`); corren también en el simulador de iOS (run 40945814306). Mutaciones comprobadas a mano en D-45 y D-53 |
-| Procedencia | ✅ | cada número tiene su porqué (D-07 doce dígitos, D-10 restos mayores, D-43 cruce estricto, D-46 porcentaje entero); las citas RF-05, RF-07, RF-08 y RF-09 del código (`dominio/AGENTS.md:14`, `:17`; `Tope.kt:6`; `PorDia.kt:8`, `:30`; `Correcciones.kt:41`) son las de la Tabla 3 del documento de diseño de la Entrega 1, fuera del repositorio, y `spec.md` las traza a sus FR (O-01, resuelto) |
-| Ritmo | ✅ | capa rápida: sin datos propios; lo lento son sus reglas, que entran por `intencion.md` (AGENTS.md:9-10) |
+| Procedencia | ✅ | cada número tiene su porqué (D-07 doce dígitos, D-10 restos mayores, D-43 cruce estricto, D-46 porcentaje entero); las citas RF-05, RF-07, RF-08 y RF-09 del código (`Tope.kt:6`; `PorDia.kt:8`, `:30`; `Correcciones.kt:41`) son las de la Tabla 3 del documento de diseño de la Entrega 1, fuera del repositorio, y `spec.md` las traza a sus FR (O-01, resuelto) |
+| Ritmo | ✅ | capa rápida: sin datos propios; lo lento son sus reglas, que entran por `intencion.md` |
 | Borrado | ✅ | los dependientes son `datos` (5 archivos) y `ui` (25 archivos); una dependencia rota se ve al compilar porque son tipos de Kotlin |
 | Compactación | ✅ | no arrastra formatos viejos; `ConsultarMes` y los repositorios en memoria se usan en pruebas y en `ui` |
 
@@ -106,11 +107,12 @@ obstáculo O-02: su contrato público escrito fuera del código.
 ### Contrato que promete hoy
 
 - ✅ Implementa `RepositorioDeMovimientos` y `RepositorioDeTopes` con Room KMP y SQLite empaquetado
-  (`datos/AGENTS.md:3`); es dueño del esquema (versión 2: `movimiento` y `tope`, `BaseDeBolsillo.kt:29`).
+  (`RepositorioDeMovimientosRoom.kt`, `RepositorioDeTopesRoom.kt`); es dueño del esquema (versión 2: `movimiento` y
+  `tope`, `BaseDeBolsillo.kt:29`).
 - ✅ Invariantes: lo guardado se lee igual al reabrir (I-01); instante en dos columnas, segundos y nanosegundos
   (D-12); tipo y categoría como slugs; migración 1 a 2 escrita a mano y nunca destructiva
   (`BaseDeBolsillo.kt:53-68`, D-45); una base de versión desconocida no se abre ni se borra
-  (`datos/AGENTS.md:12-16`).
+  (`MigracionTest.kt:181`).
 - ✅ Errores: `actualizar` de un id que no existe es un error y no crea nada (D-55); id repetido no reemplaza.
 - ✅ Datos que posee: el archivo `bolsillo.db` (`BaseDeBolsillo.kt:38`) en la carpeta privada de la app
   (`BaseDeAndroid.kt:11`) y el esquema exportado en `datos/schemas/`.
@@ -120,10 +122,10 @@ obstáculo O-02: su contrato público escrito fuera del código.
 | Primitivo | Estado | Evidencia |
 |---|---|---|
 | Intención | ✅ | I-01 (`intencion.md:13-18`) y HU-008 |
-| Compilación | ✅ | entidades y DAO `internal` (D-13, `datos/AGENTS.md:35`); `room-runtime` como `api` porque las apps abren la base (`datos/build.gradle.kts:36-37`) |
+| Compilación | ✅ | entidades y DAO `internal` (D-13); `room-runtime` como `api` porque las apps abren la base (`datos/build.gradle.kts:36-37`) |
 | Evaluaciones | ✅ | 21 casos en `datos/src/jvmTest` sobre SQLite real en disco; `MigracionTest` valida contra `schemas/.../2.json` con `MigrationTestHelper`; contrato contra el repositorio en memoria |
 | Procedencia | ✅ | D-09, D-12, D-13, D-44, D-45, D-55 |
-| Ritmo | ✅ | capa lenta: el esquema vive en teléfonos instalados; un cambio exige versión, exportación y migración (`datos/AGENTS.md:10-11`) |
+| Ritmo | ✅ | capa lenta: el esquema vive en teléfonos instalados; un cambio exige versión, exportación y migración (D-45, `EsquemaTest`, `MigracionTest`) |
 | Borrado | ⚠️ | si se borra el módulo con `schemas/`, se pierde el contrato con las bases ya instaladas: `schemas/` no se regenera desde la spec, se conserva |
 | Compactación | ✅ | una sola migración; sin tablas sin uso |
 
@@ -147,10 +149,11 @@ obstáculo O-02: su contrato público escrito fuera del código.
 ### Contrato que promete hoy
 
 - ✅ Cinco pantallas (Inicio, Registro, Historial, Categorías, Resumen) más las hojas del tope y del movimiento
-  (`ui/AGENTS.md:3-5`, `:59-60`); ve el dominio y los puertos, nunca `datos` (`ui/build.gradle.kts:29`,
-  `ui/AGENTS.md:72`).
+  (`ui/src/commonMain/kotlin/com/owito/bolsillo/ui/pantallas/`); ve el dominio y los puertos, nunca `datos`
+  (`ui/build.gradle.kts:29`).
 - ✅ Invariantes: I-05 en tres interacciones, nada tapado por Registrar, I-09 contraste e icono con nombre, un
-  solo mes para toda la app, textos de topes sin culpa (`ui/AGENTS.md:9-47`).
+  solo mes para toda la app, textos de topes sin culpa (`RegistroEnTresPasosTest`, `MarcoTest`, `ContrasteTest`,
+  `CategoriaEnLaFilaTest`, `HistorialPorMesTest`, `TopesEnPantallaTest`).
 - ✅ Estado en memoria a propósito: navegación, mes elegido, confirmación y movimiento en edición
   (`EstadoDeBolsillo.kt:92-104`; D-18, D-36, D-42).
 
@@ -159,7 +162,7 @@ obstáculo O-02: su contrato público escrito fuera del código.
 | Primitivo | Estado | Evidencia |
 |---|---|---|
 | Intención | ✅ | I-05, I-08, I-09 (`intencion.md:44-79`) y HU-001 a HU-010 |
-| Compilación | ✅ | `ui/build.gradle.kts:29` solo declara `:dominio`; las apps cablean (`app/AGENTS.md:22-23`) |
+| Compilación | ✅ | `ui/build.gradle.kts:29` solo declara `:dominio`; las apps cablean (`docs/PLAN-PASO2-construir.md:70-71`) |
 | Evaluaciones | ⚠️ | 88 casos en `ui/src/jvmTest` con `runComposeUiTest` en escritorio; ubican nodos por 131 usos de marcas de prueba (`onNodeWithTag`) y 234 por texto o descripción: una interfaz regenerada debe conservar las marcas (`Marcas*`) o reescribir esas pruebas. Sin lector de pantalla real ni 360 dp para el saldo |
 | Procedencia | ✅ | D-06, D-19, D-21, D-23, D-29 a D-42, D-46 a D-59 |
 | Ritmo | ✅ | capa rápida |
@@ -189,7 +192,7 @@ obstáculo O-02: su contrato público escrito fuera del código.
 - ✅ Contrato: el tema es igual a `docs/diseno/tokens/cuenta-clara.json` (29 colores, 18 roles de Material 3, 8
   propios, 14 roles tipográficos, medidas y movimiento; D-31). `TokensTest` lee el JSON (`TokensTest.kt:19`),
   `ContrasteTest` calcula los pares desde el tema e `IconosTest` compara con el SVG (`IconosTest.kt:17`).
-- ✅ Primitivos: intención I-09; compilación (una sola fuente, `ui/AGENTS.md:73`); evaluaciones (`TokensTest` 6,
+- ✅ Primitivos: intención I-09; compilación (una sola fuente, D-31); evaluaciones (`TokensTest` 6,
   `ContrasteTest` 6, `IconosTest` 1, `CategoriaEnLaFilaTest` 2, en verde hoy); procedencia D-29 a D-32 y
   `docs/diseno/cuenta-clara.md`; ritmo rápido; borrado: lo usan las pantallas; compactación: los tokens de las
   direcciones anteriores siguen en `docs/diseno/tokens/` como registro (`cuenta-clara.md:5-6`).
@@ -215,7 +218,7 @@ obstáculo O-02: su contrato público escrito fuera del código.
 | Primitivo | Estado | Evidencia |
 |---|---|---|
 | Intención | ✅ | I-02 (`intencion.md:20-25`) |
-| Compilación | ✅ | sin lógica de negocio (`app/AGENTS.md:22-23`) |
+| Compilación | ✅ | sin lógica de negocio (`docs/PLAN-PASO2-construir.md:70-71`) |
 | Evaluaciones | ⚠️ | I-02 automática (tarea de Gradle, corrida hoy); lo demás solo se verificó a mano en el emulador (S5, S8 a S11); no hay pruebas instrumentadas (no existe `androidTest`) |
 | Procedencia | ✅ | D-02, D-03, D-04, D-14, D-24 |
 | Ritmo | ⚠️ | `applicationId`, nombre del archivo y `versionCode` son capa lenta y no están declarados como tal |
@@ -243,7 +246,7 @@ obstáculo O-02: su contrato público escrito fuera del código.
 17. **O-17** · procedencia · documentos que ya no dicen la verdad: `README.md:10-13` ("En planeación");
     `docs/PLAN.md:20-21` (la respuesta de la tutora sigue ❓, resuelta en D-27); `docs/PLAN-PASO2-construir.md:5`
     (apunta a `final.json`, reemplazado en D-29); `settings.gradle.kts:30` dice "app/* -> ui -> datos -> dominio"
-    cuando `ui` no depende de `datos` (`ui/build.gradle.kts:29`, `AGENTS.md:35`); las capturas
+    cuando `ui` no depende de `datos` (`ui/build.gradle.kts:29`, `docs/PLAN-PASO2-construir.md:70`); las capturas
     `capturas/cuenta-clara/historial-*.png` muestran el total del día como neto ("− $ 56.200"), anterior a D-35.
     Dueño: Carlos.
 18. **O-18** · intención · I-08 sin umbral; hay datos del emulador, no del teléfono (1.501 a 11.118 ms de

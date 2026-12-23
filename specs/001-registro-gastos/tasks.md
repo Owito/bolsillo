@@ -49,7 +49,7 @@ escribe código hasta tenerlas.
 
 - [ ] T006 Escribir `specs/001-registro-gastos/contracts/dominio.md`: los tipos, casos de uso y puertos que importan `datos` y `ui` (29 símbolos), con sus firmas, invariantes y errores (F-07, O-02)
 - [ ] T007 [P] Prueba de caracterización que falle si `BaseDeBolsillo.ARCHIVO` deja de ser `bolsillo.db` en `datos/src/jvmTest/kotlin/com/owito/bolsillo/datos/EsquemaTest.kt` (F-09, O-04)
-- [ ] T008 [P] Declarar `applicationId`, el archivo de la base y `datos/schemas/` como capa lenta en `app/AGENTS.md` y `datos/AGENTS.md` (F-09, O-05)
+- [ ] T008 [P] Declarar `applicationId`, el archivo de la base y `datos/schemas/` como capa lenta en `docs/PLAN.md`, sección 3 (F-09, O-05)
 
 **Punto de control**: el contrato del dominio existe y la capa lenta tiene prueba.
 
@@ -127,7 +127,7 @@ escribe código hasta tenerlas.
 
 - [ ] T025 [P] Aplicar la política de T004 en `app/android/build.gradle.kts:41` y dejar el APK de la entrega instalable encima de la anterior (F-04; depende de T004)
 - [ ] T026 [P] Poner al día `README.md:10-13`, `docs/PLAN.md:20-21`, `docs/PLAN-PASO2-construir.md:5` y el comentario de `settings.gradle.kts:30`; marcar como históricas las capturas `specs/001-registro-gastos/capturas/cuenta-clara/historial-*.png` (F-14, O-17)
-- [ ] T027 [P] Comprobar que cada cita RF-NN de los comentarios de `dominio/` y `ui/` y de `dominio/AGENTS.md` y `ui/AGENTS.md` coincide con la sección "Trazabilidad con el documento de diseño" de `spec.md` (F-14, O-01 resuelto)
+- [ ] T027 [P] Comprobar que cada cita RF-NN de los comentarios de `dominio/` y `ui/` coincide con la sección "Trazabilidad con el documento de diseño" de `spec.md` (F-14, O-01 resuelto)
 - [ ] T028 [P] Migrar las pruebas de `ui/src/jvmTest` a `androidx.compose.ui.test.v2.runComposeUiTest` archivo por archivo, con `--rerun-tasks` en cada paso, hasta 0 avisos de obsolescencia (F-15, O-10)
 - [ ] T029 [P] Prueba que compare el SHA-256 de los cuatro `.ttf` de `ui/src/commonMain/composeResources/font/` con los de D-30 (F-16, O-12)
 - [ ] T030 [P] Escribir en `evals.md` los pasos de `adb` para Atrás del sistema, iconos de las barras al cambiar de tema y apertura única de la base, correrlos en el emulador y anotar el resultado (F-17, O-16)
@@ -164,4 +164,4 @@ escribe código hasta tenerlas.
 - Las tareas nacen sin marcar y se marcan al cerrarse con su evidencia (comando, captura o `archivo:línea`).
 - Ninguna tarea cambia el comportamiento sin pasar antes por `spec.md`; si una tarea descubre algo nuevo, entra
   primero en `descubrimiento.md` y en la spec.
-- Commits en Conventional Commits en español, sin trailers de atribución (`AGENTS.md:52`).
+- Commits en Conventional Commits en español, sin trailers de atribución (`specs/constitucion.md`, sección 4).

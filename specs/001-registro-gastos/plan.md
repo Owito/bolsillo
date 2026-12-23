@@ -78,7 +78,7 @@ hojas modales.
 | F-06 | Respaldo y copia de seguridad del sistema | spec FR-036 (`NEEDS CLARIFICATION`); D-04; O-13 | decisión del Grupo 7 | la decisión entra en `intencion.md` y en FR-036; el manifiesto la declara explícita y una prueba o tarea de Gradle la sostiene |
 | F-07 | Contrato público del dominio escrito fuera del código | O-02 | nada | `contracts/dominio.md` con los tipos, casos de uso y puertos que importan `datos` y `ui`, sus firmas y sus invariantes |
 | F-08 | Prueba de regeneración del dominio (paso 6) | `docs/PLAN.md:44-45`; prueba del viernes | F-07 | ver la sección siguiente |
-| F-09 | Fijar la capa lenta con pruebas | O-04, O-05 | nada | una prueba falla si cambia el nombre del archivo de la base; `app/AGENTS.md` y `datos/AGENTS.md` declaran `applicationId`, archivo y `schemas/` como capa lenta |
+| F-09 | Fijar la capa lenta con pruebas | O-04, O-05 | nada | una prueba falla si cambia el nombre del archivo de la base; `docs/PLAN.md` (sección 3) declara `applicationId`, archivo y `schemas/` como capa lenta |
 | F-10 | La descripción de un día repite la fecha | D-41, D-52; O-09 | nada | prueba de semántica que falla con el código de hoy y pasa después del arreglo en `Piezas.kt:625` |
 | F-11 | Escenarios de HU-002 y HU-005 con sus cifras | `descubrimiento.md:986`, `:989`; spec US2 escenario 2 y US5 escenario 2 | nada | casos con 1.054.700 + 500.000 = 1.554.700 y 84.500 + 120.000 = 204.500, en verde |
 | F-12 | Umbral de I-08 | spec SC-007 (`NEEDS CLARIFICATION`); O-18 | teléfono de pruebas | medición con `am start -W` en el teléfono, umbral escrito en `intencion.md` y en SC-007 |
@@ -109,17 +109,18 @@ La spec dice el comportamiento; aquí queda cómo se ve hoy, para que un cambio 
 
 - **FR-027 (topes en Categorías):** con tope, "Llevas $ X de $ Y", el porcentaje y una barra hacia el tope en el color
   de la categoría; pasado el tope, la barra va en el rol `alerta` (naranja) con la marca del tope en `tinta`, y
-  "$ N por encima del tope" en el contenedor de alerta; nunca en `fallo` (D-49, `ui/AGENTS.md:29-36`). Piezas:
-  `BarraDelTope` y `AvisoDeTope` (`ui/AGENTS.md:67`).
+  "$ N por encima del tope" en el contenedor de alerta; nunca en `fallo` (D-49, `TopesEnPantallaTest`). Piezas:
+  `BarraDelTope` y `AvisoDeTope` (`Piezas.kt:277`, `:253`).
 - **FR-042 (estructura de app de finanzas):** Inicio con la tarjeta del mes arriba (saldo, ingresos, gastos, cinta del
   avance del mes y candado "Guardado solo en este teléfono"), "Movimientos" agrupado por día con el icono de la
   categoría en un círculo de su tinte, la barra de navegación inferior con Inicio, Historial, Resumen y Categorías, y
   Registrar con la forma del botón flotante extendido anclado en el muelle de `MarcoDePantalla` (un `Scaffold` con el
-  muelle como barra inferior), así que el contenido termina encima (D-32, `ui/AGENTS.md:12-15`,
+  muelle como barra inferior), así que el contenido termina encima (D-32, `MarcoTest`,
   `docs/diseno/cuenta-clara.md:65`).
 - **FR-043 (una sola definición del tema):** la definición es `docs/diseno/tokens/cuenta-clara.json`, de la dirección
   "Cuenta clara" (`docs/diseno/cuenta-clara.md`); el tema de Compose (`ColoresDeBolsillo`, `TipografiaDeBolsillo` con
-  Manrope, `Medidas`, `Formas`, `Movimiento` y `TemaDeBolsillo`, `ui/AGENTS.md:51-54`) la copia, y `TokensTest` la
+  Manrope, `Medidas`, `Formas`, `Movimiento` y `TemaDeBolsillo`, en
+  `ui/src/commonMain/kotlin/com/owito/bolsillo/ui/tema/`) la copia, y `TokensTest` la
   compara (D-30, D-31).
 
 ## Estructura del proyecto
@@ -144,7 +145,7 @@ specs/
 ```
 
 No hay `data-model.md` (las entidades están en la spec y en `datos/schemas/`) ni `quickstart.md` (los comandos están en
-`AGENTS.md:15-31`).
+`README.md:23-41`).
 
 ### Código fuente (raíz del repositorio)
 
@@ -158,7 +159,7 @@ scripts/      métrica de I-07
 .github/workflows/  ci.yml (cada PR) e ios.yml (a mano y en main)
 ```
 
-**Decisión de estructura**: la existente (`AGENTS.md:33-44`). Este plan no agrega módulos; F-07 agrega un documento y
+**Decisión de estructura**: la existente (`docs/PLAN.md:100-113`). Este plan no agrega módulos; F-07 agrega un documento y
 F-08 trabaja en un worktree aparte.
 
 ## Seguimiento de complejidad

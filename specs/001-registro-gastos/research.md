@@ -13,7 +13,6 @@ escenario en `spec.md`.
 | Kotlin 2.3.21, AGP 8.13.2 (Gradle 8.14.3), Compose Multiplatform 1.11.1, lifecycle 2.10.0, Room 2.8.4, KSP 2.3.11 (vía A) | compilan juntas en esta máquina; llegar al 10 y al 24-nov sin pelear con el toolchain | vía B (Kotlin 2.4.21, AGP 9.4.1, CMP 1.12.2): AGP 9 choca con el plugin multiplataforma; diferida, no descartada (revisar después del 24-nov) | D-01 |
 | Kotlin Multiplatform aprobado por la tutora; plan B en Ionic descartado | la tutora respondió el 28-oct que no hay inconveniente | Ionic con Capacitor | D-27 |
 | Paquetes y `applicationId` bajo `com.owito.bolsillo` | prefijo del autor en GitHub; "Bolsillo" es nombre de trabajo | | D-02 |
-| Guía versionada en `AGENTS.md`, una por módulo, sin menciones a herramientas que generen código | quien llegue sin contexto encuentra qué hay y qué no se rompe | | D-05 |
 | iOS en CI solo a mano y al integrar a `main` | en un repo privado los minutos de macOS cuentan con multiplicador | correrlo en cada PR | D-25 |
 | I-07 se mide con un script en el CI y no detiene el build | la meta (85 %) se revisa en cada entrega; 95,8 % al cerrar S5, 97,5 % en S10, 97,8 % en S11 | un umbral que rompa el build | D-26 |
 | Navegación propia con una pila de pantallas | cinco destinos no justifican una librería; su versión compatible con CMP 1.11.1 quedó sin averiguar | navegación de Compose Multiplatform | D-18 |
