@@ -6,8 +6,10 @@ import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import androidx.sqlite.execSQL
 import com.owito.bolsillo.dominio.Categoria
 import com.owito.bolsillo.dominio.Dinero
+import com.owito.bolsillo.dominio.Mes
 import com.owito.bolsillo.dominio.Movimiento
 import com.owito.bolsillo.dominio.TipoDeMovimiento
+import com.owito.bolsillo.dominio.Tope
 import com.owito.bolsillo.dominio.ZONA_BOGOTA
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.toInstant
@@ -18,6 +20,7 @@ import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFails
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import kotlin.time.Instant
 
@@ -161,19 +164,21 @@ class MigracionTest {
         base.close()
         abiertas.remove(base)
 
-        // Después de migrar: versión 2, la tabla de movimientos intacta y la de topes creada.
+        // Después de migrar: la versión actual (3), la tabla de movimientos intacta y las de topes y
+        // perfil creadas (las dos migraciones corren en orden: 1 a 2 y 2 a 3).
         val despues = BundledSQLiteDriver().open(archivo.absolutePath).also { conexiones += it }
-        assertEquals(2L, despues.entero("PRAGMA user_version"))
+        assertEquals(3L, despues.entero("PRAGMA user_version"))
         assertEquals(sqlDeMovimientoAntes, despues.textos("SELECT sql FROM sqlite_master WHERE name = 'movimiento'"))
         assertEquals(listOf("tope"), despues.textos("SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'tope'"))
+        assertEquals(listOf("perfil"), despues.textos("SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'perfil'"))
         despues.close()
 
-        // Abrir otra vez (ya en la versión 2) no cambia nada.
+        // Abrir otra vez (ya en la versión 3) no cambia nada.
         assertEquals(ordenados(todos), RepositorioDeMovimientosRoom(abrirComoLaApp()).todos())
     }
 
     /**
-     * La app nunca borra la base para salir del paso: una base de una versión que no conoce (la 3,
+     * La app nunca borra la base para salir del paso: una base de una versión que no conoce (la 4,
      * como si se instalara una versión vieja encima de una nueva) no se abre, y sus movimientos siguen
      * ahí. Con una migración destructiva, Room la habría vaciado.
      */
@@ -185,13 +190,53 @@ class MigracionTest {
                 "`categoria` TEXT NOT NULL, `instante_segundos` INTEGER NOT NULL, `instante_nanos` INTEGER NOT NULL, PRIMARY KEY(`id`))",
         )
         conexion.insertar(conocidos())
-        conexion.execSQL("PRAGMA user_version = 3")
+        conexion.execSQL("PRAGMA user_version = 4")
         conexion.close()
 
         assertFails { RepositorioDeMovimientosRoom(abrirComoLaApp()).todos() }
 
         val despues = BundledSQLiteDriver().open(archivo.absolutePath).also { conexiones += it }
         assertEquals(conocidos().size.toLong(), despues.entero("SELECT COUNT(*) FROM movimiento"))
-        assertEquals(3L, despues.entero("PRAGMA user_version"))
+        assertEquals(4L, despues.entero("PRAGMA user_version"))
+    }
+
+    /**
+     * HU-011 (D-62): quien ya usaba la versión 2 (movimientos y topes, con la constancia de un aviso)
+     * instala la 3 encima. La migración solo agrega la tabla del perfil, vacía, y Room la valida contra
+     * `schemas/.../3.json`; los movimientos y los topes se leen exactamente igual y no hay perfil, así que
+     * la app muestra la bienvenida una vez.
+     */
+    @Test
+    fun conElAyudanteDeRoomLaV2MigraALaV3SinTocarMovimientosNiTopes() {
+        val ayudante = MigrationTestHelper(
+            schemaDirectoryPath = esquemas.toPath(),
+            databasePath = archivo.toPath(),
+            driver = BundledSQLiteDriver(),
+            databaseClass = BaseDeBolsillo::class,
+            databaseFactory = { BaseDeBolsilloConstructor.initialize() },
+        )
+        val movimientos = conocidos()
+
+        val v2 = ayudante.createDatabase(2).also { conexiones += it }
+        v2.insertar(movimientos.shuffled(Random(11)))
+        v2.execSQL("INSERT INTO tope (categoria, monto_pesos, aviso_anio, aviso_mes, aviso_movimiento) VALUES ('mercado', 50000, 2026, 9, 's2')")
+        v2.execSQL("INSERT INTO tope (categoria, monto_pesos, aviso_anio, aviso_mes, aviso_movimiento) VALUES ('ocio', 300000, NULL, NULL, NULL)")
+        assertEquals(2L, v2.entero("PRAGMA user_version"))
+        v2.close()
+
+        val v3 = ayudante.runMigrationsAndValidate(3, MIGRACIONES).also { conexiones += it }
+        assertEquals(3L, v3.entero("PRAGMA user_version"))
+        assertEquals(movimientos.size.toLong(), v3.entero("SELECT COUNT(*) FROM movimiento"))
+        assertEquals(2L, v3.entero("SELECT COUNT(*) FROM tope"))
+        assertEquals(0L, v3.entero("SELECT COUNT(*) FROM perfil"), "Migrar no inventa un perfil")
+        v3.close()
+
+        val base = abrirComoLaApp()
+        assertEquals(ordenados(movimientos), RepositorioDeMovimientosRoom(base).todos())
+        val topes = RepositorioDeTopesRoom(base)
+        assertEquals(listOf(Tope(Categoria.MERCADO, Dinero(50_000)), Tope(Categoria.OCIO, Dinero(300_000))), topes.todos())
+        assertEquals(Mes(2026, 9), topes.avisoDe(Categoria.MERCADO)?.mes)
+        assertEquals("s2", topes.avisoDe(Categoria.MERCADO)?.movimiento)
+        assertNull(RepositorioDePerfilRoom(base).leer())
     }
 }

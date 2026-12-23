@@ -82,7 +82,9 @@ Fuente de la intención: el aporte del Grupo 7 en el foro de Ideación de Énfas
 
 - Kotlin Multiplatform y Compose Multiplatform en lugar de Ionic: ✅ aprobado por la tutora el
   28-oct-2026 (Canvas, conversación 52897203, verificado por API el 29-oct). El plan B en Ionic se descarta.
-- Sin servidor, sin cuentas y sin conexión con bancos (enunciado y aporte).
+- Sin servidor, sin cuentas en un servidor y sin conexión con bancos (enunciado y aporte). El registro del
+  primer uso (D-62, 17-nov-2026) es un nombre o alias que se queda en el teléfono: no es una cuenta y no
+  cambia I-02.
 - Entregas del curso: 10-nov (diseño), 24-nov (navegación completa y al menos 70 % de los requisitos,
   con APK) y 8-dic (todo, con video y sustentación).
 

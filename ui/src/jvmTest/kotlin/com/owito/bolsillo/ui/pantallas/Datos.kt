@@ -4,8 +4,10 @@ import com.owito.bolsillo.dominio.Categoria
 import com.owito.bolsillo.dominio.Dinero
 import com.owito.bolsillo.dominio.GeneradorDeIds
 import com.owito.bolsillo.dominio.Movimiento
+import com.owito.bolsillo.dominio.Perfil
 import com.owito.bolsillo.dominio.Reloj
 import com.owito.bolsillo.dominio.RepositorioDeMovimientosEnMemoria
+import com.owito.bolsillo.dominio.RepositorioDePerfilEnMemoria
 import com.owito.bolsillo.dominio.RepositorioDeTopesEnMemoria
 import com.owito.bolsillo.dominio.TipoDeMovimiento
 import com.owito.bolsillo.dominio.Tope
@@ -44,15 +46,25 @@ object Datos {
         Movimiento("s4", TipoDeMovimiento.GASTO, Dinero(40_000), Categoria.OCIO, bogota(9, 30, 23, 30)),
     )
 
-    /** Las dependencias en memoria, el repositorio de movimientos y el de topes (que empieza con [topes]). */
+    /** Quien usa la app en las pruebas que empiezan en Inicio: ya pasó por la bienvenida (HU-011). */
+    val PERFIL = Perfil("Camily")
+
+    /**
+     * Las dependencias en memoria, el repositorio de movimientos y el de topes (que empieza con [topes]).
+     * Con [perfil] en `null` la app abre en la bienvenida, como una instalación nueva.
+     */
     fun dependencias(
         movimientos: List<Movimiento> = octubreDelMockup(),
         ahora: Instant = AHORA,
         topes: List<Tope> = emptyList(),
+        perfil: Perfil? = PERFIL,
     ): Triple<DependenciasDeBolsillo, RepositorioDeMovimientosEnMemoria, RepositorioDeTopesEnMemoria> {
         val repositorio = RepositorioDeMovimientosEnMemoria(movimientos)
         val deTopes = RepositorioDeTopesEnMemoria(topes)
         var n = 0
-        return Triple(DependenciasDeBolsillo(repositorio, deTopes, Reloj { ahora }, GeneradorDeIds { "nuevo-${++n}" }), repositorio, deTopes)
+        val dependencias = DependenciasDeBolsillo(
+            repositorio, deTopes, RepositorioDePerfilEnMemoria(perfil), Reloj { ahora }, GeneradorDeIds { "nuevo-${++n}" },
+        )
+        return Triple(dependencias, repositorio, deTopes)
     }
 }

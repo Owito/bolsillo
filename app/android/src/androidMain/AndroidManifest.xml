@@ -5,6 +5,8 @@
          Una prueba del CI falla si el manifiesto final llega a declararlo. -->
     <application
         android:name=".AplicacionBolsillo"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
         android:label="Bolsillo"
         android:supportsRtl="true"
         android:theme="@style/Theme.Bolsillo">

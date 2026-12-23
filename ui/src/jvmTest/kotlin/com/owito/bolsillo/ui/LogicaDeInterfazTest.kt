@@ -7,6 +7,7 @@ import com.owito.bolsillo.dominio.Mes
 import com.owito.bolsillo.dominio.Movimiento
 import com.owito.bolsillo.dominio.Reloj
 import com.owito.bolsillo.dominio.RepositorioDeMovimientosEnMemoria
+import com.owito.bolsillo.dominio.RepositorioDePerfilEnMemoria
 import com.owito.bolsillo.dominio.RepositorioDeTopesEnMemoria
 import com.owito.bolsillo.dominio.TipoDeMovimiento
 import com.owito.bolsillo.dominio.ZONA_BOGOTA
@@ -166,7 +167,7 @@ class LogicaDeInterfazTest {
     fun elMesElegidoNoPasaDelActualYSinElegirSigueAlReloj() {
         // HU-004: un solo mes para toda la app; la flecha siguiente nunca lleva más allá del mes actual.
         var ahora = LocalDateTime(2026, 10, 29, 9, 0).toInstant(ZONA_BOGOTA)
-        val estado = EstadoDeBolsillo(DependenciasDeBolsillo(RepositorioDeMovimientosEnMemoria(), RepositorioDeTopesEnMemoria(), Reloj { ahora }))
+        val estado = EstadoDeBolsillo(DependenciasDeBolsillo(RepositorioDeMovimientosEnMemoria(), RepositorioDeTopesEnMemoria(), RepositorioDePerfilEnMemoria(), Reloj { ahora }))
         val octubre = Mes(2026, 10)
         assertEquals(octubre, estado.mesElegido())
         estado.elegirMes(Mes(2026, 8))
@@ -181,7 +182,7 @@ class LogicaDeInterfazTest {
     @Test
     fun registrarDesdeUnMesAnteriorVuelveAlActual() {
         val ahora = LocalDateTime(2026, 10, 29, 9, 0).toInstant(ZONA_BOGOTA)
-        val estado = EstadoDeBolsillo(DependenciasDeBolsillo(RepositorioDeMovimientosEnMemoria(), RepositorioDeTopesEnMemoria(), Reloj { ahora }))
+        val estado = EstadoDeBolsillo(DependenciasDeBolsillo(RepositorioDeMovimientosEnMemoria(), RepositorioDeTopesEnMemoria(), RepositorioDePerfilEnMemoria(), Reloj { ahora }))
         estado.elegirMes(Mes(2026, 9))
         estado.registrar(TipoDeMovimiento.GASTO, Dinero(18_500), Categoria.TRANSPORTE)
         assertEquals(Mes(2026, 10), estado.mesElegido())

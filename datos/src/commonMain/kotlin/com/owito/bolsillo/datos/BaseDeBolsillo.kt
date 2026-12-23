@@ -24,14 +24,17 @@ import androidx.sqlite.execSQL
  * esquema sube [Database.version], se exporta en `schemas/` y lleva su migración en [MIGRACIONES];
  * nunca se recrea la base para salir del paso (nada de migración destructiva).
  *
- * Versión 1: `movimiento`. Versión 2: además `tope` (HU-006).
+ * Versión 1: `movimiento`. Versión 2: además `tope` (HU-006). Versión 3: además `perfil`, el registro
+ * local del primer uso (HU-011, D-62).
  */
-@Database(entities = [MovimientoEntidad::class, TopeEntidad::class], version = 2, exportSchema = true)
+@Database(entities = [MovimientoEntidad::class, TopeEntidad::class, PerfilEntidad::class], version = 3, exportSchema = true)
 @ConstructedBy(BaseDeBolsilloConstructor::class)
 abstract class BaseDeBolsillo : RoomDatabase() {
     internal abstract fun movimientos(): MovimientoDao
 
     internal abstract fun topes(): TopeDao
+
+    internal abstract fun perfil(): PerfilDao
 
     companion object {
         /** El nombre del archivo; cada plataforma decide la carpeta. */
@@ -59,8 +62,21 @@ internal val MIGRACION_1_A_2 = object : Migration(1, 2) {
     }
 }
 
+/**
+ * De la versión 2 a la 3 (HU-011, D-62): solo se agrega la tabla del perfil, vacía; `movimiento` y
+ * `tope` no se tocan (I-01). Quien actualiza la app sin haberse registrado ve la bienvenida una vez y
+ * después sus mismos movimientos. El SQL es el `createSql` del esquema 3 exportado (`MigracionTest`).
+ */
+internal val MIGRACION_2_A_3 = object : Migration(2, 3) {
+    override fun migrate(connection: SQLiteConnection) {
+        connection.execSQL(
+            "CREATE TABLE IF NOT EXISTS `perfil` (`id` INTEGER NOT NULL, `nombre` TEXT NOT NULL, PRIMARY KEY(`id`))",
+        )
+    }
+}
+
 /** Todas las migraciones, en orden. La app y las pruebas usan la misma lista. */
-internal val MIGRACIONES: List<Migration> = listOf(MIGRACION_1_A_2)
+internal val MIGRACIONES: List<Migration> = listOf(MIGRACION_1_A_2, MIGRACION_2_A_3)
 
 /** El mismo driver en todas las plataformas: SQLite empaquetado en la librería, y las migraciones. */
 internal fun RoomDatabase.Builder<BaseDeBolsillo>.armar(): BaseDeBolsillo =
@@ -150,4 +166,29 @@ internal interface TopeDao {
 
     @Query("SELECT * FROM tope WHERE categoria = :categoria")
     suspend fun de(categoria: String): TopeEntidad?
+}
+
+/**
+ * El perfil tal como queda en SQLite (HU-011): una sola fila, siempre con [PerfilEntidad.UNICO] como
+ * clave, así que guardar otro reemplaza el anterior. Solo el nombre: sin contraseña ni nada que sirva
+ * para entrar a otro lado (D-62).
+ */
+@Entity(tableName = "perfil")
+internal data class PerfilEntidad(
+    @PrimaryKey val id: Int = UNICO,
+    val nombre: String,
+) {
+    companion object {
+        const val UNICO = 1
+    }
+}
+
+@Dao
+internal interface PerfilDao {
+    /** Crea la única fila o la reemplaza. */
+    @Upsert
+    suspend fun guardar(perfil: PerfilEntidad)
+
+    @Query("SELECT * FROM perfil WHERE id = 1")
+    suspend fun leer(): PerfilEntidad?
 }

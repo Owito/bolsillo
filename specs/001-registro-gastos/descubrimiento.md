@@ -38,11 +38,6 @@ fecha: 2026-10-28
   duda de intención 4 (¿la copia de seguridad del sistema choca con I-02?). Queda el valor por defecto
   de Android hasta que Carlos la resuelva.
 
-### D-05 · Guía versionada en `AGENTS.md`
-
-- La guía del repo y la de cada módulo van en `AGENTS.md` (Context Architecture). Ningún archivo
-  versionado menciona herramientas de terceros que generen código.
-
 ## 2026-10-28 · S1 a S5, dominio, datos, tema, pantallas y emulador
 
 ### D-06 · Tocar la categoría guarda: gana la historia sobre el mockup
@@ -993,3 +988,61 @@ se tocó.
 | HU-009 Apariencia de app de finanzas | parcial | `ContrasteTest`, `TokensTest`, `CategoriaEnLaFilaTest`, `GraficoDelMesTest.elGraficoSeEntiendeSinDistinguirColores`, `RegistroEnTresPasosTest`, `MarcoTest.registrarYCadaDestinoMidenAlMenosCuarentaYOcho`; capturas al 130 % de las cinco pantallas (`cuenta-clara/`, `historias/`, `topes/`); ❓ "el saldo se ve primero, sin desplazar" en 360 dp no tiene prueba ni captura (las capturas son a 411 dp): lo resolvería una prueba en `runDesktopComposeUiTest(360, 640)` que mire que el saldo y los paneles están dentro del lienzo sin desplazar |
 | HU-010 Editar o borrar un movimiento | hecho | `CorregirMovimientoTest`, `TopesAlCorregirTest`, `PropiedadesDeLasCorreccionesTest`, `CorreccionesEnLaBaseTest`, `EditarYBorrarTest` (D-60); capturas `editar-borrar/` |
 
+
+## 2026-11-17 · S12, registro del primer uso (HU-011, RF-USU-01)
+
+### D-62 · Registro local del primer uso: un nombre o alias que no sale del teléfono
+
+```yaml
+decision: usuario/registro-primer-uso
+valor: la primera vez que se abre la app sin perfil, la pantalla Bienvenida pide un nombre o alias (1 a 30 caracteres, sin espacios a los lados) y lo guarda en la tabla perfil de la base local (una sola fila); con perfil, la app abre en Inicio, que saluda "Hola, <nombre>". Sin contraseña ni PIN, sin servidor y sin permiso INTERNET
+detonante: retroalimentación de la Entrega 1 (docente, 12-nov-2026): "cuando se ingresa a un aplicativo, el sistema pide que se registre si es la primera vez que entra" y "No veo los requerimientos de USUARIO"; opción A recomendada en C:\Users\fgogu\poli-pm-proyecto1\RETRO_P1_2026-11-12.md §3.1 (D1)
+alternativas:
+  - B, no registrar y justificarlo en el documento   # descartada: contradice una instrucción explícita de la docente
+  - cuenta con usuario y contraseña en un servidor   # prohibida por I-02 y por la arquitectura standalone del enunciado
+  - registro local con PIN para entrar (RF-USU-02 de la propuesta)   # no se adoptó: sin servidor, un PIN olvidado no se recupera sin borrar los datos; queda como decisión del grupo
+  - guardar el nombre en preferencias del sistema y no en Room   # descartada: una sola fuente de verdad local y la misma regla de migraciones que los movimientos (I-01)
+evidencia: la propuesta de la retroalimentación (§3.1, opción A y D2) y las restricciones de intencion.md (sin servidor, sin cuentas en un servidor)
+invariante: I-01 (migrar a la versión 3 no toca movimiento ni tope), I-02 (nada sale del teléfono; el manifiesto sigue sin INTERNET)
+verificacion: RegistrarPerfilTest (6), PerfilEnLaBaseTest (4, SQLite real en disco), EsquemaTest.elEsquemaV3AgregaLaTablaDelPerfilYDejaIgualesLasOtras, MigracionTest.conElAyudanteDeRoomLaV2MigraALaV3SinTocarMovimientosNiTopes, BienvenidaTest (7)
+aprobado_por: supuesto pendiente de confirmar con Carlos y el grupo (la retroalimentación lo deja abierto en D1)
+fecha: 2026-11-17
+```
+
+- Actor (D2 de la propuesta): un solo actor humano, el usuario. "Usuario nuevo" es quien abre la app por primera vez
+  en ese teléfono y solo ve Bienvenida; "usuario registrado", todo lo demás. No hay administrador porque no hay
+  servidor ni cuentas compartidas.
+- "Registro" ya es el nombre de la pantalla para anotar movimientos: la nueva se llama Bienvenida para no
+  confundirlas.
+- Base de datos versión 3: `MIGRACION_2_A_3` solo crea `perfil` con el `createSql` del esquema 3 exportado. Quien
+  actualiza desde la versión 2 conserva movimientos y topes, no tiene perfil y ve la bienvenida una vez.
+- El aviso de nombre en blanco reutiliza `AvisoDeMontoInvalido` (icono y texto en `fallo`, región viva): una sola
+  implementación por pieza.
+- Empezar va en el muelle con el margen de la barra de gestos unido al del teclado (`navigationBars.union(ime)`): en el emulador, sin él, la línea de inicio caía sobre el botón.
+- Fuera del repositorio y sin tocar: la historia HU-011 en `D:\gestion\poli-pm-bolsillo\backlog\historias\` y el
+  "para" de HU-008 ("sin crear cuentas" debería decir "sin crear cuentas en internet"). Lo decide el grupo.
+
+
+## 2026-11-26 · Entrega final: ícono y versión 1.0.0
+
+### D-63 · Ícono adaptable propio y versión 1.0.0 para el APK de la entrega final
+
+```yaml
+decision: app/icono-y-version
+valor: ícono adaptable (mipmap-anydpi-v26) con fondo `marca` claro (#0F4A38), primer plano vectorial de un bolsillo blanco con una moneda en `accion` oscuro (#4CC994) y capa monocroma para los íconos con tema; versionName 1.0.0 y versionCode 2. Fuente del dibujo en docs/diseno/marca/icono.svg y versión de 512 x 512 para la ficha de la tienda en docs/diseno/marca/icono-play-512.png
+detonante: el enunciado de la entrega final pide implementar la aplicación "teniendo en cuenta aspectos de diseño que no la hagan ver como un prototipo sino como un producto"; el APK de la Entrega 2 no declaraba ícono (aapt2: icon='') y salía como 0.1.0
+alternativas:
+  - íconos PNG por densidad (mdpi a xxxhdpi)   # innecesarios: minSdk 26, todos los teléfonos soportan el ícono adaptable
+  - conservar versionCode 1   # adb install -r lo acepta, pero la versión final debe poder distinguirse de la de avance
+  - firma de lanzamiento con llave propia   # fuera de esta decisión: la llave no puede ir en el repositorio y el enunciado pide un APK funcional, no publicado
+  - pantalla de privacidad o "Acerca de"   # la exige Google Play para publicar, no el enunciado; queda en el análisis de publicación
+evidencia: aapt2 dump badging del APK nuevo (icon='res/mipmap-anydpi-v26/ic_launcher.xml', versionCode='2', versionName='1.0.0'); vista previa del dibujo a 512 y 144 px
+invariante: I-02 (el manifiesto final sigue sin INTERNET: verificarSinInternetDebug pasa)
+verificacion: :dominio:jvmTest :datos:jvmTest :ui:jvmTest con --rerun-tasks, 222 pruebas sin fallas; :app:android:assembleDebug
+aprobado_por: supuesto pendiente de confirmar con Carlos y el grupo
+fecha: 2026-11-26
+```
+
+- Todo el dibujo cabe en el círculo de 66 dp del centro del lienzo de 108 dp, que ninguna máscara recorta.
+- El fondo del ícono no cambia con el tema oscuro: `icono_fondo` solo existe en `values/`.
+- La moneda y el bolsillo están separados 2 unidades para que la capa monocroma se lea como dos formas.
